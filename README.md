@@ -36,11 +36,26 @@ subcarpetas de este dominio:
 ## Cómo actualizar el currículum
 
 En `cv/index.html`, copiar un bloque `<div class="ent">` (o un `<li>` en
-Publicaciones) y cambiar el contenido. Al añadir artículos o proyectos hay que
-revisar también las cifras de la cabecera y la fecha del pie.
+Publicaciones) y cambiar el contenido.
+
+Al añadir un artículo:
+
+- Va por orden de año, del más reciente al más antiguo. Los de los dos últimos
+  años quedan a la vista y los demás, dentro del desplegable, cuyo título indica
+  cuántos hay y de qué años.
+- El título enlaza a `https://doi.org/…`. Si todavía no hay DOI, va sin enlace.
+- La etiqueta `Q1` solo se pone con el cuartil comprobado en el JCR.
+- Hay que ajustar las cifras de la cabecera y la fecha del pie.
+- No se listan *preprints* de artículos ya publicados, correcciones, conjuntos de
+  datos ni duplicados.
+
+Una vez al mes, una tarea programada de Claude compara esta lista con ORCID y
+Google Scholar. Si hay novedades, abre una *pull request* para revisarlas; nunca
+publica por su cuenta.
 
 El CVN original no debe subirse a este repositorio, que es público: contiene
-DNI, domicilio, teléfono y datos de estudiantes.
+DNI, domicilio, teléfono y datos de estudiantes. Por eso `.gitignore` excluye
+los PDF.
 
 ## Líneas de investigación
 

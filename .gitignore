@@ -1,0 +1,5 @@
+# El CVN contiene datos personales: ningún PDF debe acabar en este repositorio público
+*.pdf
+*.PDF
+
+.DS_Store

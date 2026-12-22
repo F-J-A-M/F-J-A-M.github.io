@@ -7,22 +7,46 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Dos páginas, cada una en un único archivo con el HTML y los estilos dentro:
+Tres páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
+- `aireviewer/index.html`, la herramienta AIReviewer, servida en
+  <https://f-j-a-m.github.io/aireviewer/>. La acompaña `cistus-ejemplo.csv`, con
+  los datos del botón de ejemplo.
 
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
 
 La portada presenta las líneas de trabajo y enlaza las herramientas de cálculo
-para el laboratorio, que viven en sus propios repositorios y se sirven como
-subcarpetas de este dominio:
+para el laboratorio. Salvo AIReviewer, que está en este repositorio, viven en los
+suyos y se sirven como subcarpetas de este dominio:
 
 | Herramienta | Repositorio | Dirección |
 |---|---|---|
 | Analizador de placas MIC | [`analizador-mic`](https://github.com/F-J-A-M/analizador-mic) | <https://f-j-a-m.github.io/analizador-mic/> |
 | Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> |
+| AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> |
+
+## AIReviewer
+
+Versión web del cuaderno de Python del artículo
+[Artificial Intelligence Applied to Improve Scientific Reviews](https://doi.org/10.3390/antibiotics12020327).
+Lee exportaciones de Scopus, Web of Science y PubMed (CSV, Excel, RIS, BibTeX o
+texto), agrupa los artículos por temas y exporta las figuras y una tabla en Excel.
+Todo se calcula en el navegador.
+
+El archivo tiene tres bloques de código:
+
+- `<script id="motor">`: el análisis, sin nada de interfaz. Se ejecuta aparte, en un
+  *worker*, para que la página no se bloquee. Las palabras vacías están al principio,
+  en `STOP_NLTK`, `STOP_AIR` (la lista del cuaderno) y `STOP_EXTRA`.
+- El segundo, la lectura de los distintos formatos. Si una base de datos cambia el
+  nombre de sus columnas, se añade en `COLS`.
+- El tercero, la interfaz y las figuras.
+
+Los artículos de `cistus-ejemplo.csv` tienen licencia CC BY; la columna `License`
+indica cuál. Si se añaden otros, hay que comprobar antes que también la tengan.
 
 ## Cómo añadir una herramienta nueva
 

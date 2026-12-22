@@ -44,7 +44,11 @@ Al añadir un artículo:
   años quedan a la vista y los demás, dentro del desplegable, cuyo título indica
   cuántos hay y de qué años.
 - El título enlaza a `https://doi.org/…`. Si todavía no hay DOI, va sin enlace.
-- La etiqueta `Q1` solo se pone con el cuartil comprobado en el JCR.
+- Las etiquetas `D1` (primer decil) y `Q1` (primer cuartil) se refieren al factor
+  de impacto del JCR y solo se ponen con el dato comprobado: el puesto en la
+  categoría, dividido entre el número de revistas, no pasa del 10 % para `D1` ni
+  del 25 % para `Q1`. Cada artículo lleva una sola: `D1` ya implica `Q1`. No
+  valen SJR, CiteScore ni las webs que recopilan métricas.
 - Hay que ajustar las cifras de la cabecera y la fecha del pie.
 - No se listan *preprints* de artículos ya publicados, correcciones, conjuntos de
   datos ni duplicados.

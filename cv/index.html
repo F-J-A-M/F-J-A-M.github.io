@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currículum · Francisco Javier Álvarez-Martínez</title>
+<meta name="description" content="Currículum de Francisco Javier Álvarez-Martínez, Investigador Principal y Daniel Carasso Fellow en el IDiBE de la Universidad Miguel Hernández: experiencia, proyectos, publicaciones, premios y docencia.">
+<link rel="canonical" href="https://f-j-a-m.github.io/cv/">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#fff,#0e0e0e);
+ --ink:light-dark(#101010,#f2f0ec);
+ --grey:light-dark(#656565,#9b9b9b);
+ --rule:light-dark(#dcdcdc,#2b2b2b);
+ --red:light-dark(#e4002b,#ff4d63);
+ --hair:light-dark(#efefef,#1c1c1c);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--paper);color:var(--ink);
+ font:400 16px/1.55 Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;
+ font-variation-settings:'wdth' 100;
+ overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+.pad{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:inherit}
+#top{height:9px;background:var(--ink)}
+
+/* cabecera */
+#mast{padding-block:22px clamp(30px,4vw,56px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:clamp(30px,4.4vw,62px)}
+.bar a,.bar button{font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.5;color:inherit;text-decoration:none;background:none;border:0;border-bottom:2px solid var(--red);padding:0 0 1px;cursor:pointer}
+.bar a:hover,.bar button:hover{color:var(--red)}
+h1{
+ margin:0;font-size:clamp(33px,6.2vw,78px);
+ font-weight:800;font-variation-settings:'wdth' 112;
+ line-height:.94;letter-spacing:-.032em;text-wrap:balance;
+}
+.lead{margin:clamp(18px,2.2vw,28px) 0 0;font-size:clamp(18px,1.9vw,22px);font-weight:500;line-height:1.38;letter-spacing:-.01em;max-width:58ch}
+.profiles{display:flex;flex-wrap:wrap;gap:6px 20px;margin:22px 0 0}
+.profiles a{font-size:15.5px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
+.profiles a:hover{color:var(--red)}
+
+/* cifras */
+.figs{margin:0;border-top:1px solid var(--rule);padding-block:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3vw,40px)}
+@media(min-width:860px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.figs div{display:flex;flex-direction:column}
+.figs dd{order:-1;margin:0 0 6px;font-size:clamp(30px,3.6vw,46px);font-weight:800;font-variation-settings:'wdth' 112;line-height:1;letter-spacing:-.03em}
+.figs dt{font-size:15px;font-weight:600;line-height:1.4}
+.figs dt span{display:block;font-weight:400;color:var(--grey)}
+
+/* índice */
+#idx{border-top:1px solid var(--rule);padding-block:14px;display:flex;flex-wrap:wrap;gap:2px 20px}
+#idx a{font-size:14.5px;text-decoration:none;color:var(--grey);padding-block:5px}
+#idx a:hover{color:var(--red)}
+
+/* filas */
+.row{border-top:1px solid var(--rule);padding-block:clamp(26px,3.3vw,46px);display:grid;gap:18px 0;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.row{grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:0 clamp(24px,4vw,60px)}}
+.rowlab{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.rowlab i{display:block;font-style:normal;font-weight:400;font-size:13.5px;color:var(--grey);margin-top:6px;line-height:1.45;letter-spacing:0;max-width:34ch}
+
+.ent{display:grid;gap:3px 0;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--hair);padding-bottom:18px;margin-bottom:18px}
+@media(min-width:620px){.ent{grid-template-columns:108px minmax(0,1fr);gap:0 24px}}
+.ent:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.ent p{margin:0;max-width:64ch;color:var(--grey);line-height:1.5}
+.ent .d{font-size:14.5px;font-variant-numeric:tabular-nums;padding-top:2px}
+.ent .o{color:var(--ink);font-size:15.5px}
+.ent .o+p{margin-top:5px}
+.ent h3{margin:0 0 3px;font-size:18px;font-weight:700;letter-spacing:-.012em;line-height:1.3;max-width:46em}
+.ent h3 a,.pt a{text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.ent h3 a:hover,.pt a:hover{color:var(--red);text-decoration-color:var(--red)}
+.note{margin:18px 0 0;padding-top:18px;border-top:1px solid var(--hair);color:var(--grey);max-width:64ch}
+
+/* publicaciones */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:16px}
+.pubs li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.pubs p{margin:0;max-width:74ch}
+.pt{font-size:17px;font-weight:600;line-height:1.36;letter-spacing:-.008em}
+.pubs .pa{margin-top:4px;font-size:14.5px;color:var(--grey)}
+.pa b{color:var(--ink);font-weight:600}
+.pj{font-size:14.5px}
+.q{display:inline-block;margin-left:9px;font-size:12.5px;font-weight:700;line-height:1;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:3px 5px}
+.sub{margin:30px 0 12px;font-size:15.5px;font-weight:700}
+
+details{margin-top:20px;border-top:1px solid var(--hair);padding-top:16px}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;width:fit-content}
+summary:hover{color:var(--red)}
+summary::marker{color:var(--red)}
+details[open] summary{margin-bottom:20px}
+
+.ent+.note,.ent+details{border-top:0;margin-top:0;padding-top:0}
+
+.pl{margin:0}
+.pl div{display:grid;gap:3px 0;border-bottom:1px solid var(--hair);padding-bottom:14px;margin-bottom:14px}
+@media(min-width:620px){.pl div{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 24px}}
+.pl div:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.pl dt{font-weight:700;line-height:1.4}
+.pl dd{margin:0;color:var(--grey);max-width:62ch;line-height:1.5}
+.lang div{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0 24px}
+
+footer{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:14px;color:var(--grey);line-height:1.6}
+footer p{margin:0;max-width:70ch}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* impresión y PDF */
+@page{size:A4;margin:15mm 16mm}
+@media print{
+ :root,:root[data-theme]{color-scheme:light}
+ body{font-size:9.5pt;line-height:1.42}
+ .pad{padding:0}
+ #top,.bar,#idx,summary{display:none}
+ #mast{padding-block:0 14px}
+ h1{font-size:28pt}
+ .lead{font-size:11.5pt;margin-top:10px}
+ .profiles{margin-top:10px}.profiles a{font-size:9.5pt}
+ .figs{grid-template-columns:repeat(4,1fr);padding-block:12px;gap:16px}
+ .figs dd{font-size:20pt}.figs dt{font-size:8.5pt}
+ .row{display:block;padding-block:13px}
+ .rowlab{font-size:12pt;margin-bottom:9px;break-inside:avoid;break-after:avoid}
+ .rowlab i{font-size:8.5pt;margin-top:1px;max-width:none}
+ .ent{grid-template-columns:74px 1fr;gap:0 14px;padding-bottom:7px;margin-bottom:7px;break-inside:avoid}
+ .ent .d,.ent .o,.pubs .pa,.pj{font-size:8.8pt}
+ .ent h3,.pt{font-size:10.3pt}
+ .pubs li{padding-bottom:7px;margin-bottom:7px;break-inside:avoid}
+ .pl div{grid-template-columns:140px 1fr;gap:0 14px;padding-bottom:6px;margin-bottom:6px;break-inside:avoid}
+ .q{font-size:7.5pt;padding:2px 4px}
+ .sub{margin:12px 0 6px;font-size:10.3pt;break-after:avoid}
+ .pubs+details{margin-top:7px;padding-top:7px}
+ footer{padding-block:10px 0;font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+
+<div id="top"></div>
+
+<div class="pad"><div class="wrap">
+
+ <header id="mast">
+  <div class="bar">
+   <a href="../">← Inicio</a>
+   <button type="button" id="pdf" hidden>Guardar en PDF</button>
+  </div>
+  <h1>Francisco Javier<br>Álvarez-Martínez</h1>
+  <p class="lead">Investigador Principal y Daniel Carasso Fellow en el IDiBE de la Universidad Miguel Hernández de Elche. Doctor en Biología Molecular y Celular. Trabaja en compuestos bioactivos y antimicrobianos de origen natural, en la valorización de subproductos agrícolas y en inteligencia artificial aplicada a la investigación.</p>
+  <p class="profiles">
+   <a href="https://orcid.org/0000-0002-5275-1282">ORCID</a>
+   <a href="https://scholar.google.es/citations?user=MjYBDNQAAAAJ&amp;hl=es">Google Scholar</a>
+   <a href="https://www.scopus.com/authid/detail.uri?authorId=57212089496">Scopus</a>
+   <a href="https://www.linkedin.com/in/francisco-javier-alvarez-martinez/">LinkedIn</a>
+  </p>
+ </header>
+
+ <dl class="figs">
+  <div><dt>artículos científicos<span>14 en revistas del primer cuartil</span></dt><dd>23</dd></div>
+  <div><dt>índice h<span>Google Scholar, noviembre de 2026</span></dt><dd>13</dd></div>
+  <div><dt>proyectos competitivos<span>3 como investigador principal</span></dt><dd>9</dd></div>
+  <div><dt>científicos más citados<span>Ranking de Stanford, 2025 y 2026</span></dt><dd>Top 2&nbsp;%</dd></div>
+ </dl>
+
+ <nav id="idx" aria-label="Secciones del currículum">
+   <a href="#experiencia">Experiencia</a>
+   <a href="#formacion">Formación</a>
+   <a href="#proyectos">Proyectos</a>
+   <a href="#publicaciones">Publicaciones</a>
+   <a href="#premios">Premios</a>
+   <a href="#estancias">Estancias</a>
+   <a href="#docencia">Docencia</a>
+   <a href="#congresos">Congresos</a>
+   <a href="#divulgacion">Divulgación</a>
+   <a href="#gestion">Gestión y edición</a>
+   <a href="#idiomas">Idiomas</a>
+ </nav>
+
+ <section class="row" id="experiencia">
+  <h2 class="rowlab">Experiencia</h2>
+  <div>
+   <div class="ent">
+    <p class="d">2026 – hoy</p>
+    <div>
+     <h3>Investigador Principal, Daniel Carasso Fellow</h3>
+     <p class="o">IDiBE, Universidad Miguel Hernández de Elche</p>
+     <p>Dirige RiceCycle, financiado con 160.000 € por la Fundación Daniel y Nina Carasso: extractos bioactivos de alto valor y envases alimentarios inteligentes a partir de paja de arroz.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2020 – hoy</p>
+    <div>
+     <h3>Profesor colaborador</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+     <p>Docencia en los grados de Biotecnología y Farmacia, y en másteres impartidos en inglés.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2020 – hoy</p>
+    <div>
+     <h3>Asesor científico-técnico</h3>
+     <p class="o">Innovation Labo Technologies, S.L.</p>
+     <p>Investigador en plantilla entre octubre de 2020 y junio de 2021.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2022 – 2024</p>
+    <div>
+     <h3>Investigador posdoctoral Margarita Salas</h3>
+     <p class="o">Universidad Miguel Hernández de Elche e ISABIAL, Servicio de Microbiología</p>
+     <p>Estudio genómico evolutivo de bacterias resistentes a antibióticos para desarrollar terapias de origen natural frente a infecciones multirresistentes.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2021</p>
+    <div>
+     <h3>Personal de investigación</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+     <p>Microflora endofítica de especies vegetales mediterráneas y su aplicación en nutracéuticos.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2017 – 2020</p>
+    <div>
+     <h3>Investigador predoctoral</h3>
+     <p class="o">IDiBE, Universidad Miguel Hernández de Elche</p>
+     <p>Contrato de formación de personal investigador obtenido en concurrencia competitiva.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2015 – 2018</p>
+    <div>
+     <h3>Fundador y director de tecnología</h3>
+     <p class="o">Biopina, Biotecnología Industrial</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="row" id="formacion">
+  <h2 class="rowlab">Formación</h2>
+  <div>
+   <div class="ent">
+    <p class="d">2021</p>
+    <div>
+     <h3>Doctorado en Biología Molecular y Celular</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+     <p>Doctorado europeo, con mención internacional y calificación <i>cum laude</i>.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2016</p>
+    <div>
+     <h3>Máster Universitario en Biotecnología y Bioingeniería</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2015</p>
+    <div>
+     <h3>Grado en Biotecnología</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="row" id="proyectos">
+  <h2 class="rowlab">Proyectos<i>Nueve en convocatorias competitivas.</i></h2>
+  <div>
+   <div class="ent">
+    <p class="d">2026 – 2029</p>
+    <div>
+     <h3>INNOS: Integrated Neuro- and Nutraceuticals for Obesity Self-Management</h3>
+     <p class="o">Miembro del equipo investigador</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026 – 2028</p>
+    <div>
+     <h3>RiceCycle: Unlocking the Potential of Rice Straw for High-Value Bioactive Extracts and Intelligent Food Packaging</h3>
+     <p class="o"><strong>Investigador principal</strong>. Daniel Carasso Fellowship</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025 – 2026</p>
+    <div>
+     <h3>HCE_reader: procesamiento del lenguaje natural para identificar información crítica en la atención urgente a la gestante</h3>
+     <p class="o"><strong>Investigador principal</strong>. Hospital Lluís Alcanyís, Xàtiva</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2024</p>
+    <div>
+     <h3>VEGETOP: productos sanitarios antimicrobianos de uso tópico basados en extractos vegetales polifenólicos</h3>
+     <p class="o"><strong>Investigador principal</strong>. Con la Universidad de Namur</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2024 – 2026</p>
+    <div>
+     <h3>Valorization of rice straw byproduct through new biotechnological uses for cosmetic industries</h3>
+     <p class="o">Miembro del equipo. Ministerio de Ciencia e Innovación, TED2021-129932B-C32</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2022 – 2024</p>
+    <div>
+     <h3>STRAW4FOOTWEAR: reciclado avanzado de paja de arroz para la industria del calzado</h3>
+     <p class="o">Miembro del equipo. Agència Valenciana de la Innovació</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2023</p>
+    <div>
+     <h3>PLANTAGING: regulación del estrés metabólico asociado al envejecimiento mediante polifenoles vegetales</h3>
+     <p class="o">Miembro del equipo. International Center for Aging Research</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">Desde 2023</p>
+    <div>
+     <h3>ECO4ALL: EU Circular Economy Network for All</h3>
+     <p class="o">Participante. Acción COST CA22124</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2017</p>
+    <div>
+     <h3>El carácter multifactorial de los polifenoles frente a la obesidad y las enfermedades infecciosas</h3>
+     <p class="o">Miembro del equipo. Proyecto PROMETEO</p>
+    </div>
+   </div>
+   <p class="note">Además, tres contratos de I+D con empresas de los sectores cosmético, nutracéutico y alimentario.</p>
+  </div>
+ </section>
+
+ <section class="row" id="publicaciones">
+  <h2 class="rowlab">Publicaciones<i>Q1: revista en el primer cuartil del JCR.</i></h2>
+  <div>
+   <ol class="pubs">
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.foodchem.2026.151530">Top-down strategy for discovering bioavailable and bioactive natural compounds targeting aging and obesity: A human-to-cellular investigation</a></p>
+     <p class="pa">Sánchez-Marzo&nbsp;N, Bonet-García&nbsp;R, Losada-Echeberría&nbsp;M, Olivares-Vicente&nbsp;M, Ruiz-Torres&nbsp;V, <b>Álvarez-Martínez&nbsp;FJ</b>, et al.</p>
+     <p class="pj"><em>Food Chemistry</em>, 2026<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.jep.2026.122196">Polyphenol-Rich <i>Cistus salviifolius</i> L. Extract Exerts Fungicidal Activity Against Dermatophytes Through Severe Ultrastructural Disruption</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Denil&nbsp;E, Pons-Rocamora&nbsp;N, Fernandes&nbsp;C, Calheiros&nbsp;D, Faway&nbsp;É, Gonçalves&nbsp;T, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Journal of Ethnopharmacology</em>, 2026</p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.indcrop.2026.123696">Therapeutic effects of coffee and its byproducts on infectious diseases in poultry: A systematic review</a></p>
+     <p class="pa">Hernández-Abreu&nbsp;SA, <b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Industrial Crops and Products</em>, 2026<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3390/antiox15030332">Dermocosmetic Potential of <i>Punica granatum</i>: A Systematic Review of Bioactive Compounds and Skincare Applications</a></p>
+     <p class="pa">Pons-Rocamora&nbsp;N, Barrajón-Catalán&nbsp;E, Herranz-López&nbsp;M, Micol&nbsp;V, <b>Álvarez-Martínez&nbsp;FJ</b></p>
+     <p class="pj"><em>Antioxidants</em>, 2026</p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1007/s00344-026-12083-5">Phytochemical and Growth Patterns in <i>Cistus albidus</i> L.: Seasonal Impacts of Inoculation and Fertilization</a></p>
+     <p class="pa">Raus de Baviera&nbsp;D, Losada-Echeberría&nbsp;M, <b>Álvarez-Martínez&nbsp;FJ</b>, Borrás-Rocher&nbsp;F, Ruiz Canales&nbsp;A, Micol&nbsp;V, Barrajón-Catalán&nbsp;E</p>
+     <p class="pj"><em>Journal of Plant Growth Regulation</em>, 2026</p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3389/frai.2025.1664303">There are significant differences among artificial intelligence large language models when answering scientific questions</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Esteban&nbsp;L, Frungillo&nbsp;L, Butassi&nbsp;E, Zambon&nbsp;A, Herranz-López&nbsp;M, et al.</p>
+     <p class="pj"><em>Frontiers in Artificial Intelligence</em>, 2025<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1002/fsn3.70631">Photoprotective, Antioxidant and Anti-Inflammatory Effects of Aged <i>Punica granatum</i> Extract: In Vitro and In Vivo Insights</a></p>
+     <p class="pa">Ikeda&nbsp;Y, Nasu&nbsp;M, Bruxer&nbsp;JY, Díaz-Puertas&nbsp;R, Martínez-Godfrey&nbsp;J, Bulbiankova&nbsp;D, Herranz-López&nbsp;M, Micol&nbsp;V, <b>Álvarez-Martínez&nbsp;FJ</b></p>
+     <p class="pj"><em>Food Science &amp; Nutrition</em>, 2025</p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3390/proceedings2025119009">Health Effects of Coffee Products on Oxidative Stress-Related Metabolic Disorders: An Updated Perspective</a></p>
+     <p class="pa">Hernández-Abreu&nbsp;SA, <b>Álvarez-Martínez&nbsp;FJ</b></p>
+     <p class="pj"><em>Proceedings</em>, 2025</p>
+    </li>
+    <li>
+     <p class="pt">More than a by-product: Scientific advances on the valorization of rice straw for a greener future</p>
+     <p class="pa">Martínez Guillén&nbsp;JR, <b>Álvarez-Martínez&nbsp;FJ</b>, Micol&nbsp;V, Barrajón-Catalán&nbsp;E</p>
+     <p class="pj"><em>Industrial Crops and Products</em>, 2025<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1155/bca/2009069">An Innovative Approach Based on the Green Synthesis of Silver Nanoparticles Using Pomegranate Peel Extract for Antibacterial Purposes</a></p>
+     <p class="pa">Díaz-Puertas&nbsp;R, <b>Álvarez-Martínez&nbsp;FJ</b>, Rodríguez-Cañas&nbsp;E, Borrás&nbsp;F, Valente&nbsp;AJM, Paixao&nbsp;JA, Falcó&nbsp;A, Mallavia&nbsp;R</p>
+     <p class="pj"><em>Bioinorganic Chemistry and Applications</em>, 2025<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3791/67331">Quantifying the Modulation of Elastase Enzyme Activity Through Colorimetric Analysis</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Herranz-López&nbsp;M, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Journal of Visualized Experiments (JoVE)</em>, 2025</p>
+    </li>
+   </ol>
+   <details>
+    <summary>12 artículos más, de 2018 a 2024</summary>
+   <ol class="pubs">
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.ijbiomac.2024.136019">Bovine serum albumin and lysozyme nanofibers as versatile platforms for preserving loaded bioactive compounds</a></p>
+     <p class="pa">Díaz-Puertas&nbsp;R, Rodríguez-Cañas&nbsp;E, Lozoya-Agulló&nbsp;MJ, Badía-Hernández&nbsp;PV, <b>Álvarez-Martínez&nbsp;FJ</b>, Falcó&nbsp;A, Mallavia&nbsp;R</p>
+     <p class="pj"><em>International Journal of Biological Macromolecules</em>, 2024<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.plantsci.2023.111819">Analysis of the Arabidopsis <i>venosa4-0</i> mutant supports the role of VENOSA4 in dNTP metabolism</a></p>
+     <p class="pa">Sarmiento-Mañús&nbsp;R, Fontcuberta-Cervera&nbsp;S, González-Bayón&nbsp;R, Hannah&nbsp;MA, <b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, et al.</p>
+     <p class="pj"><em>Plant Science</em>, 2023<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.phymed.2023.154735">Plant compounds for obesity treatment through neuroendocrine regulation of hunger: A systematic review</a></p>
+     <p class="pa">Boix-Castejón&nbsp;M, Roche&nbsp;E, Olivares-Vicente&nbsp;M, <b>Álvarez-Martínez&nbsp;FJ</b>, Herranz-López&nbsp;M, Micol&nbsp;V</p>
+     <p class="pj"><em>Phytomedicine</em>, 2023<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3390/antiox12020444">Hallmarks and Biomarkers of Skin Senescence: An Updated Review of Skin Senotherapeutics</a></p>
+     <p class="pa">Bulbiankova&nbsp;D, Díaz-Puertas&nbsp;R, <b>Álvarez-Martínez&nbsp;FJ</b>, Herranz-López&nbsp;M, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Antioxidants</em>, 2023<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3390/antibiotics12020327">Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Borrás-Rocher&nbsp;F, Micol&nbsp;V, Barrajón-Catalán&nbsp;E</p>
+     <p class="pj"><em>Antibiotics</em>, 2023<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.phymed.2021.153626">Antibacterial plant compounds, extracts and essential oils: An updated review on their effects and putative mechanisms of action</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, Herranz-López&nbsp;M, Micol&nbsp;V</p>
+     <p class="pj"><em>Phytomedicine</em>, 2021<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1038/s41598-020-80003-y">The antimicrobial capacity of <i>Cistus salviifolius</i> and <i>Punica granatum</i> plant extracts against clinical pathogens is related to their polyphenolic composition</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Rodríguez&nbsp;JC, Borrás-Rocher&nbsp;F, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Scientific Reports</em>, 2021<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.3390/biomedicines8100405">Tackling Antibiotic Resistance with Compounds of Natural Origin: A Comprehensive Review</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, Micol&nbsp;V</p>
+     <p class="pj"><em>Biomedicines</em>, 2020<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt">Industrial-Scale Study of the Chemical Composition of Olive Oil Process-Derived Matrices</p>
+     <p class="pa">Jebabli&nbsp;H, Nsir&nbsp;H, Taamalli&nbsp;A, Abu-Reidah&nbsp;I, <b>Álvarez-Martínez&nbsp;FJ</b>, Losada-Echeberría&nbsp;M, Barrajón-Catalán&nbsp;E, Mhamdi&nbsp;R</p>
+     <p class="pj"><em>Processes</em>, 2020</p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1016/j.foodchem.2019.125818">Metabolomic analysis of the effects of a commercial complex biostimulant on pepper crops</a></p>
+     <p class="pa">Barrajón-Catalán&nbsp;E, <b>Álvarez-Martínez&nbsp;FJ</b>, Borrás&nbsp;F, Pérez&nbsp;D, Herrero&nbsp;N, Ruiz&nbsp;JJ, Micol&nbsp;V</p>
+     <p class="pj"><em>Food Chemistry</em>, 2020<span class="q" title="Primer cuartil del JCR">Q1</span></p>
+    </li>
+    <li>
+     <p class="pt"><a href="https://doi.org/10.2174/0929867325666181008115650">Antimicrobial Capacity of Plant Polyphenols against Gram-positive Bacteria: A Comprehensive Review</a></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, Encinar&nbsp;JA, Rodríguez-Díaz&nbsp;JC, Micol&nbsp;V</p>
+     <p class="pj"><em>Current Medicinal Chemistry</em>, 2020</p>
+    </li>
+    <li>
+     <p class="pt">Antimicrobial capacity of two optimized Mediterranean plant extracts against clinical isolated strains of <i>Staphylococcus aureus</i></p>
+     <p class="pa"><b>Álvarez-Martínez&nbsp;FJ</b>, Barrajón-Catalán&nbsp;E, Rodríguez Díaz&nbsp;JC, Micol&nbsp;V</p>
+     <p class="pj"><em>New Biotechnology</em>, 2018</p>
+    </li>
+   </ol>
+   </details>
+   <h3 class="sub">Capítulo de libro</h3>
+   <ol class="pubs">
+    <li>
+     <p class="pt"><a href="https://doi.org/10.1007/164_2024_706">Plant-Derived Natural Products for the Treatment of Bacterial Infections</a></p>
+     <p class="pa"><b>Álvarez-Martínez FJ</b>, Díaz-Puertas R, Barrajón-Catalán E, Micol V</p>
+     <p class="pj"><em>Handbook of Experimental Pharmacology</em>, Springer Nature, 2024</p>
+    </li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="row" id="premios">
+  <h2 class="rowlab">Premios</h2>
+  <div>
+   <div class="ent">
+    <p class="d">2025 y 2026</p>
+    <div>
+     <h3>Top 2&nbsp;% de científicos más citados del mundo</h3>
+     <p class="o">Ranking de la Universidad de Stanford</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3>Mejor ponencia oral sobre innovación</h3>
+     <p class="o">Polyphenols Applications 19th World Congress, Málaga</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3>Premio a la Investigación de Excelencia Internacional 2025</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025</p>
+    <div>
+     <h3>Dirección del mejor trabajo fin de grado de Farmacia</h3>
+     <p class="o">Academia de Farmacia de la Comunitat Valenciana</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2024</p>
+    <div>
+     <h3>Premio Santander-UMH para Jóvenes Investigadores</h3>
+     <p class="o">Banco Santander</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2023</p>
+    <div>
+     <h3>Finalista del Premio Talento Joven CV, categoría Ciencia</h3>
+     <p class="o">CaixaBank</p>
+    </div>
+   </div>
+   <details>
+    <summary>Premios de emprendimiento, 2015 y 2016</summary>
+   <div class="ent">
+    <p class="d">2016</p>
+    <div>
+     <h3>XXII Premios Nuevas Ideas Empresariales</h3>
+     <p class="o">Fundeun, Universidad de Alicante</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2016</p>
+    <div>
+     <h3>I Concurso de Ideas Empresariales</h3>
+     <p class="o">Asociación Mármol de Alicante</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2016</p>
+    <div>
+     <h3>Emprendedor del Mes</h3>
+     <p class="o">Ayuntamiento de Elche</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2015</p>
+    <div>
+     <h3>Focus Innova Pyme, Start Up Junior</h3>
+     <p class="o">Generalitat Valenciana</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2015</p>
+    <div>
+     <h3>Maratón de Creación de Empresas</h3>
+     <p class="o">Universidad Miguel Hernández de Elche</p>
+    </div>
+   </div>
+   </details>
+  </div>
+ </section>
+
+ <section class="row" id="estancias">
+  <h2 class="rowlab">Estancias</h2>
+  <div>
+   <div class="ent">
+    <p class="d">2024</p>
+    <div>
+     <h3>Universidad de Namur</h3>
+     <p class="o">Namur, Bélgica</p>
+     <p>Modelos de infección microbiana en epidermis humana reconstituida. Estancia corta como invitado.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2023</p>
+    <div>
+     <h3>Center for Neuroscience and Cell Biology, Universidad de Coímbra</h3>
+     <p class="o">Coímbra, Portugal. 3 meses</p>
+     <p>Ensayos antifúngicos con compuestos de origen botánico frente a hongos y levaduras de interés clínico.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2019</p>
+    <div>
+     <h3>Department of Biology, Carleton University</h3>
+     <p class="o">Ottawa, Canadá. 3 meses</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2018</p>
+    <div>
+     <h3>Netherlands Institute of Ecology (NIOO-KNAW)</h3>
+     <p class="o">Wageningen, Países Bajos. 2 meses</p>
+     <p>Departamento de Ecología Microbiana.</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2017 y 2020</p>
+    <div>
+     <h3>Servicio de Microbiología, Hospital General Universitario de Alicante</h3>
+     <p class="o">Alicante. 4 y 3 meses</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="row" id="docencia">
+  <h2 class="rowlab">Docencia</h2>
+  <div>
+   <dl class="pl">
+    <div><dt>Grado en Farmacia</dt><dd>Galénica II. Legislación y Deontología. Habilidades transversales para el futuro profesional de la farmacia.</dd></div>
+    <div><dt>Grado en Biotecnología</dt><dd>Proteómica. Estructura y Función de las Proteínas. Desarrollo de Moléculas Bioactivas.</dd></div>
+    <div><dt>Máster Erasmus Mundus EMOTION</dt><dd>Modelos de piel <i>in vitro</i> para ensayo y evaluación. Técnicas analíticas de productos e ingredientes para el cuidado de la piel. En inglés.</dd></div>
+    <div><dt>Máster en Biotecnología y Bioingeniería</dt><dd>Biotecnología en Nutracéuticos.</dd></div>
+    <div><dt>Doctorado en Ciencias Agroalimentarias, UASD</dt><dd>Biotecnología de los Fitoquímicos. Santo Domingo, República Dominicana. Valoración del alumnado: 5 sobre 5.</dd></div>
+    <div><dt>Dirección de trabajos</dt><dd>4 tesis doctorales y 12 trabajos de grado y máster, tres de ellos con matrícula de honor.</dd></div>
+    <div><dt>Cursos impartidos</dt><dd>Director de dos ediciones de «Técnicas para una comunicación científica efectiva» (UMH, 2025). AIReviewer, inteligencia artificial para el análisis masivo de información científica: Universidad Complutense, Universidad de Coímbra, NeurotechEU y COST.</dd></div>
+    <div><dt>Formación docente</dt><dd>Programa de Formación Inicial para la Docencia Universitaria, 100 horas (UMH, 2024).</dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section class="row" id="congresos">
+  <h2 class="rowlab">Congresos<i>Selección de 43 contribuciones.</i></h2>
+  <div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3>Reverse-engineering from a paradox: metabolomic insights from two randomized trials toward a naturally fermented urolithin complex</h3>
+     <p class="o">Polyphenols Applications 19th World Congress, Málaga. Ponencia oral premiada</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3>Steam explosion unlocks rice straw polyphenols for sustainable biorefinery applications</h3>
+     <p class="o">Polyphenols Applications 19th World Congress, Málaga. Ponencia oral</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025</p>
+    <div>
+     <h3>A new era in plant extract antioxidant capacity optimization</h3>
+     <p class="o">2nd International Electronic Conference on Antioxidants. Ponencia oral</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2023</p>
+    <div>
+     <h3>Valorization of the Agricultural By-Product of Rice Straw as a Source of Bioactive Polyphenols Using Artificial Intelligence</h3>
+     <p class="o">16th World Congress on Polyphenols Applications, Malta. Ponencia oral</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2023</p>
+    <div>
+     <h3>Valorización de la paja de arroz como subproducto agrícola</h3>
+     <p class="o">REVALIF, Santiago de Chile. Ponencia oral</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2018</p>
+    <div>
+     <h3>Antimicrobial capacity of two optimized Mediterranean plant extracts against clinical isolated strains of <i>Staphylococcus aureus</i></h3>
+     <p class="o">18th European Congress on Biotechnology, Ginebra. Ponencia oral</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2017</p>
+    <div>
+     <h3>Antimicrobial capacity of plant extracts and pure polyphenolic compounds on intrahospital pathogenic species</h3>
+     <p class="o">3rd World Congress on Antibiotics and Antibiotic Resistance, Milán. Ponencia oral</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="row" id="divulgacion">
+  <h2 class="rowlab">Divulgación<i>Selección de artículos, charlas y entrevistas.</i></h2>
+  <div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3><a href="https://www.larazon.es/comunidad-valenciana/convertir-paja-arroz-envase-alimentos-reto-cientifico-desperdicio_202610136acdf15a6e8df44596afc584.html">Convertir la paja del arroz en un envase para alimentos: el reto científico contra el desperdicio</a></h3>
+     <p class="o">La Razón</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3><a href="https://www.levante-emv.com/ribera/2026/10/13/paja-arroz-sueca-cullera-convierte-135273307.html">La paja del arroz de Sueca y Cullera se convierte en materia prima para envases alimentarios inteligentes</a></h3>
+     <p class="o">Levante-EMV</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3><a href="https://biermann-medizin.de/hautmykosen-zistrosenextrakt-zeigt-fungizide-aktivitaet/">Hautmykosen: Zistrosenextrakt zeigt fungizide Aktivität</a></h3>
+     <p class="o">Biermann Medizin, Alemania</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2026</p>
+    <div>
+     <h3><a href="https://youtu.be/2uYEgPGWDyI">Inteligencia artificial y sostenibilidad</a></h3>
+     <p class="o">Entrevista en Teleelx</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025</p>
+    <div>
+     <h3><a href="https://www.nationalgeographic.com.es/medio-ambiente/tradicion-ciencia-se-une-para-solucionar-problematica-paja-arroz-valencia_24457">Tradición y ciencia se unen para solucionar la problemática de la paja del arroz en Valencia</a></h3>
+     <p class="o">National Geographic España</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025</p>
+    <div>
+     <h3><a href="https://www.pintofscience.es/event/ELX-secretos-que-nos-cuentan-las-plantas-y-la-ceramica">Plants vs. Superbugs: The Invisible War</a></h3>
+     <p class="o">Pint of Science, Elche</p>
+    </div>
+   </div>
+   <div class="ent">
+    <p class="d">2025</p>
+    <div>
+     <h3><a href="https://www.innovaspain.com/ricecycle-paja-de-arroz-economia-circular-residuo-daniel-nina-carasso-francisco-javier-alvarez/">RiceCycle, una segunda vida para la paja de arroz</a></h3>
+     <p class="o">Entrevista en Innovaspain</p>
+    </div>
+   </div>
+   <p class="note">Cocreador de «Ciencia en Elche» en Instagram y TikTok. Presentador y moderador de Ciencia con Tapas.</p>
+  </div>
+ </section>
+
+ <section class="row" id="gestion">
+  <h2 class="rowlab">Gestión y edición</h2>
+  <div>
+   <dl class="pl">
+    <div><dt>Editor invitado</dt><dd>Tres números especiales de <em>Antioxidants</em> y uno de <em>Applied Sciences</em> (MDPI).</dd></div>
+    <div><dt>Redes europeas</dt><dd>Líder de grupo de trabajo en la acción COST FoodWaStop, con 31 investigadores internacionales.</dd></div>
+    <div><dt>Dirección y comités</dt><dd>Consejo de Dirección, Comité de Formación y Comité de Divulgación Científica del IDiBE. Representante de los investigadores R2 de la UMH en la auditoría europea del sello HRS4R.</dd></div>
+    <div><dt>Revisor en 16 revistas</dt><dd><em>International Journal of Biological Macromolecules, International Journal of Molecular Sciences, Antibiotics, Microorganisms, Molecules, Foods, Plants, Genes, Water, Applied Sciences, Current Plant Biology, Microbiology Research, Current Issues in Molecular Biology, Veterinary Sciences, BMC Research Notes</em> e <em>International Journal of Peptide Research and Therapeutics.</em></dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <section class="row" id="idiomas">
+  <h2 class="rowlab">Idiomas</h2>
+  <div>
+   <dl class="pl lang">
+    <div><dt>Español</dt><dd>C2</dd></div>
+    <div><dt>Inglés</dt><dd>C1</dd></div>
+    <div><dt>Catalán</dt><dd>C1</dd></div>
+    <div><dt>Japonés</dt><dd>A1</dd></div>
+   </dl>
+  </div>
+ </section>
+
+ <footer>
+  <p>Actualizado en diciembre de 2026.</p>
+ </footer>
+
+</div></div>
+
+<script>
+// Guardar en PDF usa la impresión del navegador; antes se abren los desplegables.
+(function(){
+ var b=document.getElementById('pdf'),cerrados=[];
+ b.hidden=false;
+ b.addEventListener('click',function(){window.print();});
+ addEventListener('beforeprint',function(){
+  cerrados=[].slice.call(document.querySelectorAll('details:not([open])'));
+  cerrados.forEach(function(d){d.open=true;});
+ });
+ addEventListener('afterprint',function(){cerrados.forEach(function(d){d.open=false;});});
+})();
+</script>
+
+</body>
+</html>

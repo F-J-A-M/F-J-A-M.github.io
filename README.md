@@ -7,8 +7,12 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Un único archivo, `index.html`, con el HTML y los estilos dentro. No hay
-dependencias, ni instalación, ni paso de compilación: editar ese archivo y
+Dos páginas, cada una en un único archivo con el HTML y los estilos dentro:
+
+- `index.html`, la portada.
+- `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
+
+No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
 
 La portada presenta las líneas de trabajo y enlaza las herramientas de cálculo
@@ -28,6 +32,15 @@ subcarpetas de este dominio:
 2. Añadir una tarjeta más en la sección «Herramientas» de este `index.html`,
    copiando la estructura de las que ya hay y cambiando el enlace, el título y
    la descripción.
+
+## Cómo actualizar el currículum
+
+En `cv/index.html`, copiar un bloque `<div class="ent">` (o un `<li>` en
+Publicaciones) y cambiar el contenido. Al añadir artículos o proyectos hay que
+revisar también las cifras de la cabecera y la fecha del pie.
+
+El CVN original no debe subirse a este repositorio, que es público: contiene
+DNI, domicilio, teléfono y datos de estudiantes.
 
 ## Líneas de investigación
 

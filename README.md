@@ -7,7 +7,7 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Seis páginas, cada una en un único archivo con todo dentro:
+Siete páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
@@ -20,6 +20,11 @@ Seis páginas, cada una en un único archivo con todo dentro:
 - `optimizador-extraccion/index.html`, el Optimizador de extracciones, servido en
   <https://f-j-a-m.github.io/optimizador-extraccion/>. Lo acompaña
   `pera-ejemplo.csv`, con los datos de su ejemplo.
+- `antibacterianos/index.html`, la base de datos de actividad antibacteriana,
+  servida en <https://f-j-a-m.github.io/antibacterianos/>. La acompañan
+  `actividad-antibacteriana.csv` y `productos-naturales.csv`, las dos tablas
+  completas como archivo fijo para enlazarlas o leerlas desde un programa. Los
+  datos van también dentro del HTML, así que la página funciona sin ellos.
 
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
@@ -35,6 +40,7 @@ dominio:
 | Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> |
 | Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> |
 | AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> |
+| Actividad antibacteriana de productos naturales | este, en `antibacterianos/` | <https://f-j-a-m.github.io/antibacterianos/> |
 
 ## Versión en inglés
 
@@ -99,6 +105,51 @@ Los datos de `pera-ejemplo.csv` son la tabla 3 de
 CC BY 4.0. Los datos propios del laboratorio no deben subirse aquí: el repositorio
 es público.
 
+## Base de datos de actividad antibacteriana
+
+`antibacterianos/index.html` recoge 174 medidas de actividad y 68 productos
+naturales antibacterianos. No es una revisión sistemática: son las tablas de
+tres artículos publicados en acceso abierto con licencia CC BY, transcritas y
+normalizadas.
+
+| Fuente | Qué aporta |
+|---|---|
+| [10.3390/antibiotics12020327](https://doi.org/10.3390/antibiotics12020327) | Tabla 1, 172 CMI de extractos de *Cistus* |
+| [10.3390/biomedicines8100405](https://doi.org/10.3390/biomedicines8100405) | Tabla 1, 68 productos naturales con su mecanismo |
+| [10.1038/s41598-020-80003-y](https://doi.org/10.1038/s41598-020-80003-y) | las dos CMI₅₀ de *Punica granatum* frente a SARM y SASM |
+
+Las referencias numeradas de esas tablas (`[31]`, `[36]`…) se resolvieron a
+citas reales con la API de Crossref, de modo que cada fila enlaza con el estudio
+que hizo la medida, no solo con la revisión que la recopiló. Los nombres de las
+bacterias se normalizaron (el artículo original escribe «E. hirea» y
+«S. montevideo»), y se les asignó la tinción de Gram por género.
+
+### Cómo añadir datos
+
+Los datos van en un `<script type="application/json" id="datos">` dentro del
+propio HTML, con esta forma:
+
+```
+{"refs":[{"n":31,"doi":…,"autor":…,"anio":…,"titulo":…,"revista":…}, …],
+ "act":[{"org":…,"parte":…,"prep":…,"bac":…,"cepa":…,"gram":"+|-",
+         "val":12.5,"op":"=","u":"mg/mL","medida":"CMI|CMI50",
+         "nota":…,"r":[índices en refs],"comp":"DOI de la recopilación",
+         "propio":false}, …],
+ "np":[{"prod":…,"org":…,"tipo":…,"esp":…,"mec":…,"diana":…,"uso":…,
+        "r":[…],"comp":…,"propio":false}, …]}
+```
+
+Para añadir filas: se amplía ese JSON y se regeneran los dos CSV con los mismos
+encabezados que usa la página. `propio` marca las medidas hechas en estudios
+propios, que la página puede filtrar. **Solo valores leídos en una fuente
+verificada: nada estimado ni redondeado a ojo.** Si una fila no tiene
+referencia resoluble, es mejor no incluirla.
+
+Las figuras usan dos colores de serie (`--s1` azul para Gram +, `--s2` naranja
+para Gram −) comprobados con el validador de paleta de la guía de visualización:
+pasan separación por daltonismo y contraste en claro y en oscuro. Si se cambian,
+hay que volver a comprobarlos.
+
 ## Cómo añadir una herramienta nueva
 
 1. Crear un repositorio público con su `index.html` y activar GitHub Pages en
@@ -140,9 +191,11 @@ los PDF.
 
 ## Licencia y cita de las herramientas
 
-El código de `aireviewer/` y de `optimizador-extraccion/` tiene licencia MIT; cada
-carpeta incluye su `LICENSE`. No cubre los textos de la portada y el currículum ni
-los datos de ejemplo, que conservan la suya.
+El código de `aireviewer/`, `optimizador-extraccion/` y `antibacterianos/` tiene
+licencia MIT; cada carpeta incluye su `LICENSE`. No cubre los textos de la portada
+y el currículum ni los datos de ejemplo, que conservan la suya. Los datos de
+`antibacterianos/` proceden de artículos con licencia CC BY 4.0 y se ofrecen con
+esa misma licencia, no con la MIT.
 
 Cada herramienta ofrece su cita en texto, BibTeX y RIS. AIReviewer pide citar el
 artículo; las demás, la propia herramienta. En esas, cuando haya DOI de Zenodo basta

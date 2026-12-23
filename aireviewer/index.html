@@ -29,6 +29,7 @@
  "applicationCategory": "EducationalApplication",
  "operatingSystem": "Any",
  "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -354,7 +355,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
  <div class="card">
   <h3>Si te resulta útil, cítalo</h3>
   <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
-  <button class="ghost sm" data-copy="citeT">Copiar la cita</button>
+  <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
   <details style="margin-top:18px"><summary>Cómo funciona y en qué cambia respecto al artículo</summary>
    <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
     <p>Se mantiene la idea original: limpiar títulos y resúmenes, reducir cada palabra a su raíz (Porter2), ponderarlas con TF-IDF y agrupar los artículos con k-means, eligiendo el número de temas con la silueta y el codo.</p>
@@ -364,7 +365,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
    </div></details>
   <details style="margin-top:8px"><summary>Sobre los datos de ejemplo</summary><p style="margin-top:10px;max-width:78ch;font-size:15px">116 artículos que mencionan <i>Cistus</i>, obtenidos de PubMed en diciembre de 2026, de un grupo de revistas de acceso abierto y todos con licencia Creative Commons Atribución (CC BY). Es una muestra para probar la herramienta, no una búsqueda exhaustiva ni el corpus del artículo. Autores, revista, DOI y licencia de cada uno figuran en el propio archivo; las citas son las de Crossref en esa fecha.</p></details>
  </div>
- <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto: esta página es un único archivo que puedes guardar, revisar y modificar.</footer>
+ <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.</footer>
 </div></section>
 
 <dialog id="dlg" aria-labelledby="dT"><button class="ghost x" id="dX" aria-label="Cerrar">✕</button><h3 id="dT"></h3><p class="hint" id="dM" style="margin-top:8px"></p><p id="dK" style="margin-top:12px"></p><p id="dAbs" lang="en"></p><div class="row" id="dL"></div><div id="dN" style="margin-top:20px"></div></dialog>
@@ -1228,6 +1229,30 @@ document.addEventListener('pointerleave',()=>tip.hidden=true);addEventListener('
 const redraw=()=>{if(S.R&&!$('res').hidden){drawTopics();drawNamed();drawK()}};
 let rT,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rT);rT=setTimeout(redraw,150)});mq.addEventListener('change',redraw);
 document.fonts?.ready.then(()=>{if(S.R)redraw()});
+</script>
+<script>
+// Cita del artículo en BibTeX y RIS.
+(function(){
+ var clave='AlvarezMartinez2023AIReviewer',
+  bib=String.raw`@article{AlvarezMartinez2023AIReviewer,
+  author = {Álvarez-Martínez, Francisco Javier and Borrás-Rocher, Fernando and Micol, Vicente and Barrajón-Catalán, Enrique},
+  title = {Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of {Cistus} Plants as Proof of Concept},
+  journal = {Antibiotics},
+  year = {2023},
+  volume = {12},
+  number = {2},
+  pages = {327},
+  doi = {10.3390/antibiotics12020327}
+}
+`,
+  ris=['TY  - JOUR','AU  - Álvarez-Martínez, Francisco Javier','AU  - Borrás-Rocher, Fernando','AU  - Micol, Vicente','AU  - Barrajón-Catalán, Enrique','TI  - Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of Cistus Plants as Proof of Concept','JO  - Antibiotics','PY  - 2023','VL  - 12','IS  - 2','SP  - 327','DO  - 10.3390/antibiotics12020327','UR  - https://doi.org/10.3390/antibiotics12020327','ER  - ',''].join('\r\n');
+ document.getElementById('citar').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cita]');if(!b)return;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b.dataset.cita==='bib'?bib:ris],{type:'text/plain;charset=utf-8'}));
+  a.download=clave+'.'+b.dataset.cita;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
 </script>
 </body>
 </html>

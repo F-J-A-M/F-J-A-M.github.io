@@ -29,6 +29,7 @@
  "applicationCategory": "EducationalApplication",
  "operatingSystem": "Any",
  "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -359,7 +360,13 @@ footer{font-size:14.5px;color:var(--mut)}
    <details><summary>Bibliografía del método</summary><ul style="margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px" id="refs"></ul></details>
   </div>
  </div>
- <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto: esta página es un único archivo que puedes guardar, revisar y modificar.</footer>
+  <div class="card" id="citar" style="margin-top:16px">
+   <h3>Cómo citar</h3>
+   <p class="hint" style="margin:8px 0 6px">Si te resulta útil en una publicación, cítala así:</p>
+   <p style="margin:0 0 14px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a></p>
+   <div class="row"><button type="button" class="ghost sm" data-cita="txt">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  </div>
+ <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.</footer>
 </div></section>
 <div id="tip" hidden></div>
 <script id="motor">
@@ -1317,6 +1324,28 @@ function showResume(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}cat
 function hero(){const N=70,Z=new Float64Array(N*N),z=(t,p)=>275.7+3.3*t+41.2*p-23.07*t*t-59.21*p*p-20.12*t*p;for(let j=0;j<N;j++)for(let i=0;i<N;i++)Z[j*N+i]=z(-2.7+4.6*i/(N-1),-1.75+3.7*j/(N-1));const X=i=>i/(N-1)*860,Y=j=>620-j/(N-1)*620;let s='';for(let L=40;L<=280;L+=20){const r=iso(Z,N,N,L),m=L%60===40;s+=`<path d="${ringPath(r,X,Y)}" fill="#76bb9c" fill-opacity=".035" fill-rule="evenodd"/>`;for(const l of isoLines(r)){s+=`<path d="${linePath(l,X,Y)}" fill="none" stroke="#76bb9c" stroke-width="${m?1.7:.8}" stroke-opacity="${m?.75:.5}"/>`;if(m&&L<280){const q=l[Math.floor(l.length*.3)];s+=T(X(q[0]),Y(q[1])+4,L,{a:'middle',s:13,c:'#9fd3ba',h:'#123a32'})}}}
  const px=v=>(v+2.7)/4.6*860,py=v=>620-(v+1.75)/3.7*620;s+=Star(px(-.08),py(.36),15,'#ffa04d','#123a32');$('topo').innerHTML=`<svg viewBox="0 0 860 620" preserveAspectRatio="xMidYMid slice">${s}</svg>`}
 hero();showResume();document.fonts?.ready.then(redrawAll);
+</script>
+<script>
+// Cómo citar. Cuando la herramienta tenga DOI en Zenodo, se pone en DOI (sin https://doi.org/) y cambia en todas partes.
+(function(){
+ var DOI='',TITULO='Optimizador de extracciones',WEB='https://f-j-a-m.github.io/optimizador-extraccion/',ANIO='2026',clave='AlvarezMartinez2026Optimizador',
+  dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
+  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
+  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+ e.href=dir;e.textContent=dir;e.style.color='inherit';
+ t.textContent='Álvarez-Martínez FJ. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
+ document.getElementById('citar').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cita]');if(!b)return;
+  if(b.dataset.cita==='txt'){
+   var o=b.textContent,fin=function(t){b.textContent=t;setTimeout(function(){b.textContent=o;},1800);};
+   navigator.clipboard.writeText(document.getElementById('citaT').textContent).then(function(){fin('Copiada');},function(){fin('No se ha podido copiar');});
+   return;
+  }
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b.dataset.cita==='bib'?bib:ris],{type:'text/plain;charset=utf-8'}));
+  a.download=clave+'.'+b.dataset.cita;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
 </script>
 </body>
 </html>

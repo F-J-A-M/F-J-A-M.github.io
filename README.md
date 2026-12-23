@@ -138,6 +138,16 @@ El CVN original no debe subirse a este repositorio, que es público: contiene
 DNI, domicilio, teléfono y datos de estudiantes. Por eso `.gitignore` excluye
 los PDF.
 
+## Licencia y cita de las herramientas
+
+El código de `aireviewer/` y de `optimizador-extraccion/` tiene licencia MIT; cada
+carpeta incluye su `LICENSE`. No cubre los textos de la portada y el currículum ni
+los datos de ejemplo, que conservan la suya.
+
+Cada herramienta ofrece su cita en texto, BibTeX y RIS. AIReviewer pide citar el
+artículo; las demás, la propia herramienta. En esas, cuando haya DOI de Zenodo basta
+con ponerlo en `DOI`, en el último bloque de código de su `index.html`.
+
 ## Líneas de investigación
 
 - Valorización de subproductos agrícolas para el desarrollo sostenible.

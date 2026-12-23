@@ -179,7 +179,9 @@ Al añadir un artículo:
   valen SJR, CiteScore ni las webs que recopilan métricas.
 - Hay que ajustar las cifras de la cabecera y la fecha del pie.
 - No se listan *preprints* de artículos ya publicados, correcciones, conjuntos de
-  datos ni duplicados.
+  datos ni duplicados. Tampoco los programas y las herramientas depositados en
+  Zenodo: tienen DOI propio y aparecen en ORCID como obras, pero no son
+  publicaciones del currículum.
 
 Una vez al mes, una tarea programada de Claude compara esta lista con ORCID y
 Google Scholar. Si hay novedades, abre una *pull request* para revisarlas; nunca

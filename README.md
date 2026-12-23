@@ -7,10 +7,13 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Cuatro páginas, cada una en un único archivo con todo dentro:
+Seis páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
+- `en/index.html` y `en/cv/index.html`, las versiones en inglés de las dos
+  anteriores, servidas en <https://f-j-a-m.github.io/en/> y
+  <https://f-j-a-m.github.io/en/cv/>.
 - `aireviewer/index.html`, la herramienta AIReviewer, servida en
   <https://f-j-a-m.github.io/aireviewer/>. La acompaña `cistus-ejemplo.csv`, con
   los datos del botón de ejemplo.
@@ -32,6 +35,23 @@ dominio:
 | Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> |
 | Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> |
 | AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> |
+
+## Versión en inglés
+
+La portada y el currículum están en español y en inglés, en archivos separados.
+**Cualquier cambio en uno hay que hacerlo también en el otro.** Las publicaciones
+son iguales en los dos, salvo los textos de ayuda de `D1` y `Q1`.
+
+## Buscadores y enlaces compartidos
+
+- `sitemap.xml` lista todas las páginas, incluidas las herramientas de otros
+  repositorios. Al añadir una página o una herramienta, hay que añadirla ahí.
+- La cabecera de cada página lleva su descripción, la imagen que aparece al
+  compartir el enlace (en `img/`, de 1200 × 630) y datos estructurados de
+  schema.org. Si cambian el cargo o los perfiles, hay que actualizarlos también en
+  el bloque `application/ld+json` de las portadas y los currículums.
+- Los datos estructurados de los artículos los genera cada currículum a partir de
+  su propia lista: no hay que tocarlos.
 
 ## AIReviewer
 
@@ -84,14 +104,16 @@ es público.
 1. Crear un repositorio público con su `index.html` y activar GitHub Pages en
    Settings → Pages, con la rama `main` y la carpeta raíz. Queda servida en
    `https://f-j-a-m.github.io/<nombre-del-repositorio>/`.
-2. Añadir una tarjeta más en la sección «Herramientas» de este `index.html`,
-   copiando la estructura de las que ya hay y cambiando el enlace, el título y
-   la descripción.
+2. Añadir una tarjeta más en la sección «Herramientas» de `index.html` y de
+   `en/index.html`, copiando la estructura de las que ya hay y cambiando el enlace,
+   el título y la descripción.
+3. Añadir su dirección a `sitemap.xml`.
 
 ## Cómo actualizar el currículum
 
 En `cv/index.html`, copiar un bloque `<div class="ent">` (o un `<li>` en
-Publicaciones) y cambiar el contenido.
+Publicaciones) y cambiar el contenido. Después, hacer lo mismo en
+`en/cv/index.html`.
 
 Al añadir un artículo:
 

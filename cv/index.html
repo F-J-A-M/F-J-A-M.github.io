@@ -7,6 +7,64 @@
 <meta name="description" content="Currículum de Francisco Javier Álvarez-Martínez, Investigador Principal y Daniel Carasso Fellow en el IDiBE de la Universidad Miguel Hernández: experiencia, proyectos, publicaciones, premios y docencia.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Crect y='26' width='32' height='6' fill='%23e4002b'/%3E%3Cpath d='M8 21 14.4 5h3.2L24 21h-4l-1.2-3.4h-5.7L12 21zm6.2-6.4h3.6L16 9.4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://f-j-a-m.github.io/cv/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/cv/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/en/cv/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/en/cv/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://f-j-a-m.github.io/cv/">
+<meta property="og:title" content="Currículum · Francisco Javier Álvarez-Martínez">
+<meta property="og:description" content="Currículum de Francisco Javier Álvarez-Martínez, Investigador Principal y Daniel Carasso Fellow en el IDiBE de la Universidad Miguel Hernández: experiencia, proyectos, publicaciones, premios y docencia.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Francisco Javier Álvarez-Martínez. Compuestos bioactivos de origen natural">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "url": "https://f-j-a-m.github.io/cv/",
+ "inLanguage": "es",
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://f-j-a-m.github.io/#person",
+  "name": "Francisco Javier Álvarez-Martínez",
+  "givenName": "Francisco Javier",
+  "familyName": "Álvarez-Martínez",
+  "alternateName": [
+   "Francisco Javier Álvarez Martínez",
+   "Álvarez-Martínez FJ",
+   "F. J. Alvarez-Martinez"
+  ],
+  "url": "https://f-j-a-m.github.io/",
+  "jobTitle": "Investigador Principal",
+  "identifier": "https://orcid.org/0000-0002-5275-1282",
+  "affiliation": {
+   "@type": "ResearchOrganization",
+   "name": "Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche (IDiBE)",
+   "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidad Miguel Hernández de Elche"
+   }
+  },
+  "knowsAbout": [
+   "Compuestos bioactivos de origen natural",
+   "Polifenoles vegetales",
+   "Antimicrobianos de origen natural",
+   "Resistencia a los antibióticos",
+   "Valorización de subproductos agrícolas",
+   "Inteligencia artificial aplicada a la investigación"
+  ],
+  "sameAs": [
+   "https://orcid.org/0000-0002-5275-1282",
+   "https://scholar.google.com/citations?user=MjYBDNQAAAAJ",
+   "https://www.scopus.com/authid/detail.uri?authorId=57212089496",
+   "https://www.linkedin.com/in/francisco-javier-alvarez-martinez/"
+  ]
+ }
+}
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +97,7 @@ a{color:inherit}
 #mast{padding-block:22px clamp(30px,4vw,56px)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:clamp(30px,4.4vw,62px)}
 .bar a,.bar button{font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.5;color:inherit;text-decoration:none;background:none;border:0;border-bottom:2px solid var(--red);padding:0 0 1px;cursor:pointer}
+.acc{display:flex;flex-wrap:wrap;gap:10px 24px}
 .bar a:hover,.bar button:hover{color:var(--red)}
 h1{
  margin:0;font-size:clamp(33px,6.2vw,78px);
@@ -153,7 +212,7 @@ footer p{margin:0;max-width:70ch}
  <header id="mast">
   <div class="bar">
    <a href="../">← Inicio</a>
-   <button type="button" id="pdf" hidden>Guardar en PDF</button>
+   <span class="acc"><a href="../en/cv/" hreflang="en" lang="en">English</a><button type="button" id="pdf" hidden>Guardar en PDF</button></span>
   </div>
   <h1>Francisco Javier<br>Álvarez-Martínez</h1>
   <p class="lead">Investigador Principal y Daniel Carasso Fellow en el IDiBE de la Universidad Miguel Hernández de Elche. Doctor en Biología Molecular y Celular. Trabaja en compuestos bioactivos y antimicrobianos de origen natural, en la valorización de subproductos agrícolas y en inteligencia artificial aplicada a la investigación.</p>
@@ -789,6 +848,26 @@ footer p{margin:0;max-width:70ch}
   cerrados.forEach(function(d){d.open=true;});
  });
  addEventListener('afterprint',function(){cerrados.forEach(function(d){d.open=false;});});
+})();
+</script>
+
+<script>
+// Datos estructurados de los artículos para buscadores: salen de la propia lista, no hay que mantenerlos aparte.
+(function(){
+ var g=[].map.call(document.querySelectorAll('#publicaciones .pubs li'),function(li){
+  var a=li.querySelector('.pt a'),j=li.querySelector('.pj'),t=li.closest('ol').previousElementSibling,libro=!!t&&t.matches('.sub'),
+   o={'@type':libro?'Chapter':'ScholarlyArticle',
+    name:li.querySelector('.pt').textContent,
+    author:{'@type':'Person','@id':'https://f-j-a-m.github.io/#person',name:'Francisco Javier Álvarez-Martínez'},
+    datePublished:j.textContent.match(/, (20\d\d)/)[1],
+    isPartOf:{'@type':libro?'Book':'Periodical',name:j.querySelector('em').textContent}};
+  if(a){o.url=a.href;o.identifier=a.href;}
+  return o;
+ });
+ var s=document.createElement('script');
+ s.type='application/ld+json';
+ s.textContent=JSON.stringify({'@context':'https://schema.org','@graph':g});
+ document.head.appendChild(s);
 })();
 </script>
 

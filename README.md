@@ -7,25 +7,30 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Tres páginas, cada una en un único archivo con todo dentro:
+Cuatro páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
 - `aireviewer/index.html`, la herramienta AIReviewer, servida en
   <https://f-j-a-m.github.io/aireviewer/>. La acompaña `cistus-ejemplo.csv`, con
   los datos del botón de ejemplo.
+- `optimizador-extraccion/index.html`, el Optimizador de extracciones, servido en
+  <https://f-j-a-m.github.io/optimizador-extraccion/>. Lo acompaña
+  `pera-ejemplo.csv`, con los datos de su ejemplo.
 
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
 
 La portada presenta las líneas de trabajo y enlaza las herramientas de cálculo
-para el laboratorio. Salvo AIReviewer, que está en este repositorio, viven en los
-suyos y se sirven como subcarpetas de este dominio:
+para el laboratorio. AIReviewer y el Optimizador de extracciones están en este
+repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
+dominio:
 
 | Herramienta | Repositorio | Dirección |
 |---|---|---|
 | Analizador de placas MIC | [`analizador-mic`](https://github.com/F-J-A-M/analizador-mic) | <https://f-j-a-m.github.io/analizador-mic/> |
 | Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> |
+| Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> |
 | AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> |
 
 ## AIReviewer
@@ -47,6 +52,32 @@ El archivo tiene tres bloques de código:
 
 Los artículos de `cistus-ejemplo.csv` tienen licencia CC BY; la columna `License`
 indica cuál. Si se añaden otros, hay que comprobar antes que también la tengan.
+
+## Optimizador de extracciones
+
+Planifica y analiza estudios de superficie de respuesta: diseños Box-Behnken,
+central compuesto, Doehlert, factoriales y de cribado, con dos a siete factores y
+las respuestas que se quieran. Lee Excel, CSV o una tabla pegada, y exporta un
+informe en Word, las tablas en Excel, las figuras (PNG, TIFF y SVG con el ancho y
+la resolución de la revista) y el código en R y Python que repite el análisis.
+Todo se calcula en el navegador.
+
+El archivo tiene cuatro bloques de código:
+
+- `<script id="motor">`: estadística, diseños, ajuste de modelos y optimización, sin
+  nada de interfaz. Los diseños están en `DES`; para añadir otro basta con dar sus
+  puntos codificados y entre cuántos factores vale.
+- El segundo, la lectura de tablas y la escritura de Excel, Word, PNG y TIFF.
+- El tercero, las figuras. Los colores están al principio, en `RAMP` y `TH`.
+- El cuarto, la interfaz y los textos del artículo (`methods` y `results`).
+
+El motor se ha contrastado con R 4.3.3. Si se cambia, conviene descargar el código
+en R del ejemplo, ejecutarlo y comprobar que los números siguen coincidiendo.
+
+Los datos de `pera-ejemplo.csv` son la tabla 3 de
+[Nour et al. (2026)](https://doi.org/10.3390/molecules31111938), con licencia
+CC BY 4.0. Los datos propios del laboratorio no deben subirse aquí: el repositorio
+es público.
 
 ## Cómo añadir una herramienta nueva
 

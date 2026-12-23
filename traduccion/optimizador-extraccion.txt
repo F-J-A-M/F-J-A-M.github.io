@@ -79,7 +79,7 @@ destino: optimizador-extraccion/en/index.html
 - <option value="verde">Verde</option>
 + <option value="verde">Green</option>
 - <option value="gris">Grises</option>
-+ <option value="gris">Greys</option>
++ <option value="gris">Grays</option>
 - <option value="log">Logaritmo</option>
 + <option value="log">Logarithm</option>
 - IM=[[1,'Muy baja'],[2,'Baja'],[3,'Normal'],[4,'Alta'],[5,'Muy alta']]
@@ -101,7 +101,7 @@ destino: optimizador-extraccion/en/index.html
 - data-copyh="tMet">Copiar</button>
 + data-copyh="tMet">Copy</button>
 - for="rp">Color</label>
-+ for="rp">Colour</label>
++ for="rp">Color</label>
 - for="pA1">Eje horizontal</label>
 + for="pA1">Horizontal axis</label>
 - for="pA2">Eje vertical</label>
@@ -168,11 +168,11 @@ destino: optimizador-extraccion/en/index.html
 - content="Herramienta de diseño de experimentos y metodología de superficie de respuesta (RSM) para optimizar extracciones de compuestos bioactivos. Genera diseños Box-Behnken, central compuesto, Doehlert y factoriales, ajusta modelos cuadráticos con ANOVA, falta de ajuste y R² predictivo, dibuja contornos y superficies en 3D, optimiza varias respuestas con la función de deseabilidad y el frente de Pareto, y exporta figuras, tablas, informe en Word y código en R y Python. También llamada DoE, response surface methodology, Box-Behnken design, optimización multirrespuesta o alternativa a Design-Expert y Statgraphics."
 + content="Design of experiments and response surface methodology (RSM) tool for optimizing extractions of bioactive compounds. It generates Box-Behnken, central composite, Doehlert and factorial designs, fits quadratic models with ANOVA, lack of fit and predicted R², draws contour plots and 3D surfaces, optimizes several responses with the desirability function and the Pareto front, and exports figures, tables, a Word report and R and Python code. Also known as DoE, response surface methodology, Box-Behnken design, multi-response optimization or an alternative to Design-Expert and Statgraphics."
 - content="Optimizador de extracciones · Diseño de experimentos y superficie de respuesta"
-+ content="Extraction optimizer · Design of experiments and response surface"
++ content="Extraction Optimizer · Design of experiments and response surface"
 - content="es_ES"
 + content="en_US"
 - >Optimizador de extracciones · Diseño de experimentos y superficie de respuesta<
-+ >Extraction optimizer · Design of experiments and response surface<
++ >Extraction Optimizer · Design of experiments and response surface<
 - aria-label="Términos del modelo"
 + aria-label="Model terms"
 - aria-label="Unidades de la ecuación"
@@ -182,7 +182,7 @@ destino: optimizador-extraccion/en/index.html
 - aria-label="Resolución"
 + aria-label="Resolution"
 - >Optimizador de extracciones<
-+ >Extraction optimizer<
++ >Extraction Optimizer<
 - >Planifica los ensayos, comprueba si el modelo es fiable y encuentra las condiciones que mejor equilibran fenoles, actividad antioxidante, rendimiento o lo que midas. Sales con las figuras, las tablas y el texto del artículo.<
 + >Plan the runs, check whether the model is reliable and find the conditions that best balance phenolics, antioxidant activity, yield or whatever you measure. You leave with the figures, the tables and the text of the article.<
 - >Voy a empezar<
@@ -222,7 +222,7 @@ destino: optimizador-extraccion/en/index.html
 - >Diseño<
 + >Design<
 - >Puntos centrales<
-+ >Centre points<
++ >Center points<
 - >Repetir todo el diseño<
 + >Repeat the whole design<
 - >No, una vez<
@@ -250,7 +250,7 @@ destino: optimizador-extraccion/en/index.html
 - >Antes de buscar el óptimo conviene saber si el modelo predice. El dato clave es el R² predictivo: mide cómo de bien acierta cada ensayo cuando se ajusta sin él. Pulsa una respuesta para ver el detalle.<
 + >Before looking for the optimum it is worth knowing whether the model predicts. The key figure is the predicted R²: it measures how well it gets each run right when fitted without it. Click a response to see the details.<
 - >Modelo<
-+ >Reliability<
++ >Model<
 - >Transformación<
 + >Transformation<
 - >Ninguna<
@@ -274,13 +274,13 @@ destino: optimizador-extraccion/en/index.html
 - >Ensayos que más ayudarían a mejorar el modelo<
 + >Runs that would help the model the most<
 - >Si puedes hacer unos pocos ensayos más, estos son los que más información añaden a los que ya tienes. Hazlos como un bloque aparte, con dos o tres puntos centrales.<
-+ >If you can do a few more runs, these are the ones that add the most information to the ones you already have. Do them as a separate block, with two or three centre points.<
++ >If you can do a few more runs, these are the ones that add the most information to the ones you already have. Do them as a separate block, with two or three center points.<
 - >Superficies de respuesta<
 + >Response surfaces<
 - >Se dibujan con el modelo ajustado. Cada mapa muestra dos factores y deja los demás fijos en el valor que elijas aquí.<
 + >They are drawn with the fitted model. Each map shows two factors and holds the others fixed at the value you choose here.<
 - >Ir al centro<
-+ >Go to the centre<
++ >Go to the center<
 - >Ir al óptimo<
 + >Go to the optimum<
 - >Rayar la zona que los ensayos no cubren<
@@ -346,7 +346,7 @@ destino: optimizador-extraccion/en/index.html
 - >Lo que suele pedir un revisor<
 + >What a reviewer usually asks for<
 - >Lo resaltado solo lo sabes tú. Complétalo antes de usar el texto.<
-+ >What is highlighted only you know. Fill it in before you use the text.<
++ >Only you know the highlighted details: fill them in before you use the text.<
 - >Es un borrador con los números de este análisis. La interpretación química es tuya.<
 + >It is a draft with the numbers of this analysis. The chemical interpretation is yours.<
 - >Cómo funciona<
@@ -366,7 +366,7 @@ destino: optimizador-extraccion/en/index.html
 - >Límites<
 + >Limits<
 - >Los factores deben ser numéricos: si comparas disolventes distintos, analiza cada uno por separado. Las mezclas de disolventes que siempre suman 100 % necesitan un diseño de mezclas, que no está incluido; usa solo el porcentaje de uno de ellos. Un modelo cuadrático describe una zona concreta y no sirve fuera de ella.<
-+ >The factors must be numeric: if you are comparing different solvents, analyse each one separately. Solvent mixtures that always add up to 100% need a mixture design, which is not included; use the percentage of one of them only. A quadratic model describes one particular region and is no use outside it.<
++ >The factors must be numeric: if you are comparing different solvents, analyze each one separately. Solvent mixtures that always add up to 100% need a mixture design, which is not included; use the percentage of one of them only. A quadratic model describes one particular region and is no use outside it.<
 - >Datos del ejemplo<
 + >Example data<
 - >Tabla 3 de Nour V, Cicanci A, Corbu AR, Rumeus I, Ceclu L. Ultrasound-Assisted Extraction of Phenolics from Pear Pomace: Method Optimization, Phenolic Profile, and Antioxidant Capacity. <i>Molecules</i>. 2026;31(11):1938. <a href="https://doi.org/10.3390/molecules31111938">doi.org/10.3390/molecules31111938</a>. Licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Las dos réplicas de cada condición se han puesto como bloques, que es como se reproducen los valores publicados; el orden de los ensayos es el de la tabla. <a href="pera-ejemplo.csv" download>Descargar el CSV</a>.<
@@ -378,17 +378,15 @@ destino: optimizador-extraccion/en/index.html
 - >Si te resulta útil en una publicación, cítala así:<
 + >If you find it useful in a publication, please cite it as:<
 - >Álvarez-Martínez FJ. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a><
-+ >Álvarez-Martínez FJ. Extraction optimizer [web application]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/en/">https://f-j-a-m.github.io/optimizador-extraccion/en/</a><
++ >Álvarez-Martínez FJ. Extraction Optimizer [web application]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/en/">https://f-j-a-m.github.io/optimizador-extraccion/en/</a><
 - >Copiar la cita<
 + >Copy citation<
 - "name": "Optimizador de extracciones"
-+ "name": "Extraction optimizer"
++ "name": "Extraction Optimizer"
 - "description": "Diseña los ensayos, ajusta modelos de superficie de respuesta y encuentra las mejores condiciones de extracción para varias respuestas a la vez. Exporta figuras, tablas y texto para el artículo. Gratis, sin registro y sin que los datos salgan del navegador."
 + "description": "Design the runs, fit response surface models and find the best extraction conditions for several responses at once. Export figures, tables and text for the article. Free, no sign-up, and your data never leave the browser."
 - "inLanguage": "es"
 + "inLanguage": "en"
-- 'Central compuesto centrado en las caras'
-+ 'Face-centred central composite'
 - }» tiene siempre el mismo valor, así que no se puede estudiar su efecto.`
 + }” always has the same value, so its effect cannot be studied.`
 - `Faltan valores de «$
@@ -422,7 +420,7 @@ destino: optimizador-extraccion/en/index.html
 - }, cercano al ajustado ($
 + }, close to the adjusted one ($
 - 'No hay condiciones repetidas, así que no se puede comprobar la falta de ajuste. Añade puntos centrales.'
-+ 'There are no repeated conditions, so lack of fit cannot be checked. Add centre points.'
++ 'There are no repeated conditions, so lack of fit cannot be checked. Add center points.'
 - 'El modelo usa todos los niveles disponibles y no queda falta de ajuste que evaluar.'
 + 'The model uses every level available and there is no lack of fit left to assess.'
 - `Hay falta de ajuste (p $
@@ -457,8 +455,8 @@ destino: optimizador-extraccion/en/index.html
 + ' falls outside'
 - } de lo esperado. Revisa la anotación antes de decidir si se queda.`
 + } what was expected. Check the record before deciding whether it stays.`
-- } grados de libertad para estimar el error, muy pocos.`
-+ } degrees of freedom to estimate the error, very few.`
+- `Quedan ${m.dfe} grados de libertad para estimar el error, muy pocos.`
++ `That leaves ${m.dfe} degrees of freedom to estimate the error, which is very few.`
 - 'Fiable'
 + 'Predicts'
 - 'Con reservas'
@@ -483,8 +481,8 @@ destino: optimizador-extraccion/en/index.html
 + ` with $
 - ` en $
 + ` in $
-- } resultados por anotar.`
-+ } results still to be entered.`
+- ` Faltan ${miss} resultados por anotar.`
++ ` ${miss} results still to be entered.`
 - 'Indica qué columnas son factores y cuáles son respuestas.'
 + 'Say which columns are factors and which are responses.'
 - `Las $
@@ -500,7 +498,7 @@ destino: optimizador-extraccion/en/index.html
 - 'Todavía no hay datos suficientes para ajustar un modelo. Hacen falta más ensayos que términos.'
 + 'There are still not enough data to fit a model. More runs than terms are needed.'
 - }» no se ha podido analizar: $
-+ }” could not be analysed: $
++ }” could not be analyzed: $
 - 'todos sus valores son iguales'
 + 'all its values are the same'
 - 'le faltan datos'
@@ -523,10 +521,8 @@ destino: optimizador-extraccion/en/index.html
 + 'Dropping the terms that add nothing, the models predict better'
 - `Quitando los términos que no aportan, el modelo de $
 + `Dropping the terms that add nothing, the model for $
-- } predice mejor`
-+ } predicts better`
-- }de $
-+ }of $
+- } predice mejor`}. R² predictivo: $
++ } predicts better`}. Predicted R²: $
 - 'los modelos reducidos'
 + 'the reduced models'
 - 'el reducido'
@@ -543,10 +539,8 @@ destino: optimizador-extraccion/en/index.html
 + 'It includes every term the design allows to be estimated. This is the usual choice in articles.'
 - ` Box-Cox sugiere una transformación: $
 + ` Box-Cox suggests a transformation: $
-- 'raíz cuadrada'
-+ 'square root'
-- } (λ entre $
-+ } (λ between $
+- } (λ entre ${E(bc.lo,2)} y $
++ } (λ between ${E(bc.lo,2)} and $
 - ' disabled title="Lo necesita otro término del modelo"'
 + ' disabled title="Another term of the model needs it"'
 - 'Lineal'
@@ -633,8 +627,8 @@ destino: optimizador-extraccion/en/index.html
 + }. The best value may lie beyond the interval studied; if it is feasible, widen it on that side.`
 - `Moviendo un solo factor desde el óptimo, ninguna respuesta empeora más de un $
 + `Moving a single factor away from the optimum, no response gets worse by more than $
-- } esté entre $
-+ } is between $
+- mientras ${P.F.map((f,j)=>`${esc(f.name)} esté entre ${E(t.r[j][0],f.d)} y $
++ as long as ${P.F.map((f,j)=>`${esc(f.name)} is between ${E(t.r[j][0],f.d)} and $
 - }. En los mapas, la línea naranja marca ese margen.`
 + }. On the maps, the orange line marks that margin.`
 - `Se han simulado 400 versiones de los modelos compatibles con tus datos. Las barras muestran dónde cae el óptimo en el 90 % de ellas.`
@@ -668,7 +662,7 @@ destino: optimizador-extraccion/en/index.html
 - 'Hay condiciones repetidas para estimar el error experimental.'
 + 'There are repeated conditions to estimate the experimental error.'
 - 'Hay pocas condiciones repetidas: el error experimental se estima mal. Lo habitual son al menos tres puntos centrales.'
-+ 'There are few repeated conditions: the experimental error is poorly estimated. At least three centre points is the usual choice.'
++ 'There are few repeated conditions: the experimental error is poorly estimated. At least three center points is the usual choice.'
 - `El R² predictivo no es positivo en $
 + `The predicted R² is not positive for $
 - }. Un revisor puede rechazar las conclusiones basadas en ese modelo.`
@@ -712,7 +706,7 @@ destino: optimizador-extraccion/en/index.html
 - 'Todas las combinaciones de tres niveles. Muy completo, pero caro.'
 + 'Every combination of three levels. Very thorough, but expensive.'
 - 'Dos niveles y centro. Para saber qué factores importan y si interaccionan.'
-+ 'Two levels and a centre. To find out which factors matter and whether they interact.'
++ 'Two levels and a center. To find out which factors matter and whether they interact.'
 - 'Una parte del factorial. Criba muchos factores con pocos ensayos.'
 + 'Part of the factorial. It screens many factors with few runs.'
 - 'Doce ensayos para cribar hasta siete factores. Solo efectos principales.'
@@ -729,10 +723,10 @@ destino: optimizador-extraccion/en/index.html
 + }" aria-label="Unit of response $
 - 'Recomendado para empezar con tantos factores'
 + 'Recommended to start with this many factors'
-- } grados de libertad para estimar el error.$
-+ } degrees of freedom to estimate the error.$
+- . Quedan ${df} grados de libertad para estimar el error.$
++ . That leaves ${df} degrees of freedom to estimate the error.$
 - ' Son pocos: dos puntos centrales más ayudan bastante.'
-+ ' That is few: two more centre points help quite a lot.'
++ ' That is few: two more center points help quite a lot.'
 - >Revisa los límites de «$
 + >Check the limits of “$
 - }»: hacen falta dos números y el mínimo debe ser menor que el máximo.<
@@ -775,13 +769,150 @@ destino: optimizador-extraccion/en/index.html
 + 'Preparing the report with its figures…'
 - 'Preparando las figuras…'
 + 'Preparing the figures…'
-- >Intervalo de predicción: $
-+ >Prediction interval: $
+- >Intervalo de predicción: ${E(q.pi[0],d)} a $
++ >Prediction interval: ${E(q.pi[0],d)} to $
 - 'Optimizador de extracciones'
-+ 'Extraction optimizer'
++ 'Extraction Optimizer'
 - '  note = {Aplicación web},'
 + '  note = {Web application},'
 - ' [aplicación web]. '
 + ' [web application]. '
 - 'No se ha podido copiar'
 + 'Could not copy'
+
+# Etiquetas cortas, conectores y formato de los números de la interfaz
+- es:'Box-Behnken'
++ es:'Box-Behnken',ui:'Box-Behnken'
+- es:'Central compuesto centrado en las caras'
++ es:'Central compuesto centrado en las caras',ui:'Face-centered central composite'
+- es:'Central compuesto rotable'
++ es:'Central compuesto rotable',ui:'Rotatable central composite'
+- es:'Doehlert'
++ es:'Doehlert',ui:'Doehlert'
+- es:'Factorial completo a tres niveles'
++ es:'Factorial completo a tres niveles',ui:'Three-level full factorial'
+- es:'Factorial completo a dos niveles'
++ es:'Factorial completo a dos niveles',ui:'Two-level full factorial'
+- es:'Factorial fraccionado'
++ es:'Factorial fraccionado',ui:'Fractional factorial'
+- es:'Plackett-Burman'
++ es:'Plackett-Burman',ui:'Plackett-Burman'
+- DES[P.des.type].es
++ DES[P.des.type].ui
+- <b>${D.es}</b>
++ <b>${D.ui}</b>
+- '&lt; 0,001'
++ '&lt; 0.001'
+- a.slice(0,-1).join(', ')+' y '+
++ a.slice(0,-1).join(', ')+' and '+
+- 'Columna '
++ 'Column '
+- <b>Ensayo $
++ <b>Run $
+- <span>Observado $
++ <span>Observed $
+- , predicho $
++ , predicted $
+- Coeficiente codificado ${fq(M[i].tc[q].b,4).replace(".",",")}
++ Coded coefficient ${fq(M[i].tc[q].b,4)}
+- ${E(u.lo,P.F[u.j].d)} a $
++ ${E(u.lo,P.F[u.j].d)} to $
+- String(v).replace('.',',')
++ String(v)
+- String(f[k]).replace('.',',')
++ String(f[k])
+- String(x).replace('.',',')
++ String(x)
+- , fila $
++ , row $
+- 'factores'} (${F.map(f=>esc(f.name)).join(', ')}) y $
++ 'factors'} (${F.map(f=>esc(f.name)).join(', ')}) and $
+- 'respuesta':'respuestas'}.`
++ 'response':'responses'}.`
+- 'punto central':'puntos centrales'
++ 'center point':'center points'
+- } bloques`
++ } blocks`
+- <th class="n">R² ajustado</th><th class="n">R² predictivo</th>
++ <th class="n">Adjusted R²</th><th class="n">Predicted R²</th>
+- ', ':''}de ${E(M[i].full.pred,2)} a $
++ ', ':''}from ${E(M[i].full.pred,2)} to $
+- id="useRed">Usar $
++ id="useRed">Use $
+- inv:'inversa',log:'logaritmo',sqrt:'raíz cuadrada'
++ inv:'inverse',log:'logarithm',sqrt:'square root'
+- <th class="n">Valor</th>
++ <th class="n">Value</th>
+- ${E(p.pi[0],d)} a $
++ ${E(p.pi[0],d)} to $
+- 'Valor objetivo'
++ 'Target value'
+- <th>Preferencia</th>
++ <th>Preference</th>
+- "Preferencia sobre $
++ "Preference for $
+- 'Valor fijo')
++ 'Fixed value')
+- <th class="n">Deseabilidad</th>
++ <th class="n">Desirability</th>
+- <b>Global</b>
++ <b>Overall</b>
+- <th class="n">Predicho</th>
++ <th class="n">Predicted</th>
+- <th class="n">Diferencia</th><th>Resultado</th>
++ <th class="n">Difference</th><th>Result</th>
+- }Confirmado</span>
++ }Confirmed</span>
+- 'Etanol'
++ 'Ethanol'
+- 'Tiempo'
++ 'Time'
+- 'Temperatura'
++ 'Temperature'
+- 'Fenoles totales'
++ 'Total phenolics'
+- 'Capacidad antioxidante'
++ 'Antioxidant capacity'
+- 'Rendimiento'
++ 'Yield'
+- <span>Factor</span><span>Unidad</span>
++ <span>Factor</span><span>Unit</span>
+- ['name','Nombre'],['unit','Unidad']
++ ['name','Name'],['unit','Unit']
+- <small>ensayos</small>
++ <small>runs</small>
+- 'Recomendado'}
++ 'Recommended'}
+- String(v).replace('.',',')).join(', ')
++ String(v)).join(', ')
+- `Niveles. $
++ `Levels. $
+- } ensayos.$
++ } runs.$
+-  Fecha: ____________ Responsable: _
++  Date: ____________ Operator: _
+- >Notas</th>
++ >Notes</th>
+- 'Preparando…'
++ 'Preparing…'
+- 'Descargado.'
++ 'Downloaded.'
+- t='Copiado'
++ t='Copied'
+- fin('Copiada')
++ fin('Copied')
+- <b>Deseabilidad $
++ <b>Desirability $
+- <span>IC 95 %: ${E(q.p[2],d)} a $
++ <span>95% CI: ${E(q.p[2],d)} to $
+
+# Créditos
+- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.<
++ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.<
+~ Borrás-Rocher
+~ Barrajón-Catalán
+~ es:'Central compuesto centrado en las caras'
+
+# Imagen al compartir el enlace
+- img/tarjeta-optimizador.png
++ img/tarjeta-optimizador-en.png

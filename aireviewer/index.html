@@ -44,6 +44,11 @@
   "name": "Francisco Javier Álvarez-Martínez",
   "sameAs": "https://orcid.org/0000-0002-5275-1282"
  },
+ "contributor": [
+  {"@type": "Person", "name": "Fernando Borrás-Rocher"},
+  {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
+  {"@type": "Person", "name": "Vicente Micol"}
+ ],
  "citation": "https://doi.org/10.3390/antibiotics12020327"
 }
 </script>
@@ -363,6 +368,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
   <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
   <p class="hint" style="margin:0 0 12px">Esta página, como programa, está archivada en Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cita el artículo; el DOI del programa solo hace falta si quieres señalar la versión que usaste.</p>
   <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.</p>
   <details style="margin-top:18px"><summary>Cómo funciona y en qué cambia respecto al artículo</summary>
    <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
     <p>Se mantiene la idea original: limpiar títulos y resúmenes, reducir cada palabra a su raíz (Porter2), ponderarlas con TF-IDF y agrupar los artículos con k-means, eligiendo el número de temas con la silueta y el codo.</p>
@@ -1008,7 +1014,7 @@ function mapSVG(W,t,bg){
   q.x=bx;q.y=by;put.push(q)}
  for(const q of lb){if(S.focus>=0&&q.g!==S.focus)continue;const k=col(t,q.g);s+=`<g><rect x="${q.x.toFixed(1)}" y="${(q.y-13).toFixed(1)}" width="${q.w.toFixed(1)}" height="26" rx="13" fill="${t.bg}" fill-opacity=".93" stroke="${k}" stroke-width="1.5"/><circle cx="${(q.x+13).toFixed(1)}" cy="${q.y.toFixed(1)}" r="10" fill="${k}"/><text x="${(q.x+13).toFixed(1)}" y="${(q.y+4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="${on(k)}">${q.g+1}</text>${q.t?`<text x="${(q.x+28).toFixed(1)}" y="${(q.y+fs*.35).toFixed(1)}" font-size="${fs}" font-weight="600" fill="${t.ink}">${esc(q.t)}</text>`:''}</g>`}
  S.xy=bg?S.xy:xy;
- return svg(W,H,s,L('Mapa de artículos coloreados por tema','Map of articles coloured by topic'),bg&&t.bg);
+ return svg(W,H,s,L('Mapa de artículos coloreados por tema','Map of articles colored by topic'),bg&&t.bg);
 }
 const wOf=id=>Math.max(260,Math.floor($(id).clientWidth||600));
 function drawMap(){$('fMap').innerHTML=mapSVG(wOf('fMap'),TH(isDark()));for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===S.mode);
@@ -1147,7 +1153,7 @@ function openDoc(i){
 /* ---------- método y exportación ---------- */
 function drawMethods(){
  const m=S.M[S.k],X=S.R.X,o=S.o,c=S.c,e=(v,d=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
- $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analysed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialisation, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
+ $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analyzed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialization, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
 const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
 const FIG={mapa:[mapSVG,1100],evolucion:[stackSVG,1000],tendencias:[smallSVG,1000],palabras:[barsSVG,640],nube:[cloudSVG,760],alza:[riseSVG,1000],'silueta-k':[FK.fSil,560],'estabilidad-k':[FK.fStab,560],'codo-k':[FK.fElb,560],silueta:[silpSVG,760]};
 async function figure(n,png){

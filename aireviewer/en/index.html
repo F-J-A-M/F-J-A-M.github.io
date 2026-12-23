@@ -16,7 +16,7 @@
 <meta property="og:title" content="AIReviewer · Topic map of the scientific literature">
 <meta property="og:description" content="Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser.">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-aireviewer.png">
+<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-aireviewer-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="AIReviewer · Topic map of the scientific literature">
@@ -44,6 +44,11 @@
   "name": "Francisco Javier Álvarez-Martínez",
   "sameAs": "https://orcid.org/0000-0002-5275-1282"
  },
+ "contributor": [
+  {"@type": "Person", "name": "Fernando Borrás-Rocher"},
+  {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
+  {"@type": "Person", "name": "Vicente Micol"}
+ ],
  "citation": "https://doi.org/10.3390/antibiotics12020327"
 }
 </script>
@@ -235,7 +240,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
     <div><dt>Scopus</dt><dd>Select the results, click “Export” and choose CSV. Also tick “Abstract”, which is not ticked by default.</dd></div>
     <div><dt>Web of Science</dt><dd>“Export”, format “Plain text file” or “Excel”, and for the record content choose an option that includes the abstract.</dd></div>
     <div><dt>PubMed</dt><dd>“Save”, with “All results” and format “PubMed”. The PubMed CSV does not include abstracts, so it will not work.</dd></div>
-    <div><dt>Otras fuentes</dt><dd>Any CSV or Excel table with a title column and an abstract column. With a year column you also get the trend over time.</dd></div>
+    <div><dt>Other sources</dt><dd>Any CSV or Excel table with a title column and an abstract column. With a year column you also get the trend over time.</dd></div>
    </dl>
    <p class="hint">The texts must be in English: the stop words and the stemmer are built for that language. It works from about 30 articles on; above 100 the topics are considerably more reliable.</p>
   </details>
@@ -363,12 +368,13 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
   <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
   <p class="hint" style="margin:0 0 12px">This page, as a program, is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cite the article; the DOI of the program is only needed if you want to point to the version you used.</p>
   <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copy citation</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.</p>
   <details style="margin-top:18px"><summary>How it works and how it differs from the article</summary>
    <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
     <p>The original idea is kept: clean titles and abstracts, reduce each word to its stem (Porter2), weight them with TF-IDF and group the articles with k-means, choosing the number of topics with the silhouette and the elbow.</p>
     <p><b>Changes in the text.</b> Publisher copyright notices are removed, terms such as IL-6, IC50 or H2O2 are preserved, two-word expressions are recognized and whole words are shown instead of stems.</p>
     <p><b>Changes in the clustering.</b> Before grouping, a latent semantic analysis of up to 50 dimensions is applied. Each solution is computed in four independent batches to measure how much it depends on chance, which a single analysis cannot show.</p>
-    <p><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighbouring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.</p>
+    <p><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighboring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.</p>
    </div></details>
   <details style="margin-top:8px"><summary>About the example data</summary><p style="margin-top:10px;max-width:78ch;font-size:15px">116 articles mentioning <i>Cistus</i>, obtained from PubMed in December 2026, from a set of open access journals and all under a Creative Commons Attribution license (CC BY). It is a sample for trying the tool, not an exhaustive search nor the corpus of the article. The authors, journal, DOI and license of each one are in the file itself; the citation counts are those of Crossref on that date.</p></details>
  </div>
@@ -943,7 +949,7 @@ function ready(m){
 /* ---------- datos derivados del número de temas ---------- */
 const lab=d=>S.pos[d]<0?-1:S.M[S.k].lab[S.pos[d]],per=d=>S.pos[d]<0?null:S.M[S.k].per[S.pos[d]];
 const terms=(k=S.k)=>S.terms[k]||(S.terms[k]=topicTerms(S.R.X,S.M[k].lab,k,'dist',40));
-const name=i=>{if(i<0)return L('No topic','No topic');const n=S.names[S.k]||(S.names[S.k]=[]);return n[i]||auto(i)};
+const name=i=>{if(i<0)return L('Sin tema','No topic');const n=S.names[S.k]||(S.names[S.k]=[]);return n[i]||auto(i)};
 const auto=i=>{const t=terms()[i].slice(0,3).map(x=>S.R.X.disp[x.j]).join(', ');return t.charAt(0).toUpperCase()+t.slice(1)};
 function trend(){ // últimos 5 años frente a los anteriores; prueba z de dos proporciones
  const ys=S.years;if(ys.length<40)return null;const mx=ys[ys.length-1],cut=mx-4,A=Array(S.k).fill(0),B=Array(S.k).fill(0);let a=0,b=0;
@@ -964,7 +970,7 @@ function drawHead(){
  $('head').textContent=`${pl(S.R.X.n,'article','articles')} in ${S.k} topics`;
  const gr=up&&`from ${es(100*up.q)}% to ${es(100*up.p)} %`;$('headS').innerHTML=`The most studied one is “${esc(name(0))}”, with ${es(100*m.size[0]/S.R.X.n)}% of the articles.`+(up?up.i===0?` It is also the one that has grown the most since ${t.cut}: ${gr}.`:` The one that has grown the most since ${t.cut} is “${esc(name(up.i))}”, which goes ${gr}.`:'');
  const lost=S.R.X.lost.length;
- $('stats').innerHTML=[[ys.length?ys[0]===ys[ys.length-1]?ys[0]:ys[0]+'–'+ys[ys.length-1]:'—','Years covered'],[es(S.R.X.m),'Terms analysed'],[es(m.sil,2),'Separation between topics (silhouette)'],[es(m.stab,2),'Stability '+stabW(m.stab)],...(lost?[[es(lost),'Not enough text to assign a topic']]:[])].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('stats').innerHTML=[[ys.length?ys[0]===ys[ys.length-1]?ys[0]:ys[0]+'–'+ys[ys.length-1]:'—','Years covered'],[es(S.R.X.m),'Terms analyzed'],[es(m.sil,2),'Separation between topics (silhouette)'],[es(m.stab,2),'Stability '+stabW(m.stab)],...(lost?[[es(lost),'Not enough text to assign a topic']]:[])].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 }
 function drawTool(){$('kO').textContent=S.k+' topics';$('kM').disabled=!S.M[S.k-1];$('kP').disabled=!S.M[S.k+1];
  $('recNote').innerHTML=S.k===S.rec?'Recommended number':`<button class="link" data-k="${S.rec}">Back to ${S.rec}, the recommended one</button>`}
@@ -1008,11 +1014,11 @@ function mapSVG(W,t,bg){
   q.x=bx;q.y=by;put.push(q)}
  for(const q of lb){if(S.focus>=0&&q.g!==S.focus)continue;const k=col(t,q.g);s+=`<g><rect x="${q.x.toFixed(1)}" y="${(q.y-13).toFixed(1)}" width="${q.w.toFixed(1)}" height="26" rx="13" fill="${t.bg}" fill-opacity=".93" stroke="${k}" stroke-width="1.5"/><circle cx="${(q.x+13).toFixed(1)}" cy="${q.y.toFixed(1)}" r="10" fill="${k}"/><text x="${(q.x+13).toFixed(1)}" y="${(q.y+4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="${on(k)}">${q.g+1}</text>${q.t?`<text x="${(q.x+28).toFixed(1)}" y="${(q.y+fs*.35).toFixed(1)}" font-size="${fs}" font-weight="600" fill="${t.ink}">${esc(q.t)}</text>`:''}</g>`}
  S.xy=bg?S.xy:xy;
- return svg(W,H,s,L('Map of articles coloured by topic','Map of articles coloured by topic'),bg&&t.bg);
+ return svg(W,H,s,L('Mapa de artículos coloreados por tema','Map of articles colored by topic'),bg&&t.bg);
 }
 const wOf=id=>Math.max(260,Math.floor($(id).clientWidth||600));
 function drawMap(){$('fMap').innerHTML=mapSVG(wOf('fMap'),TH(isDark()));for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===S.mode);
- $('mapNote').textContent=S.mode==='tsne'?(S.tsne?'t-SNE map. Close neighbours are reliable; large distances between groups and the axes themselves mean nothing.'+(S.sampled?' With this many articles, 3,000 are laid out and the rest are placed next to their closest matches.':''):'Provisional view by principal components, while the map is laid out.'):'The two directions in which the texts vary the most, as in the original article. Topics overlapping is normal: two axes capture only a small part of the differences.'}
+ $('mapNote').textContent=S.mode==='tsne'?(S.tsne?'t-SNE map. Close neighbors are reliable; large distances between groups and the axes themselves mean nothing.'+(S.sampled?' With this many articles, 3,000 are laid out and the rest are placed next to their closest matches.':''):'Provisional view by principal components, while the map is laid out.'):'The two directions in which the texts vary the most, as in the original article. Topics overlapping is normal: two axes capture only a small part of the differences.'}
 function near(e){const s=$('fMap').firstElementChild,b=s.getBoundingClientRect(),k=s.viewBox.baseVal.width/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k;let q=-1,v=(e.pointerType==='touch'?26:16)**2;const l=S.M[S.k].lab;for(let i=0;i<S.R.X.n;i++){if(S.focus>=0&&l[i]!==S.focus)continue;const d=(S.xy[i*2]-x)**2+(S.xy[i*2+1]-y)**2;if(d<v){v=d;q=i}}return q}
 
 /* ---------- evolución ---------- */
@@ -1032,7 +1038,7 @@ function stackSVG(W,t,bg){
    if(z>17&&w>=17)s+=`<text x="${(x+w/2).toFixed(1)}" y="${(y+z/2+4).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" fill="${on(c)}">${i+1}</text>`}
   s+=`<rect data-p="${j}" x="${l+bw*j}" y="${top}" width="${bw}" height="${h}" fill="transparent"/>`;
   if((P.length-1-j)%st===0)s+=`<text x="${x+w/2}" y="${H-22}" font-size="12" text-anchor="middle" fill="${t.ink}">${p.l}</text><text x="${x+w/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="${t.mut}">n = ${p.n}</text>`});
- return svg(W,H,s,L('Topic share by year','Topic share by year'),bg&&t.bg);
+ return svg(W,H,s,L('Reparto de los temas por año','Topic share by year'),bg&&t.bg);
 }
 function smallSVG(W,t,bg){
  const P=periods(),pct=S.meas==='pct',V=i=>P.map(p=>p.n?pct?100*p.c[i]/p.n:p.c[i]:null),mx=Math.max(1,...S.M[S.k].size.flatMap((_,i)=>V(i).filter(v=>v!=null))),N=nice(mx),nc=Math.max(1,Math.min(S.k,Math.floor(W/235))),cw=W/nc,ch=158,rows=Math.ceil(S.k/nc),H=rows*ch;let s='';
@@ -1044,11 +1050,11 @@ function smallSVG(W,t,bg){
   const e=v.findLastIndex(q=>q!=null);if(e>=0)s+=`<circle cx="${X(e)}" cy="${Y(v[e])}" r="4" fill="${c}" stroke="${t.bg}" stroke-width="2"/>`;
   s+=`<text x="${x0+l}" y="${y0+ch-18}" font-size="11" fill="${t.mut}">${P[0].l}</text>`+(P.length>1?`<text x="${x0+l+w}" y="${y0+ch-18}" font-size="11" text-anchor="end" fill="${t.mut}">${P[P.length-1].l}</text>`:'');
   P.forEach((p,j)=>s+=`<rect data-p="${j}" data-i="${i}" x="${X(j)-w/P.length/2}" y="${y0+top-6}" width="${w/P.length}" height="${h+10}" fill="transparent"/>`)}
- return svg(W,H,s,L('Trend of each topic','Trend of each topic'),bg&&t.bg);
+ return svg(W,H,s,L('Evolución de cada tema','Trend of each topic'),bg&&t.bg);
 }
 function drawEvol(){
  const ok=S.years.length>=S.docs.length*.3&&S.years[0]!==S.years[S.years.length-1];$('evBox').hidden=!ok;
- $('evSub').textContent=ok?'Each column splits the articles of that period between the topics, with the same number and colour as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.':'To see the trend you need articles from more than one year, with the year column identified.';
+ $('evSub').textContent=ok?'Each column splits the articles of that period between the topics, with the same number and color as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.':'To see the trend you need articles from more than one year, with the year column identified.';
  if(!ok)return;const t=TH(isDark());$('fStack').innerHTML=stackSVG(wOf('fStack'),t);$('fSmall').innerHTML=smallSVG(wOf('fSmall'),t);
  const P=periods();$('yTbl').innerHTML=`<table><thead><tr><th>Period</th>${S.M[S.k].size.map((_,i)=>`<th class="n" title="${esc(name(i))}">Topic ${i+1}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.l}</td>${p.c.map(v=>`<td class="n">${v}${p.n?` <span class="hint">(${es(100*v/p.n)} %)</span>`:''}</td>`).join('')}<td class="n">${p.n}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -1062,18 +1068,18 @@ function wordList(){ // [término, % en el ámbito, % en el resto, peso]
  if(!S.R.all)S.R.all=topicTerms(X,new Int32Array(X.n),1,'freq',60)[0].map(t=>({w:X.disp[t.j],p:100*t.df/X.n,s:t.w}));return S.R.all}
 function barsSVG(W,t,bg){
  const g=wsel(),A=wordList().slice(0,18),c=g>=0?col(t,g):t.one,l=Math.min(W*.42,Math.max(...A.map(a=>tw(a.w,14)))+12),r=50,mx=Math.max(...A.map(a=>Math.max(a.p,a.q||0))),rh=24,y0=g>=0?26:4,H=y0+A.length*rh+4;let s='';
- if(g>=0){const a=L('In this topic','In this topic'),b=L('In the rest','In the rest');s+=`<rect x="${l}" y="5" width="14" height="10" rx="2" fill="${c}"/><text x="${l+20}" y="14.5" font-size="12" fill="${t.mut}">${a}</text><path d="M${l+38+tw(a,12)} 3v14" stroke="${t.ink}" stroke-width="2"/><text x="${l+46+tw(a,12)}" y="14.5" font-size="12" fill="${t.mut}">${b}</text>`}
+ if(g>=0){const a=L('En este tema','In this topic'),b=L('En el resto','In the rest');s+=`<rect x="${l}" y="5" width="14" height="10" rx="2" fill="${c}"/><text x="${l+20}" y="14.5" font-size="12" fill="${t.mut}">${a}</text><path d="M${l+38+tw(a,12)} 3v14" stroke="${t.ink}" stroke-width="2"/><text x="${l+46+tw(a,12)}" y="14.5" font-size="12" fill="${t.mut}">${b}</text>`}
  A.forEach((a,i)=>{const y=y0+i*rh,w=(W-l-r)*a.p/mx;s+=`<text x="${l-8}" y="${y+16}" font-size="14" text-anchor="end" fill="${t.ink}">${esc(fit(a.w,14,l-10))}</text>`+rbar(l,y+5,Math.max(2,w),14,c);
   let e=l+w;if(g>=0){const x=l+(W-l-r)*a.q/mx;s+=`<path d="M${x.toFixed(1)} ${y+3}v18" stroke="${t.bg}" stroke-width="5"/><path d="M${x.toFixed(1)} ${y+3}v18" stroke="${t.ink}" stroke-width="2"/>`;e=Math.max(e,x)}
   s+=`<text x="${(e+7).toFixed(1)}" y="${y+16}" font-size="12" fill="${t.mut}">${nf(a.p)} %</text>`});
- return svg(W,H,s,L('Top words','Top words'),bg&&t.bg)}
+ return svg(W,H,s,L('Palabras más destacadas','Top words'),bg&&t.bg)}
 function cloudSVG(W,t,bg){
  const A=wordList().slice(0,W<420?40:60),H=Math.round(Math.max(300,Math.min(470,W*.82))),g=wsel(),fam=bg?'Arial':"'Space Grotesk',Arial",mx=A[0].s,mn=A[A.length-1].s,box=[];let s='';
  A.forEach((a,i)=>{let f=12+(Math.min(54,W/8.5)-12)*Math.sqrt((a.s-mn)/(mx-mn||1));f=Math.min(f,f*(W*.8)/tw(a.w,f,'700 ',fam));const w=tw(a.w,f,'700 ',fam)+8,h=f*1.12;
   for(let q=0;q<2600;q++){const an=q*.35+i,ra=q*.17,x=W/2+ra*Math.cos(an)*1.25-w/2,y=H/2+ra*Math.sin(an)*.85-h/2;
    if(x<2||y<2||x+w>W-2||y+h>H-2)continue;if(box.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h))continue;
    box.push([x,y,w,h]);s+=`<text x="${(x+4).toFixed(1)}" y="${(y+h*.79).toFixed(1)}" font-size="${f.toFixed(1)}" font-weight="700" font-family="${fam}" fill="${i<6?(g<0?t.one:t.ink):i<22?t.ink:t.mut}">${esc(a.w)}</text>`;break}});
- return svg(W,H,s,L('Word cloud','Word cloud'),bg&&t.bg)}
+ return svg(W,H,s,L('Nube de palabras','Word cloud'),bg&&t.bg)}
 function rising(){
  const X=S.R.X,ys=S.years;if(ys.length<60)return null;const mx=ys[ys.length-1],cut=mx-4,A=new Int32Array(X.m),B=new Int32Array(X.m),g=wsel();let a=0,b=0;
  for(let d=0;d<X.n;d++){const y=S.docs[X.kept[d]].year;if(!y||(g>=0&&S.M[S.k].lab[d]!==g))continue;const T=y>=cut?(a++,A):(b++,B);for(let p=X.ptr[d];p<X.ptr[d+1];p++)T[X.ind[p]]++}
@@ -1084,11 +1090,11 @@ function rising(){
 function riseSVG(W,t,bg){
  const R=S.rise,two=W>=700,cw=two?(W-40)/2:W,c=t.one,rh=26,mx=Math.max(...[...R.up,...R.dn].map(e=>Math.max(e.p,e.q)),1);
  const pan=(E,x0,y0,T)=>{const l=Math.min(cw*.42,150),w=cw-l-20;let s=`<text x="${x0}" y="${y0+14}" font-size="14" font-weight="600" fill="${t.ink}">${T}</text>`;
-  if(!E.length)s+=`<text x="${x0}" y="${y0+40}" font-size="13" fill="${t.mut}">${L('None with a clear difference','None with a clear difference')}</text>`;
+  if(!E.length)s+=`<text x="${x0}" y="${y0+40}" font-size="13" fill="${t.mut}">${L('Ninguno con una diferencia clara','None with a clear difference')}</text>`;
   E.forEach((e,i)=>{const y=y0+38+i*rh,a=x0+l+w*e.q/mx,b=x0+l+w*e.p/mx;s+=`<g data-r="${e.j}"><rect x="${x0}" y="${y-13}" width="${cw}" height="${rh}" fill="transparent"/><text x="${x0+l-10}" y="${y+4.5}" font-size="14" text-anchor="end" fill="${t.ink}">${esc(fit(S.R.X.disp[e.j],14,l-12))}</text><path d="M${x0+l} ${y}H${x0+l+w}" stroke="${t.line}"/><path d="M${a.toFixed(1)} ${y}H${b.toFixed(1)}" stroke="${c}" stroke-width="2"/><circle cx="${a.toFixed(1)}" cy="${y}" r="5" fill="${t.bg}" stroke="${c}" stroke-width="2"/><circle cx="${b.toFixed(1)}" cy="${y}" r="6" fill="${c}" stroke="${t.bg}" stroke-width="1.5"/></g>`});return s};
- const hU=50+Math.max(1,R.up.length)*rh,hD=50+Math.max(1,R.dn.length)*rh,k=30,A=L('Before ','Before ')+R.cut,B=R.cut+'–'+R.mx;
- const leg=`<circle cx="7" cy="10" r="5" fill="${t.bg}" stroke="${c}" stroke-width="2"/><text x="18" y="14" font-size="12" fill="${t.mut}">${A}</text><circle cx="${40+tw(A,12)}" cy="10" r="6" fill="${c}"/><text x="${51+tw(A,12)}" y="14" font-size="12" fill="${t.mut}">${B} (${L('% of articles with the term, from 0 to ','% of articles with the term, from 0 to ')}${nf(mx)} %)</text>`;
- return svg(W,k+(two?Math.max(hU,hD):hU+hD),leg+pan(R.up,0,k,L('Rising','Rising'))+(two?pan(R.dn,cw+40,k,L('Declining','Declining')):pan(R.dn,0,k+hU,L('Declining','Declining'))),L('Rising and declining terms','Rising and declining terms'),bg&&t.bg)}
+ const hU=50+Math.max(1,R.up.length)*rh,hD=50+Math.max(1,R.dn.length)*rh,k=30,A=L('Antes de ','Before ')+R.cut,B=R.cut+'–'+R.mx;
+ const leg=`<circle cx="7" cy="10" r="5" fill="${t.bg}" stroke="${c}" stroke-width="2"/><text x="18" y="14" font-size="12" fill="${t.mut}">${A}</text><circle cx="${40+tw(A,12)}" cy="10" r="6" fill="${c}"/><text x="${51+tw(A,12)}" y="14" font-size="12" fill="${t.mut}">${B} (${L('% de artículos con el término, de 0 a ','% of articles with the term, from 0 to ')}${nf(mx)} %)</text>`;
+ return svg(W,k+(two?Math.max(hU,hD):hU+hD),leg+pan(R.up,0,k,L('En alza','Rising'))+(two?pan(R.dn,cw+40,k,L('En retroceso','Declining')):pan(R.dn,0,k+hU,L('En retroceso','Declining'))),L('Términos en alza y en retroceso','Rising and declining terms'),bg&&t.bg)}
 function drawWords(){
  const v=wsel();$('wS').innerHTML='<option value="-1">All articles</option>'+S.M[S.k].size.map((_,i)=>`<option value="${i}"${i===v?' selected':''}>${i+1}. ${esc(name(i))}</option>`).join('');
  const g=wsel(),t=TH(isDark());$('palSub').textContent=g<0?'The bars show in what percentage of the articles each term appears. The ones in almost all of them do not count, because they carry no information.':'The bars show in what percentage of the articles of the topic each term appears, and the vertical mark, in the rest. The greater the distance, the more specific it is to the topic.';
@@ -1104,9 +1110,9 @@ function kSVG(W,t,f,dec,zero,bg,T){
  for(const g of N.t)s+=`<path d="M${l} ${Y(g)}H${W-r}" stroke="${t.line}"/><text x="${l-7}" y="${Y(g)+4}" font-size="11" text-anchor="end" fill="${t.mut}">${nf(g,dec)}</text>`;
  s+=`<path d="${A.map((a,i)=>(i?'L':'M')+X(a.k).toFixed(1)+' '+Y(v[i]).toFixed(1)).join('')}" fill="none" stroke="${t.one}" stroke-width="2" stroke-linejoin="round"/>`;
  A.forEach((a,i)=>{const c=a.k===S.k;s+=`<circle cx="${X(a.k).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="${c?7:4}" fill="${c?t.one:t.bg}" stroke="${c?t.bg:t.one}" stroke-width="2"/><rect data-k="${a.k}" data-v="${nf(v[i],dec===0?0:2)}" x="${X(a.k)-(W-l-r)/(K-2)/2}" y="0" width="${(W-l-r)/(K-2)}" height="${H-22}" fill="transparent" style="cursor:pointer"/>`;if(a.k%2===0||K<12||c)s+=`<text x="${X(a.k).toFixed(1)}" y="${H-26}" font-size="12"${c?' font-weight="700"':''} text-anchor="middle" fill="${c?t.ink:t.mut}">${a.k}</text>`});
- s+=`<text x="${(l+W-r)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="${t.mut}">${L('Number of topics','Number of topics')}</text>`;
+ s+=`<text x="${(l+W-r)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="${t.mut}">${L('Número de temas','Number of topics')}</text>`;
  return svg(W,H,s,T,bg&&t.bg)}
-const FK={fSil:(W,t,b)=>kSVG(W,t,m=>m.sil,2,1,b,L('Mean silhouette by number of topics','Mean silhouette by number of topics')),fStab:(W,t,b)=>kSVG(W,t,m=>m.stab,2,1,b,L('Stability by number of topics','Stability by number of topics')),fElb:(W,t,b)=>kSVG(W,t,m=>m.sse,0,0,b,L('Within-topic dispersion by number of topics','Within-topic dispersion by number of topics'))};
+const FK={fSil:(W,t,b)=>kSVG(W,t,m=>m.sil,2,1,b,L('Silueta media según el número de temas','Mean silhouette by number of topics')),fStab:(W,t,b)=>kSVG(W,t,m=>m.stab,2,1,b,L('Estabilidad según el número de temas','Stability by number of topics')),fElb:(W,t,b)=>kSVG(W,t,m=>m.sse,0,0,b,L('Dispersión interna según el número de temas','Within-topic dispersion by number of topics'))};
 function drawK(){const t=TH(isDark()),m=S.M[S.k];for(const i in FK)$(i).innerHTML=FK[i](wOf(i),t);
  $('kSub').textContent=`There is no correct number: few topics give an overview and many give more detail. The tool recommends ${S.rec} because, between 3 and 8, it is the best balance between separation and stability. Click a point to change it. `+(m.stab>=.75?`With ${S.k} topics the result barely depends on chance.`:m.stab>=.5?`With ${S.k} topics the stability is medium: the general picture holds when the analysis is repeated, but some articles change topic.`:`With ${S.k} topics the stability is low: when the analysis is repeated, part of the groups comes out differently. Rely above all on the topics marked as solid.`)}
 function silpSVG(W,t,bg){
@@ -1116,8 +1122,8 @@ function silpSVG(W,t,bg){
  for(let g=0;g<S.k;g++){const v=[];for(let i=0;i<m.per.length;i++)if(m.lab[i]===g)v.push(m.per[i]);v.sort((a,b)=>b-a);const z=h*v.length/m.per.length,c=col(t,g);
   let d=`M${X(0)} ${y}`;v.forEach((q,i)=>d+=`H${X(q).toFixed(1)}V${(y+z*(i+1)/v.length).toFixed(2)}`);d+=`H${X(0)}Z`;
   s+=`<path d="${d}" fill="${c}" data-g="${g}"/><circle cx="12" cy="${y+z/2}" r="10" fill="${c}"/><text x="12" y="${y+z/2+4}" font-size="12" font-weight="700" text-anchor="middle" fill="${on(c)}">${g+1}</text>`;y+=z+8}
- s+=`<path d="M${X(0)} 0V${H-24}" stroke="${t.mut}"/><path d="M${X(m.sil)} 0V${H-24}" stroke="${t.mut}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(m.sil)+6}" y="13" font-size="12" fill="${t.ink}" paint-order="stroke" stroke="${t.bg}" stroke-width="4">${L('Mean','Mean')} ${nf(m.sil,2)}</text>`;
- return svg(W,H,s,L('Silhouette plot','Silhouette plot'),bg&&t.bg)}
+ s+=`<path d="M${X(0)} 0V${H-24}" stroke="${t.mut}"/><path d="M${X(m.sil)} 0V${H-24}" stroke="${t.mut}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(m.sil)+6}" y="13" font-size="12" fill="${t.ink}" paint-order="stroke" stroke="${t.bg}" stroke-width="4">${L('Media','Mean')} ${nf(m.sil,2)}</text>`;
+ return svg(W,H,s,L('Diagrama de silueta','Silhouette plot'),bg&&t.bg)}
 function drawSilP(){$('fSilP').innerHTML=silpSVG(wOf('fSilP'),TH(isDark()))}
 
 /* ---------- artículos ---------- */
@@ -1147,7 +1153,7 @@ function openDoc(i){
 /* ---------- método y exportación ---------- */
 function drawMethods(){
  const m=S.M[S.k],X=S.R.X,o=S.o,c=S.c,e=(v,d=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
- $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analysed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialisation, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
+ $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analyzed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialization, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
 const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
 const FIG={mapa:[mapSVG,1100],evolucion:[stackSVG,1000],tendencias:[smallSVG,1000],palabras:[barsSVG,640],nube:[cloudSVG,760],alza:[riseSVG,1000],'silueta-k':[FK.fSil,560],'estabilidad-k':[FK.fStab,560],'codo-k':[FK.fElb,560],silueta:[silpSVG,760]};
 async function figure(n,png){

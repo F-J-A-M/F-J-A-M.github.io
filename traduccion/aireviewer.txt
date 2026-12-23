@@ -224,7 +224,7 @@ destino: aireviewer/en/index.html
 - ><b>Cambios en el agrupamiento.</b> Antes de agrupar se aplica un análisis semántico latente de hasta 50 dimensiones. Cada solución se calcula en cuatro tandas independientes para medir cuánto depende del azar, algo que un único análisis no permite ver.<
 + ><b>Changes in the clustering.</b> Before grouping, a latent semantic analysis of up to 50 dimensions is applied. Each solution is computed in four independent batches to measure how much it depends on chance, which a single analysis cannot show.<
 - ><b>Límites.</b> Los temas son una ayuda para orientarse, no una clasificación definitiva: un artículo solo puede estar en uno y las fronteras entre temas cercanos son difusas. La herramienta no valora la calidad de los estudios ni sustituye su lectura.<
-+ ><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighbouring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.<
++ ><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighboring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.<
 - >Sobre los datos de ejemplo<
 + >About the example data<
 - >116 artículos que mencionan <i>Cistus</i>, obtenidos de PubMed en diciembre de 2026, de un grupo de revistas de acceso abierto y todos con licencia Creative Commons Atribución (CC BY). Es una muestra para probar la herramienta, no una búsqueda exhaustiva ni el corpus del artículo. Autores, revista, DOI y licencia de cada uno figuran en el propio archivo; las citas son las de Crossref en esa fecha.<
@@ -356,7 +356,7 @@ destino: aireviewer/en/index.html
 - 'Años que abarca'
 + 'Years covered'
 - 'Términos analizados'
-+ 'Terms analysed'
++ 'Terms analyzed'
 - 'Separación entre temas (silueta)'
 + 'Separation between topics (silhouette)'
 - 'Estabilidad '
@@ -395,22 +395,16 @@ destino: aireviewer/en/index.html
 + >See all<
 - >Ver en el mapa<
 + >See on the map<
-- 'Mapa de artículos coloreados por tema'
-+ 'Map of articles coloured by topic'
 - 'Mapa t-SNE. Los vecinos cercanos son fiables; las distancias grandes entre grupos y los ejes no significan nada.'
-+ 't-SNE map. Close neighbours are reliable; large distances between groups and the axes themselves mean nothing.'
++ 't-SNE map. Close neighbors are reliable; large distances between groups and the axes themselves mean nothing.'
 - ' Con tantos artículos se ordenan 3.000 y el resto se coloca junto a sus más parecidos.'
 + ' With this many articles, 3,000 are laid out and the rest are placed next to their closest matches.'
 - 'Vista provisional por componentes principales, mientras se ordena el mapa.'
 + 'Provisional view by principal components, while the map is laid out.'
 - 'Las dos direcciones en que más varían los textos, como en el artículo original. Es normal que los temas se solapen: dos ejes recogen solo una parte pequeña de las diferencias.'
 + 'The two directions in which the texts vary the most, as in the original article. Topics overlapping is normal: two axes capture only a small part of the differences.'
-- 'Reparto de los temas por año'
-+ 'Topic share by year'
-- 'Evolución de cada tema'
-+ 'Trend of each topic'
 - 'Cada columna reparte los artículos de ese periodo entre los temas, con el mismo número y color que arriba; debajo, cuántos artículos hay. Si hay pocos artículos por año, agrupa varios: los porcentajes de años sueltos bailan mucho.'
-+ 'Each column splits the articles of that period between the topics, with the same number and colour as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.'
++ 'Each column splits the articles of that period between the topics, with the same number and color as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.'
 - 'Para ver la evolución hacen falta artículos de más de un año, con la columna de año identificada.'
 + 'To see the trend you need articles from more than one year, with the year column identified.'
 - >Periodo<
@@ -419,26 +413,6 @@ destino: aireviewer/en/index.html
 + >Topic $
 - >Total<
 + >Total<
-- 'En este tema'
-+ 'In this topic'
-- 'En el resto'
-+ 'In the rest'
-- 'Palabras más destacadas'
-+ 'Top words'
-- 'Nube de palabras'
-+ 'Word cloud'
-- 'Ninguno con una diferencia clara'
-+ 'None with a clear difference'
-- 'Antes de '
-+ 'Before '
-- '% de artículos con el término, de 0 a '
-+ '% of articles with the term, from 0 to '
-- 'En alza'
-+ 'Rising'
-- 'En retroceso'
-+ 'Declining'
-- 'Términos en alza y en retroceso'
-+ 'Rising and declining terms'
 - >Todos los artículos<
 + >All articles<
 - 'Las barras muestran en qué porcentaje de los artículos aparece cada término. Los que están en casi todos no cuentan, porque no aportan información.'
@@ -455,14 +429,6 @@ destino: aireviewer/en/index.html
 + } with $
 - } anteriores. Solo salen términos con |z| ≥ 1,96 y sin corregir por comparaciones múltiples: tómalos como pistas, no como resultados.`
 + } earlier ones. Only terms with |z| ≥ 1.96 are shown, with no correction for multiple comparisons: take them as hints, not as results.`
-- 'Número de temas'
-+ 'Number of topics'
-- 'Silueta media según el número de temas'
-+ 'Mean silhouette by number of topics'
-- 'Estabilidad según el número de temas'
-+ 'Stability by number of topics'
-- 'Dispersión interna según el número de temas'
-+ 'Within-topic dispersion by number of topics'
 - `No hay un número correcto: pocos temas dan una visión general y muchos, más detalle. La herramienta recomienda $
 + `There is no correct number: few topics give an overview and many give more detail. The tool recommends $
 - } porque, entre 3 y 8, es el mejor equilibrio entre separación y estabilidad. Pulsa un punto para cambiarlo. `
@@ -475,10 +441,6 @@ destino: aireviewer/en/index.html
 + } topics the stability is medium: the general picture holds when the analysis is repeated, but some articles change topic.`
 - } temas la estabilidad es baja: al repetir el análisis, parte de los grupos sale distinta. Fíate sobre todo de los temas marcados como sólidos.`
 + } topics the stability is low: when the analysis is repeated, part of the groups comes out differently. Rely above all on the topics marked as solid.`
-- 'Media'
-+ 'Mean'
-- 'Diagrama de silueta'
-+ 'Silhouette plot'
 - >Todos los temas<
 + >All topics<
 - >Sin tema asignado<
@@ -549,3 +511,15 @@ destino: aireviewer/en/index.html
 + 'uncertain article'
 - 'artículos dudosos'
 + 'uncertain articles'
+
+# Créditos
+- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.<
++ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.<
+~ Borrás-Rocher
+~ Barrajón-Catalán
+- >Otras fuentes<
++ >Other sources<
+
+# Imagen al compartir el enlace
+- img/tarjeta-aireviewer.png
++ img/tarjeta-aireviewer-en.png

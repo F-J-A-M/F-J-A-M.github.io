@@ -33,8 +33,8 @@ Diez páginas, cada una en un único archivo con todo dentro:
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
 
-La portada presenta las líneas de trabajo y enlaza las herramientas de cálculo
-para el laboratorio. AIReviewer y el Optimizador de extracciones están en este
+La portada presenta las herramientas, primero las de uso más general y las que
+más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer y el Optimizador de extracciones están en este
 repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
 dominio:
 
@@ -56,13 +56,16 @@ Las herramientas son distintas: su versión en inglés no se escribe a mano, sin
 que la **genera un programa** a partir de la española, para que el código de
 cálculo sea exactamente el mismo en los dos idiomas.
 
+- Los textos que ya van en los dos idiomas, `L('español','inglés')`, no se tocan:
+  son los de las figuras y el artículo, que cada persona saca en el idioma que
+  elija.
 - `traduccion/<nombre>.txt` es la tabla de traducción de una página: dice de qué
   archivo sale, a cuál va y, línea a línea, qué texto español (`-`) se cambia por
   qué texto inglés (`+`). Con `~` se marca lo que debe quedarse en español
   (nombres propios, listas de palabras en varios idiomas, nombres de variables).
 - `python3 traduccion/generar.py` rehace todas las páginas en inglés;
   `--revisar` solo comprueba que están al día y falla si no lo están.
-- `python3 traduccion/csv.py` rehace los dos CSV de `antibacterianos/` en los dos
+- `python3 traduccion/tablas_csv.py` rehace los dos CSV de `antibacterianos/` en los dos
   idiomas a partir de los datos de cada página; `--revisar` los comprueba.
 
 **Después de tocar una página en español hay que volver a generar la inglesa.**
@@ -79,7 +82,8 @@ con `hreflang` y un enlace «English» en la cabecera.
 - `sitemap.xml` lista todas las páginas, incluidas las herramientas de otros
   repositorios. Al añadir una página o una herramienta, hay que añadirla ahí.
 - La cabecera de cada página lleva su descripción, la imagen que aparece al
-  compartir el enlace (en `img/`, de 1200 × 630) y datos estructurados de
+  compartir el enlace (en `img/`, de 1200 × 630; las que acaban en `-en` son las de
+  las páginas en inglés) y datos estructurados de
   schema.org. Si cambian el cargo o los perfiles, hay que actualizarlos también en
   el bloque `application/ld+json` de las portadas y los currículums.
 - Los datos estructurados de los artículos los genera cada currículum a partir de
@@ -92,6 +96,9 @@ Versión web del cuaderno de Python del artículo
 Lee exportaciones de Scopus, Web of Science y PubMed (CSV, Excel, RIS, BibTeX o
 texto), agrupa los artículos por temas y exporta las figuras y una tabla en Excel.
 Todo se calcula en el navegador.
+
+Los autores originales del cuaderno son Fernando Borrás-Rocher, Enrique
+Barrajón-Catalán y Vicente Micol; la página los menciona junto a la cita.
 
 El archivo tiene tres bloques de código:
 
@@ -113,6 +120,10 @@ las respuestas que se quieran. Lee Excel, CSV o una tabla pegada, y exporta un
 informe en Word, las tablas en Excel, las figuras (PNG, TIFF y SVG con el ancho y
 la resolución de la revista) y el código en R y Python que repite el análisis.
 Todo se calcula en el navegador.
+
+Nace de otro cuaderno de Python del grupo, para diseños Box-Behnken. Sus autores
+originales son también Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente
+Micol, y la página los menciona junto a la cita.
 
 El archivo tiene cuatro bloques de código:
 
@@ -136,7 +147,9 @@ es público.
 `antibacterianos/index.html` recoge 174 medidas de actividad y 68 productos
 naturales antibacterianos. No es una revisión sistemática: son las tablas de
 tres artículos publicados en acceso abierto con licencia CC BY, transcritas y
-normalizadas.
+normalizadas. Los firman, además de Francisco Javier Álvarez-Martínez, Enrique
+Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez;
+la página da los autores de cada artículo y los menciona junto a la cita.
 
 | Fuente | Qué aporta |
 |---|---|
@@ -181,9 +194,11 @@ hay que volver a comprobarlos.
 1. Crear un repositorio público con su `index.html` y activar GitHub Pages en
    Settings → Pages, con la rama `main` y la carpeta raíz. Queda servida en
    `https://f-j-a-m.github.io/<nombre-del-repositorio>/`.
-2. Añadir una tarjeta más en la sección «Herramientas» de `index.html` y de
-   `en/index.html`, copiando la estructura de las que ya hay y cambiando el enlace,
-   el título y la descripción.
+2. Añadir un bloque `<article class="tool">` más en la sección «Herramientas» de
+   `index.html` y de `en/index.html`, copiando la estructura de los que ya hay y
+   cambiando el enlace, el título, la descripción y el DOI. Cada uno lleva una
+   figura SVG dibujada con los datos de ejemplo de la herramienta: puntos y líneas
+   en gris y, en rojo, solo lo que cuenta el pie.
 3. Añadir su dirección a `sitemap.xml`, con las dos variantes de idioma.
 4. Escribir su tabla en `traduccion/` y generar la versión en inglés.
 
@@ -204,7 +219,8 @@ Al añadir un artículo:
   categoría, dividido entre el número de revistas, no pasa del 10 % para `D1` ni
   del 25 % para `Q1`. Cada artículo lleva una sola: `D1` ya implica `Q1`. No
   valen SJR, CiteScore ni las webs que recopilan métricas.
-- Hay que ajustar las cifras de la cabecera y la fecha del pie.
+- Hay que ajustar las cifras de la cabecera y la fecha del pie. Las mismas cuatro
+  cifras están en la portada, en los dos idiomas.
 - No se listan *preprints* de artículos ya publicados, correcciones, conjuntos de
   datos ni duplicados. Tampoco los programas y las herramientas depositados en
   Zenodo: tienen DOI propio y aparecen en ORCID como obras, pero no son

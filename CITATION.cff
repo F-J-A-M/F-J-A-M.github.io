@@ -19,8 +19,6 @@ authors:
       Sanitaria de Elche (IDiBE), Universidad Miguel Hernández (UMH)
 repository-code: https://github.com/F-J-A-M/F-J-A-M.github.io
 url: https://f-j-a-m.github.io/
-license: MIT
-version: 1.0.0
 date-released: '2026-12-23'
 references:
   - type: software
@@ -41,7 +39,7 @@ references:
         orcid: https://orcid.org/0000-0002-5275-1282
   - type: database
     title: >-
-      Antibacterial activity of natural products: a curated database /
+      Antibacterial activity of natural products: a database /
       Actividad antibacteriana de productos naturales: base de datos
     doi: 10.5281/zenodo.25580263
     url: https://f-j-a-m.github.io/antibacterianos/

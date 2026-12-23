@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Francisco Javier Álvarez-Martínez</title>
-<meta name="description" content="Personal website of Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain). Research lines, curriculum vitae and free calculation tools for the laboratory.">
+<meta name="description" content="Personal website of Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain). Free research tools, research lines and curriculum vitae.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Crect y='26' width='32' height='6' fill='%23e4002b'/%3E%3Cpath d='M8 21 14.4 5h3.2L24 21h-4l-1.2-3.4h-5.7L12 21zm6.2-6.4h3.6L16 9.4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://f-j-a-m.github.io/en/">
 <link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://f-j-a-m.github.io/en/">
 <meta property="og:title" content="Francisco Javier Álvarez-Martínez">
-<meta property="og:description" content="Personal website of Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain). Research lines, curriculum vitae and free calculation tools for the laboratory.">
+<meta property="og:description" content="Personal website of Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain). Free research tools, research lines and curriculum vitae.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-en.png">
 <meta property="og:image:width" content="1200">
@@ -73,15 +73,17 @@
  color-scheme:light dark;
  --paper:light-dark(#fff,#0e0e0e);
  --ink:light-dark(#101010,#f2f0ec);
- --grey:light-dark(#656565,#9b9b9b);
+ --grey:light-dark(#5f5f5f,#a0a0a0);
  --rule:light-dark(#dcdcdc,#2b2b2b);
  --red:light-dark(#e4002b,#ff4d63);
  --hair:light-dark(#efefef,#1c1c1c);
+ --field:light-dark(#f7f6f4,#161616);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{
  background:var(--paper);color:var(--ink);
  font:400 16px/1.55 Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;
@@ -92,62 +94,99 @@ body{
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
 #top{height:9px;background:var(--ink)}
+.u{font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
+.u:hover{color:var(--red)}
 
-/* language */
-.lang{margin:0;padding-top:18px;text-align:right;font-size:15.5px;font-weight:600}
-.lang a{text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
-.lang a:hover{color:var(--red)}
+/* navigation */
+#nav{display:flex;flex-wrap:wrap;gap:8px clamp(16px,2.4vw,30px);padding-top:18px;font-size:15.5px;font-weight:600}
+#nav a{text-decoration:none;padding-block:4px}
+#nav a:hover{color:var(--red)}
+#nav .lang{margin-left:auto;border-bottom:2px solid var(--red);padding-bottom:1px}
+@media(max-width:420px){#nav{font-size:14.5px;column-gap:13px}}
 
 /* masthead */
-#mast{padding-block:clamp(24px,4vw,58px) clamp(34px,5.2vw,78px)}
+#mast{padding-block:clamp(28px,4vw,56px) clamp(28px,3.6vw,50px)}
 h1{
  margin:0;
- font-size:clamp(33px,8.4vw,106px);
+ font-size:clamp(33px,7.6vw,94px);
  font-weight:800;font-variation-settings:'wdth' 112;
- line-height:.92;letter-spacing:-.032em;
+ line-height:.93;letter-spacing:-.032em;
  text-wrap:balance;
 }
+.intro{display:grid;gap:26px clamp(28px,5vw,80px);margin-top:clamp(20px,2.6vw,34px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
 .lead{
- margin:clamp(20px,2.4vw,30px) 0 0;
- font-size:clamp(18px,2.15vw,25px);font-weight:500;
- line-height:1.32;letter-spacing:-.012em;max-width:33ch;
+ margin:0;
+ font-size:clamp(19px,2.15vw,26px);font-weight:500;
+ line-height:1.3;letter-spacing:-.012em;max-width:31ch;text-wrap:pretty;
 }
-.meta{display:grid;gap:22px;margin-top:clamp(24px,3vw,38px);grid-template-columns:minmax(0,1fr)}
-@media(min-width:560px){.meta{grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;gap:26px clamp(28px,6vw,80px)}}
-@media(min-width:880px){.meta{grid-template-columns:repeat(3,minmax(0,auto))}}
-.meta h2{margin:0 0 7px;font-size:12.5px;font-weight:700;color:var(--grey);letter-spacing:0}
-.meta p{margin:0;font-size:15.5px;line-height:1.5}
-.meta .g{color:var(--grey)}
-.profiles{display:flex;flex-wrap:wrap;gap:6px 20px}
-.profiles a{
- font-size:15.5px;font-weight:600;text-decoration:none;
- border-bottom:2px solid var(--red);padding-bottom:1px;
-}
-.profiles a:hover{color:var(--red)}
+.who p{margin:0;font-size:16px;line-height:1.5}
+.who .g{color:var(--grey);margin-top:4px;max-width:46ch}
+.profiles{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px!important}
 
-/* rows */
-.row{border-top:1px solid var(--rule);padding-block:clamp(26px,3.3vw,46px);display:grid;gap:18px 0;grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.row{grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:0 clamp(24px,4vw,60px)}}
-.rowlab{font-size:12.5px;font-weight:700;color:var(--grey);padding-top:4px}
-.rowlab i{display:block;font-style:normal;font-weight:400;margin-top:6px;line-height:1.45}
+/* figures */
+.figs{margin:0;border-top:1px solid var(--rule);padding-block:clamp(22px,2.4vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(20px,3vw,40px)}
+@media(min-width:860px){.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.figs div{display:flex;flex-direction:column}
+.figs dd{order:-1;margin:0 0 6px;font-size:clamp(28px,3.1vw,40px);font-weight:800;font-variation-settings:'wdth' 112;line-height:1;letter-spacing:-.03em}
+.figs dt{font-size:15px;font-weight:600;line-height:1.4}
+.figs dt span{display:block;font-weight:400;color:var(--grey)}
 
-.item{border-bottom:1px solid var(--hair);padding-bottom:20px;margin-bottom:20px}
-.item:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.item h3{margin:0 0 5px;font-size:clamp(19px,1.95vw,23px);font-weight:700;letter-spacing:-.016em;line-height:1.2}
-.item p{margin:0;font-size:16.5px;line-height:1.52;color:var(--grey);max-width:60ch}
+/* sections */
+.sec{border-top:3px solid var(--ink);padding-block:clamp(22px,2.6vw,34px) clamp(40px,5vw,72px)}
+.sechead{display:grid;gap:8px clamp(24px,4vw,56px);margin-bottom:clamp(20px,2.6vw,34px)}
+@media(min-width:700px){.sechead{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:baseline}}
+h2{margin:0;font-size:clamp(26px,3.2vw,40px);font-weight:800;font-variation-settings:'wdth' 108;line-height:1.05;letter-spacing:-.025em}
+.sechead p{margin:0;font-size:16.5px;line-height:1.5;color:var(--grey);max-width:62ch}
+h3{margin:0;font-size:clamp(20px,2vw,25px);font-weight:700;letter-spacing:-.018em;line-height:1.18}
 
 /* tools */
-a.tool{display:block;text-decoration:none}
-a.tool h3 .arw{color:var(--red);display:inline-block;margin-left:.35em;transition:transform .16s}
-a.tool:hover h3{color:var(--red)}
-a.tool:hover h3 .arw{transform:translateX(4px)}
-a.tool ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 10px}
-a.tool ul li{font-size:14px;color:var(--grey);border:1px solid var(--rule);border-radius:3px;padding:3px 9px}
-.soon h3{color:var(--grey)}
+.tool{position:relative;border-top:1px solid var(--rule);padding-block:clamp(22px,2.6vw,34px);display:grid;gap:18px clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}}
+.tool:last-child{padding-bottom:0}
+.tool h3 a{text-decoration:none}
+.tool h3 a::after{content:"";position:absolute;inset:0}
+.tool .arw{color:var(--red);display:inline-block;margin-left:.35em;transition:transform .16s}
+.tool:hover h3{color:var(--red)}
+.tool:hover .arw{transform:translateX(4px)}
+.tool .d{margin:8px 0 0;font-size:16.5px;line-height:1.52;max-width:60ch}
+.tool ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:3px clamp(20px,3vw,36px);max-width:62ch;font-size:15px;color:var(--grey)}
+@media(min-width:460px){.tool ul{grid-template-columns:repeat(2,minmax(0,auto));justify-content:start}}
+.tool li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);margin-right:9px;vertical-align:.12em}
+.ref{margin:14px 0 0;font-size:14.5px;color:var(--grey);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.ref a{position:relative;z-index:1;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--red);text-decoration-thickness:1.5px;padding-block:4px}
+.ref a:hover{color:var(--red)}
+.fig{margin:0;order:-1}
+.fig svg{display:block;width:100%;height:auto;background:var(--field);padding:10px}
+.fig figcaption{margin-top:8px;font-size:13.5px;line-height:1.42;color:var(--grey)}
+@media(max-width:699px){.fig{max-width:420px}}
+.fig .g,.fig .k{fill:var(--ink)}
+.fig .g{fill-opacity:.32}
+.fig .r{fill:var(--red)}
+.fig .d{fill-opacity:.62}
+.fig .e{fill:none;stroke:var(--ink);stroke-opacity:.3}
+.fig .cn path{fill:var(--ink);fill-opacity:.075;stroke:var(--field);stroke-width:1}
+.fig .hl{stroke:var(--field);stroke-width:2;paint-order:stroke}
+.fig .ax{fill:none;stroke:var(--ink);stroke-opacity:.22}
+.fig .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fig .ar{fill:var(--ink);fill-opacity:.07}
+.fig .rl{stroke:var(--red);stroke-width:3}
+.fig .t{fill:var(--ink);font:italic 11.5px Archivo,Arial,sans-serif;text-anchor:end}
 
-footer{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:14px;color:var(--grey);line-height:1.6;max-width:70ch}
+/* research lines and CV */
+.lines{display:grid;gap:24px clamp(24px,3.4vw,48px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.lines{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lines>div{border-top:1px solid var(--rule);padding-top:18px}
+.lines h3{font-size:clamp(19px,1.7vw,21px)}
+.lines p{margin:8px 0 0;font-size:16px;line-height:1.52;color:var(--grey)}
+.cvl{display:flex;flex-wrap:wrap;gap:12px 26px;margin:0;font-size:17px}
+
+footer{border-top:1px solid var(--rule);padding-block:24px 44px;font-size:14.5px;color:var(--grey);line-height:1.6}
+footer p{margin:0;max-width:76ch}
+footer p+p{margin-top:8px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{#nav,.arw{display:none}.tool{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -156,120 +195,169 @@ footer{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:14px;c
 
 <div class="pad"><div class="wrap">
 
- <p class="lang"><a href="../" hreflang="es" lang="es">Español</a></p>
+ <nav id="nav" aria-label="Sections">
+  <a href="#tools">Tools</a>
+  <a href="#research">Research</a>
+  <a href="cv/">CV</a>
+  <a class="lang" href="../" hreflang="es" lang="es">Español</a>
+ </nav>
 
  <header id="mast">
   <h1>Francisco Javier<br>Álvarez-Martínez</h1>
-  <p class="lead">Bioactive compounds of natural origin: from agricultural byproducts to biological validation.</p>
-  <div class="meta">
-   <div>
-    <h2>Position</h2>
-    <p>Principal Investigator<br><span class="g">Daniel Carasso Fellow</span></p>
-   </div>
-   <div>
-    <h2>Affiliation</h2>
-    <p>IDiBE<br><span class="g">Miguel Hernández University of Elche, Spain</span></p>
-   </div>
-   <div>
-    <h2>Profiles</h2>
+  <div class="intro">
+   <p class="lead">Bioactive compounds of natural origin: from agricultural byproducts to biological validation.</p>
+   <div class="who">
+    <p><b>Principal Investigator</b> · Daniel Carasso Fellow</p>
+    <p class="g"><span lang="es">Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche</span> (IDiBE), Miguel Hernández University of Elche, Spain</p>
     <p class="profiles">
-     <a href="https://orcid.org/0000-0002-5275-1282">ORCID</a>
-     <a href="https://scholar.google.com/citations?user=MjYBDNQAAAAJ&amp;hl=en">Google Scholar</a>
+     <a class="u" href="https://orcid.org/0000-0002-5275-1282">ORCID</a>
+     <a class="u" href="https://scholar.google.com/citations?user=MjYBDNQAAAAJ&amp;hl=en">Google Scholar</a>
+     <a class="u" href="https://www.scopus.com/authid/detail.uri?authorId=57212089496">Scopus</a>
+     <a class="u" href="https://www.linkedin.com/in/francisco-javier-alvarez-martinez/">LinkedIn</a>
     </p>
    </div>
   </div>
  </header>
 
- <section class="row">
-  <div class="rowlab">Research<i>Three lines that converge on the same starting material.</i></div>
-  <div>
-   <div class="item">
-    <h3>Valorization of agricultural byproducts</h3>
-    <p>Turning what is discarded today into a source of valuable compounds, with sustainable development as the goal.</p>
-   </div>
-   <div class="item">
-    <h3>Antimicrobials of natural origin</h3>
-    <p>Against antibiotic-resistant bacteria, one of the most serious health problems of the coming decades.</p>
-   </div>
-   <div class="item">
-    <h3>Bioactive compounds of natural origin</h3>
-    <p>Antioxidant capacity, with applications in cosmetics, nutraceuticals and other fields.</p>
-   </div>
-  </div>
- </section>
+ <dl class="figs">
+  <div><dt>research articles<span>16 in first-quartile journals, 5 of them in the first decile</span></dt><dd>25</dd></div>
+  <div><dt>h-index<span>Google Scholar, November 2026</span></dt><dd>13</dd></div>
+  <div><dt>competitive projects<span>3 as principal investigator</span></dt><dd>9</dd></div>
+  <div><dt>most-cited scientists<span>Stanford ranking, 2025 and 2026</span></dt><dd>Top 2%</dd></div>
+ </dl>
 
- <section class="row">
-  <div class="rowlab">Curriculum vitae<i>Academic and professional career.</i></div>
-  <div>
-   <a class="tool item" href="cv/">
-    <h3>View the CV<span class="arw">→</span></h3>
-    <p>Experience, projects, publications, awards, research stays and teaching. Can be saved as a PDF.</p>
-   </a>
+ <section class="sec" id="tools">
+  <div class="sechead">
+   <h2>Research tools</h2>
+   <p>Free web applications for reviewing literature, designing experiments and analyzing results. They run in the browser, with no sign-up, and your data are not sent anywhere. They are available in English and Spanish, and each one has a DOI you can cite.</p>
   </div>
- </section>
 
- <section class="row">
-  <div class="rowlab">Tools<i>Calculation and analysis for everyday work. Free to use, no sign-up. Whatever you enter stays in your browser.</i></div>
-  <div>
-   <a class="tool item" href="https://f-j-a-m.github.io/analizador-mic/en/">
-    <h3>MIC Plate Analyzer<span class="arw">→</span></h3>
-    <p>Paste the absorbance readings of a 96-well plate to get the percentage of inhibition, the minimum inhibitory concentration and the IC50.</p>
-    <ul>
-     <li>Replicates grouped by sample</li>
-     <li>4-parameter logistic fit</li>
-     <li>Statistical tests between samples</li>
-     <li>Plate quality control</li>
-    </ul>
-   </a>
-   <a class="tool item" href="https://f-j-a-m.github.io/calculadora-cuonps/en/">
-    <h3>CuONP Synthesis Calculator<span class="arw">→</span></h3>
-    <p>Plans the synthesis of copper oxide nanoparticles by precipitation: what to weigh, what to measure and what to record.</p>
-    <ul>
-     <li>Stock solutions</li>
-     <li>Base added in portions</li>
-     <li>Yield and furnace weight loss</li>
-     <li>Batch sheet</li>
-    </ul>
-   </a>
-   <a class="tool item" href="../optimizador-extraccion/en/">
-    <h3>Extraction Optimizer<span class="arw">→</span></h3>
-    <p>Plans the experiments, fits response surfaces and finds the conditions that best balance phenolics, antioxidant capacity, yield or whatever you measure.</p>
-    <ul>
-     <li>Box-Behnken and other designs</li>
-     <li>ANOVA and model reliability</li>
-     <li>Multi-response optimization</li>
-     <li>Figures, tables and text for the paper</li>
-    </ul>
-   </a>
-   <a class="tool item" href="../aireviewer/en/">
-    <h3>AIReviewer<span class="arw">→</span></h3>
-    <p>Load the results of a Scopus, Web of Science or PubMed search and it groups the articles by topic to guide a literature review.</p>
+  <article class="tool">
+   <div>
+    <h3><a href="../aireviewer/en/">AIReviewer<span class="arw" aria-hidden="true">→</span></a></h3>
+    <p class="d">Turns a Scopus, Web of Science or PubMed search into a map of topics: what is being studied, how it has changed and which articles to read first.</p>
     <ul>
      <li>Topics and keywords</li>
      <li>Article map</li>
      <li>Trends over time</li>
      <li>Figures and Excel table</li>
     </ul>
-   </a>
-   <a class="tool item" href="https://f-j-a-m.github.io/antibacterianos/en/">
-    <h3>Antibacterial activity of natural products<span class="arw">→</span></h3>
-    <p>A database of minimum inhibitory concentrations and of natural antibacterials with their mechanism. Every record links to the study that measured it.</p>
+    <p class="ref"><span>Method published in <a href="https://doi.org/10.3390/antibiotics12020327"><i>Antibiotics</i> (2023)</a></span><span>DOI <a href="https://doi.org/10.5281/zenodo.25572572">10.5281/zenodo.25572572</a></span><a href="../aireviewer/en/#citar">How to cite</a></p>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 320 200" role="img" aria-label="116 articles on Cistus, placed by similarity. In red, the topic with the most articles."><g class="g"><circle cx="242.7" cy="133.9" r="4"/><circle cx="263.6" cy="59" r="4"/><circle cx="277.1" cy="102.1" r="4"/><circle cx="187.4" cy="48.5" r="4"/><circle cx="179.2" cy="50.5" r="4"/><circle cx="235.1" cy="82.9" r="4"/><circle cx="71.1" cy="115.8" r="4"/><circle cx="243" cy="73.1" r="4"/><circle cx="213.9" cy="177.1" r="4"/><circle cx="269.1" cy="106.4" r="4"/><circle cx="227" cy="98" r="4"/><circle cx="307.5" cy="143.2" r="4"/><circle cx="273.1" cy="171.9" r="4"/><circle cx="210.1" cy="75.4" r="4"/><circle cx="275.1" cy="100.2" r="4"/><circle cx="303.4" cy="125.6" r="4"/><circle cx="230.5" cy="100.3" r="4"/><circle cx="188.5" cy="157.6" r="4"/><circle cx="159" cy="170.7" r="4"/><circle cx="215.6" cy="157.7" r="4"/><circle cx="266.4" cy="135.5" r="4"/><circle cx="181" cy="170.5" r="4"/><circle cx="67.1" cy="138.8" r="4"/><circle cx="232.9" cy="57.7" r="4"/><circle cx="196.4" cy="68.6" r="4"/><circle cx="60.8" cy="139.3" r="4"/><circle cx="183.2" cy="170.7" r="4"/><circle cx="288" cy="56.2" r="4"/><circle cx="77.1" cy="127.1" r="4"/><circle cx="192" cy="54.5" r="4"/><circle cx="233.6" cy="76.2" r="4"/><circle cx="175.4" cy="155.1" r="4"/><circle cx="222.8" cy="67.8" r="4"/><circle cx="222.4" cy="62.7" r="4"/><circle cx="276" cy="151.4" r="4"/><circle cx="130.5" cy="160.9" r="4"/><circle cx="225.1" cy="102.4" r="4"/><circle cx="256.3" cy="169.4" r="4"/><circle cx="253.3" cy="110.8" r="4"/><circle cx="187.4" cy="107.5" r="4"/><circle cx="235.3" cy="131.5" r="4"/><circle cx="248.6" cy="66.4" r="4"/><circle cx="300.3" cy="59" r="4"/><circle cx="206.3" cy="115.2" r="4"/><circle cx="184.2" cy="147" r="4"/><circle cx="135.2" cy="162.4" r="4"/><circle cx="156.3" cy="136.8" r="4"/><circle cx="218.2" cy="179.6" r="4"/><circle cx="241.7" cy="159.6" r="4"/><circle cx="208.9" cy="148.3" r="4"/><circle cx="310" cy="126.4" r="4"/><circle cx="171.2" cy="134.3" r="4"/><circle cx="90.2" cy="143.4" r="4"/><circle cx="193.3" cy="121.2" r="4"/><circle cx="183.2" cy="120.2" r="4"/><circle cx="279" cy="126" r="4"/><circle cx="296.7" cy="136.5" r="4"/><circle cx="237.4" cy="143.5" r="4"/><circle cx="220.7" cy="159.2" r="4"/><circle cx="79.8" cy="140.3" r="4"/><circle cx="186" cy="123.4" r="4"/><circle cx="271.4" cy="152.1" r="4"/><circle cx="284.7" cy="143.6" r="4"/></g><g class="r"><circle cx="109.1" cy="117.6" r="4"/><circle cx="109.7" cy="67.4" r="4"/><circle cx="112.6" cy="73.5" r="4"/><circle cx="121.1" cy="105.6" r="4"/><circle cx="101.6" cy="21.2" r="4"/><circle cx="162" cy="48.6" r="4"/><circle cx="138.9" cy="69.7" r="4"/><circle cx="115.5" cy="58.8" r="4"/><circle cx="277.9" cy="74.5" r="4"/><circle cx="57.6" cy="96.8" r="4"/><circle cx="31" cy="66.1" r="4"/><circle cx="50.6" cy="43.6" r="4"/><circle cx="136.8" cy="81.2" r="4"/><circle cx="218.1" cy="32.4" r="4"/><circle cx="144.8" cy="81" r="4"/><circle cx="10" cy="85.9" r="4"/><circle cx="168.9" cy="29.9" r="4"/><circle cx="134.2" cy="33.9" r="4"/><circle cx="59.5" cy="79.3" r="4"/><circle cx="152.1" cy="63.8" r="4"/><circle cx="92.6" cy="56.9" r="4"/><circle cx="58.9" cy="44" r="4"/><circle cx="102.5" cy="81.1" r="4"/><circle cx="26.2" cy="65" r="4"/><circle cx="147.3" cy="20.4" r="4"/><circle cx="101.8" cy="99.5" r="4"/><circle cx="161.7" cy="84" r="4"/><circle cx="124.3" cy="22.6" r="4"/><circle cx="102.8" cy="104.4" r="4"/><circle cx="94.4" cy="31.9" r="4"/><circle cx="215.8" cy="33.2" r="4"/><circle cx="93" cy="91.7" r="4"/><circle cx="93.1" cy="112.8" r="4"/><circle cx="140.8" cy="26.4" r="4"/><circle cx="12.4" cy="85.3" r="4"/><circle cx="192.9" cy="138.1" r="4"/><circle cx="49" cy="48.9" r="4"/><circle cx="101" cy="92" r="4"/><circle cx="56.6" cy="92.1" r="4"/><circle cx="152.5" cy="46.2" r="4"/><circle cx="94.3" cy="65.7" r="4"/><circle cx="44.3" cy="100.1" r="4"/><circle cx="67.7" cy="107.5" r="4"/><circle cx="149.1" cy="106.8" r="4"/><circle cx="71.2" cy="64.4" r="4"/><circle cx="79.3" cy="77.3" r="4"/><circle cx="107.9" cy="46.1" r="4"/><circle cx="145" cy="129.3" r="4"/><circle cx="147.9" cy="102.2" r="4"/><circle cx="142" cy="50.6" r="4"/><circle cx="138.7" cy="101.8" r="4"/><circle cx="100.3" cy="22.9" r="4"/><circle cx="157.5" cy="63" r="4"/></g></svg>
+    <figcaption>116 articles on <i>Cistus</i>, placed by similarity. In red, the topic with the most articles.</figcaption>
+   </figure>
+  </article>
+  <article class="tool">
+   <div>
+    <h3><a href="../optimizador-extraccion/en/">Extraction Optimizer<span class="arw" aria-hidden="true">→</span></a></h3>
+    <p class="d">Plans the experiments, fits response surfaces and finds the conditions that best balance phenolics, antioxidant capacity, yield or whatever you measure.</p>
+    <ul>
+     <li>Box-Behnken and other designs</li>
+     <li>ANOVA and model reliability</li>
+     <li>Multi-response optimization</li>
+     <li>Figures, tables and text for the paper</li>
+    </ul>
+    <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572535">10.5281/zenodo.25572535</a></span><a href="../optimizador-extraccion/en/#citar">How to cite</a></p>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 320 200" role="img" aria-label="Phenolics extracted by time and ultrasonic power. The star marks the optimum."><clipPath id="cz"><rect x="24" y="8" width="286" height="168"/></clipPath><g clip-path="url(#cz)" class="cn"><path d="M462.6 115.2L466 101.1L464 86.3L456.7 71.2L444.1 56.1L426.4 41.2L404.1 26.7L377.4 12.9L346.9 0.1L312.9 -11.6L276.2 -22L237.3 -30.8L197 -37.9L155.8 -43.2L114.6 -46.6L73.9 -48.1L34.6 -47.6L-2.7 -45.1L-37.5 -40.7L-69 -34.4L-96.7 -26.4L-120.3 -16.7L-139.2 -5.7L-153.1 6.6L-161.9 20L-165.3 34.2L-163.3 48.9L-156 64L-143.4 79.1L-125.7 94.1L-103.4 108.6L-76.7 122.3L-46.1 135.2L-12.2 146.9L24.5 157.2L63.4 166L103.7 173.1L144.9 178.4L186.1 181.9L226.8 183.3L266.1 182.8L303.4 180.3L338.2 175.9L369.7 169.6L397.4 161.6L421 152L439.9 140.9L453.8 128.6Z"/><path d="M431 110.4L434.1 97.7L432.3 84.4L425.7 70.9L414.4 57.3L398.5 43.8L378.4 30.8L354.4 18.4L327 6.9L296.5 -3.6L263.5 -12.9L228.5 -20.8L192.3 -27.2L155.3 -32L118.2 -35.1L81.7 -36.4L46.3 -35.9L12.8 -33.7L-18.5 -29.7L-46.8 -24.1L-71.7 -16.9L-92.9 -8.2L-109.9 1.7L-122.4 12.8L-130.3 24.8L-133.4 37.6L-131.6 50.8L-125 64.4L-113.6 78L-97.8 91.4L-77.7 104.4L-53.7 116.8L-26.3 128.3L4.2 138.9L37.2 148.1L72.2 156.1L108.4 162.5L145.4 167.2L182.5 170.3L219 171.6L254.4 171.1L287.9 168.9L319.2 164.9L347.5 159.3L372.4 152.1L393.6 143.4L410.6 133.5L423.1 122.4Z"/><path d="M395.4 105L398 93.9L396.5 82.3L390.7 70.5L380.8 58.6L367 46.9L349.5 35.5L328.5 24.7L304.5 14.6L277.9 5.4L249.1 -2.7L218.6 -9.6L186.9 -15.2L154.7 -19.3L122.3 -22L90.4 -23.2L59.5 -22.8L30.2 -20.8L3 -17.3L-21.8 -12.4L-43.5 -6.1L-62 1.4L-76.8 10.1L-87.8 19.8L-94.7 30.3L-97.3 41.4L-95.8 53L-90 64.8L-80.1 76.7L-66.3 88.4L-48.8 99.7L-27.8 110.6L-3.8 120.6L22.8 129.8L51.6 137.9L82.1 144.8L113.8 150.4L146.1 154.6L178.4 157.3L210.3 158.4L241.2 158L270.5 156L297.7 152.6L322.5 147.7L344.2 141.4L362.7 133.8L377.5 125.1L388.5 115.5Z"/><path d="M353.6 98.6L355.8 89.4L354.5 79.8L349.7 70L341.5 60.1L330.1 50.4L315.5 41L298.2 32L278.3 23.6L256.2 16L232.3 9.3L207 3.6L180.7 -1.1L153.9 -4.5L127.1 -6.7L100.6 -7.7L75 -7.4L50.7 -5.7L28.1 -2.9L7.6 1.2L-10.5 6.4L-25.8 12.7L-38.1 19.9L-47.2 27.9L-52.9 36.6L-55.1 45.9L-53.8 55.5L-49 65.3L-40.8 75.1L-29.4 84.8L-14.8 94.3L2.6 103.2L22.5 111.6L44.5 119.2L68.4 125.9L93.7 131.7L120 136.3L146.8 139.8L173.6 142L200.1 142.9L225.7 142.6L250 141L272.6 138.1L293.1 134L311.2 128.8L326.5 122.5L338.8 115.3L347.9 107.3Z"/><path d="M300.6 90.5L302.2 83.7L301.3 76.6L297.7 69.4L291.7 62.1L283.2 54.9L272.5 47.9L259.6 41.3L244.9 35.1L228.6 29.5L210.9 24.5L192.2 20.3L172.8 16.8L153 14.3L133.1 12.6L113.6 11.9L94.7 12.2L76.7 13.4L60 15.5L44.8 18.5L31.5 22.4L20.1 27L11 32.3L4.3 38.3L0.1 44.7L-1.5 51.5L-0.6 58.6L3 65.9L9 73.2L17.5 80.3L28.2 87.3L41.1 93.9L55.8 100.1L72.1 105.8L89.8 110.7L108.5 115L127.9 118.4L147.7 120.9L167.6 122.6L187.1 123.3L206 123L224 121.8L240.7 119.7L255.9 116.7L269.3 112.8L280.6 108.2L289.7 102.9L296.4 97Z"/><path d="M212.4 77.1L213 74.3L212.6 71.3L211.2 68.3L208.7 65.3L205.2 62.4L200.7 59.5L195.4 56.8L189.4 54.2L182.6 51.9L175.3 49.8L167.6 48.1L159.6 46.7L151.4 45.6L143.2 44.9L135.2 44.6L127.4 44.7L120 45.2L113.1 46.1L106.8 47.4L101.3 49L96.6 50.9L92.9 53.1L90.1 55.5L88.3 58.2L87.7 61L88.1 63.9L89.5 66.9L92 69.9L95.5 72.9L100 75.7L105.3 78.5L111.3 81L118.1 83.4L125.4 85.4L133.1 87.2L141.1 88.6L149.3 89.6L157.5 90.3L165.5 90.6L173.3 90.5L180.8 90L187.7 89.1L193.9 87.9L199.4 86.3L204.1 84.4L207.9 82.2L210.6 79.7Z"/></g><path class="ax" d="M24 8V176H310"/><path class="r hl" d="M150.4 58.6L152.6 64.5L158.9 64.8L154 68.8L155.6 74.9L150.4 71.4L145.1 74.9L146.7 68.8L141.8 64.8L148.1 64.5Z"/></svg>
+    <figcaption>Phenolics extracted by time and ultrasonic power. The star marks the optimum.</figcaption>
+   </figure>
+  </article>
+  <article class="tool">
+   <div>
+    <h3><a href="../antibacterianos/en/">Antibacterial activity of natural products<span class="arw" aria-hidden="true">→</span></a></h3>
+    <p class="d">A database of minimum inhibitory concentrations and of natural antibacterials with their mechanism. Every record links to the study that measured it.</p>
     <ul>
      <li>174 measurements in 24 bacteria</li>
      <li>68 products and their target</li>
      <li>Filters, figures and CSV download</li>
      <li>Primary reference on every row</li>
     </ul>
-   </a>
-   <div class="item soon">
-    <h3>More tools in preparation</h3>
-    <p>This section will grow with tools for general scientific use, beyond these research lines.</p>
+    <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25580263">10.5281/zenodo.25580263</a></span><a href="../antibacterianos/en/#citar">How to cite</a></p>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 320 200" role="img" aria-label="MIC of Cistus extracts against six bacteria, on a log scale. In red, the median."><path class="ax" d="M88 18H316M88 47H316M88 76H316M88 105H316M88 134H316M88 163H316"/><g class="g d"><circle cx="210.2" cy="18" r="4" opacity=".54"/><circle cx="184.7" cy="18" r="4" opacity=".66"/><circle cx="219.3" cy="18" r="4" opacity=".42"/><circle cx="244.7" cy="18" r="4" opacity=".42"/><circle cx="227.5" cy="18" r="4" opacity=".66"/><circle cx="125.6" cy="18" r="4" opacity=".66"/><circle cx="202" cy="18" r="4" opacity="1.00"/><circle cx="176.5" cy="18" r="4" opacity=".54"/><circle cx="151.1" cy="18" r="4" opacity=".54"/><circle cx="149.6" cy="18" r="4" opacity=".42"/><circle cx="235.4" cy="18" r="4" opacity=".42"/><circle cx="117.5" cy="18" r="4" opacity=".54"/><circle cx="92" cy="18" r="4" opacity=".42"/><circle cx="159.2" cy="18" r="4" opacity=".54"/><circle cx="184.7" cy="18" r="4" opacity=".78"/><circle cx="100.1" cy="18" r="4" opacity=".42"/><circle cx="286.5" cy="18" r="4" opacity=".42"/><circle cx="109.3" cy="18" r="4" opacity=".42"/><circle cx="261.1" cy="47" r="4" opacity=".66"/><circle cx="235.6" cy="47" r="4" opacity=".42"/><circle cx="202" cy="47" r="4" opacity=".54"/><circle cx="176.5" cy="47" r="4" opacity=".42"/><circle cx="227.5" cy="47" r="4" opacity=".42"/><circle cx="117.5" cy="47" r="4" opacity=".42"/><circle cx="142.9" cy="47" r="4" opacity=".42"/><circle cx="92" cy="47" r="4" opacity=".42"/><circle cx="202" cy="76" r="4" opacity=".66"/><circle cx="151.1" cy="76" r="4" opacity=".42"/><circle cx="227.5" cy="76" r="4" opacity=".54"/><circle cx="176.5" cy="76" r="4" opacity=".54"/><circle cx="185.6" cy="76" r="4" opacity=".42"/><circle cx="202" cy="105" r="4" opacity=".66"/><circle cx="151.1" cy="105" r="4" opacity=".42"/><circle cx="227.5" cy="105" r="4" opacity=".66"/><circle cx="211.1" cy="105" r="4" opacity=".42"/><circle cx="261.1" cy="134" r="4" opacity=".78"/><circle cx="202" cy="134" r="4" opacity=".66"/><circle cx="176.5" cy="134" r="4" opacity=".54"/><circle cx="227.5" cy="134" r="4" opacity=".42"/><circle cx="286.3" cy="134" r="4" opacity=".42"/><circle cx="142.9" cy="134" r="4" opacity=".42"/><circle cx="168.4" cy="134" r="4" opacity=".42"/><circle cx="184.7" cy="134" r="4" opacity=".54"/><circle cx="210.2" cy="134" r="4" opacity=".78"/><circle cx="286.5" cy="134" r="4" opacity=".42"/><circle cx="235.6" cy="134" r="4" opacity=".42"/><circle cx="185.6" cy="134" r="4" opacity=".42"/><circle cx="261.1" cy="163" r="4" opacity=".78"/><circle cx="202" cy="163" r="4" opacity=".42"/><circle cx="227.5" cy="163" r="4" opacity=".66"/><circle cx="210.2" cy="163" r="4" opacity=".78"/><circle cx="176.5" cy="163" r="4" opacity=".42"/><circle cx="184.7" cy="163" r="4" opacity=".42"/><circle cx="235.6" cy="163" r="4" opacity=".54"/><circle cx="151.1" cy="163" r="4" opacity=".42"/><circle cx="312" cy="163" r="4" opacity=".42"/><circle cx="185.6" cy="163" r="4" opacity=".42"/></g><g class="rl"><path d="M184.7 8v20"/><path d="M202 37v20"/><path d="M202 66v20"/><path d="M206.8 95v20"/><path d="M210.2 124v20"/><path d="M227.5 153v20"/></g><g class="t"><text x="80" y="22">S. aureus</text><text x="80" y="51">B. subtilis</text><text x="80" y="80">E. faecalis</text><text x="80" y="109">K. pneumoniae</text><text x="80" y="138">E. coli</text><text x="80" y="167">P. aeruginosa</text></g></svg>
+    <figcaption>MIC of <i>Cistus</i> extracts against six bacteria, on a log scale. In red, the median.</figcaption>
+   </figure>
+  </article>
+  <article class="tool">
+   <div>
+    <h3><a href="https://f-j-a-m.github.io/analizador-mic/en/">MIC Plate Analyzer<span class="arw" aria-hidden="true">→</span></a></h3>
+    <p class="d">Paste the absorbance readings of a 96-well plate to get the percentage of inhibition, the minimum inhibitory concentration and the IC50.</p>
+    <ul>
+     <li>Replicates grouped by sample</li>
+     <li>4-parameter logistic fit</li>
+     <li>Statistical tests between samples</li>
+     <li>Plate quality control</li>
+    </ul>
+    <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572525">10.5281/zenodo.25572525</a></span><a href="https://f-j-a-m.github.io/analizador-mic/en/#citar">How to cite</a></p>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 320 200" role="img" aria-label="An example plate: the stronger the tone, the higher the inhibition. In red, the MIC of each row."><g class="k"><circle cx="28" cy="16" r="9" opacity=".80"/><circle cx="52" cy="16" r="9" opacity=".79"/><circle cx="76" cy="16" r="9" opacity=".78"/><circle cx="100" cy="16" r="9" opacity=".77"/><circle cx="148" cy="16" r="9" opacity=".46"/><circle cx="172" cy="16" r="9" opacity=".18"/><circle cx="196" cy="16" r="9" opacity=".13"/><circle cx="220" cy="16" r="9" opacity=".10"/><circle cx="244" cy="16" r="9" opacity=".09"/><circle cx="268" cy="16" r="9" opacity=".08"/><circle cx="292" cy="16" r="9" class="e"/><circle cx="28" cy="40" r="9" opacity=".79"/><circle cx="52" cy="40" r="9" opacity=".80"/><circle cx="76" cy="40" r="9" opacity=".79"/><circle cx="124" cy="40" r="9" opacity=".72"/><circle cx="148" cy="40" r="9" opacity=".48"/><circle cx="172" cy="40" r="9" opacity=".17"/><circle cx="196" cy="40" r="9" opacity=".12"/><circle cx="220" cy="40" r="9" opacity=".10"/><circle cx="244" cy="40" r="9" opacity=".08"/><circle cx="268" cy="40" r="9" opacity=".08"/><circle cx="292" cy="40" r="9" class="e"/><circle cx="28" cy="64" r="9" opacity=".80"/><circle cx="52" cy="64" r="9" opacity=".80"/><circle cx="76" cy="64" r="9" opacity=".79"/><circle cx="100" cy="64" r="9" opacity=".78"/><circle cx="148" cy="64" r="9" opacity=".49"/><circle cx="172" cy="64" r="9" opacity=".20"/><circle cx="196" cy="64" r="9" opacity=".13"/><circle cx="220" cy="64" r="9" opacity=".11"/><circle cx="244" cy="64" r="9" opacity=".10"/><circle cx="268" cy="64" r="9" opacity=".08"/><circle cx="292" cy="64" r="9" class="e"/><circle cx="28" cy="88" r="9" opacity=".79"/><circle cx="52" cy="88" r="9" opacity=".79"/><circle cx="76" cy="88" r="9" opacity=".78"/><circle cx="124" cy="88" r="9" opacity=".60"/><circle cx="148" cy="88" r="9" opacity=".28"/><circle cx="172" cy="88" r="9" opacity=".15"/><circle cx="196" cy="88" r="9" opacity=".11"/><circle cx="220" cy="88" r="9" opacity=".10"/><circle cx="244" cy="88" r="9" opacity=".09"/><circle cx="268" cy="88" r="9" opacity=".08"/><circle cx="292" cy="88" r="9" class="e"/><circle cx="28" cy="112" r="9" opacity=".80"/><circle cx="52" cy="112" r="9" opacity=".79"/><circle cx="76" cy="112" r="9" opacity=".78"/><circle cx="124" cy="112" r="9" opacity=".59"/><circle cx="148" cy="112" r="9" opacity=".26"/><circle cx="172" cy="112" r="9" opacity=".14"/><circle cx="196" cy="112" r="9" opacity=".11"/><circle cx="220" cy="112" r="9" opacity=".09"/><circle cx="244" cy="112" r="9" opacity=".08"/><circle cx="268" cy="112" r="9" opacity=".08"/><circle cx="292" cy="112" r="9" class="e"/><circle cx="28" cy="136" r="9" opacity=".80"/><circle cx="52" cy="136" r="9" opacity=".79"/><circle cx="76" cy="136" r="9" opacity=".79"/><circle cx="124" cy="136" r="9" opacity=".62"/><circle cx="148" cy="136" r="9" opacity=".29"/><circle cx="172" cy="136" r="9" opacity=".16"/><circle cx="196" cy="136" r="9" opacity=".12"/><circle cx="220" cy="136" r="9" opacity=".11"/><circle cx="244" cy="136" r="9" opacity=".09"/><circle cx="268" cy="136" r="9" opacity=".08"/><circle cx="292" cy="136" r="9" class="e"/><circle cx="52" cy="160" r="9" opacity=".46"/><circle cx="76" cy="160" r="9" opacity=".21"/><circle cx="100" cy="160" r="9" opacity=".15"/><circle cx="124" cy="160" r="9" opacity=".11"/><circle cx="148" cy="160" r="9" opacity=".10"/><circle cx="172" cy="160" r="9" opacity=".09"/><circle cx="196" cy="160" r="9" opacity=".09"/><circle cx="220" cy="160" r="9" opacity=".08"/><circle cx="244" cy="160" r="9" opacity=".08"/><circle cx="268" cy="160" r="9" opacity=".08"/><circle cx="292" cy="160" r="9" class="e"/><circle cx="52" cy="184" r="9" opacity=".45"/><circle cx="76" cy="184" r="9" opacity=".20"/><circle cx="100" cy="184" r="9" opacity=".14"/><circle cx="124" cy="184" r="9" opacity=".11"/><circle cx="148" cy="184" r="9" opacity=".09"/><circle cx="172" cy="184" r="9" opacity=".08"/><circle cx="196" cy="184" r="9" opacity=".08"/><circle cx="220" cy="184" r="9" opacity=".08"/><circle cx="244" cy="184" r="9" opacity=".08"/><circle cx="268" cy="184" r="9" opacity=".08"/><circle cx="292" cy="184" r="9" class="e"/></g><g class="r"><circle cx="124" cy="16" r="9"/><circle cx="100" cy="40" r="9"/><circle cx="124" cy="64" r="9"/><circle cx="100" cy="88" r="9"/><circle cx="100" cy="112" r="9"/><circle cx="100" cy="136" r="9"/><circle cx="28" cy="160" r="9"/><circle cx="28" cy="184" r="9"/></g></svg>
+    <figcaption>An example plate: the stronger the tone, the higher the inhibition. In red, the MIC of each row.</figcaption>
+   </figure>
+  </article>
+  <article class="tool">
+   <div>
+    <h3><a href="https://f-j-a-m.github.io/calculadora-cuonps/en/">CuONP Synthesis Calculator<span class="arw" aria-hidden="true">→</span></a></h3>
+    <p class="d">Plans the synthesis of copper oxide nanoparticles by precipitation: what to weigh, what to measure and what to record.</p>
+    <ul>
+     <li>Stock solutions</li>
+     <li>Base added in portions</li>
+     <li>Yield and furnace weight loss</li>
+     <li>Batch sheet</li>
+    </ul>
+    <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572530">10.5281/zenodo.25572530</a></span><a href="https://f-j-a-m.github.io/calculadora-cuonps/en/#citar">How to cite</a></p>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 320 200" role="img" aria-label="Volume of NaOH added over one minute, in four 100 µL portions."><path class="ar" d="M30.0 176V138H99V100H168V62H237V24H306V176Z"/><path class="ax" d="M30 10V176H310"/><path class="ln" d="M30.0 176V138H99V100H168V62H237V24H306"/><g class="r hl"><circle cx="30" cy="138" r="5"/><circle cx="99" cy="100" r="5"/><circle cx="168" cy="62" r="5"/><circle cx="237" cy="24" r="5"/></g></svg>
+    <figcaption>Volume of NaOH added over one minute, in four 100 µL portions.</figcaption>
+   </figure>
+  </article>
+ </section>
+
+ <section class="sec" id="research">
+  <div class="sechead">
+   <h2>Research</h2>
+   <p>Three lines that converge on the same starting material.</p>
+  </div>
+  <div class="lines">
+   <div>
+    <h3>Valorization of agricultural byproducts</h3>
+    <p>Turning what is discarded today into a source of valuable compounds, with sustainable development as the goal.</p>
+   </div>
+   <div>
+    <h3>Antimicrobials of natural origin</h3>
+    <p>Against antibiotic-resistant bacteria, one of the most serious health problems of the coming decades.</p>
+   </div>
+   <div>
+    <h3>Bioactive compounds of natural origin</h3>
+    <p>Antioxidant capacity, with applications in cosmetics, nutraceuticals and other fields.</p>
    </div>
   </div>
  </section>
 
+ <section class="sec" id="cv">
+  <div class="sechead">
+   <h2>Curriculum vitae</h2>
+   <p>Full academic and professional record. Can be saved as a PDF.</p>
+  </div>
+  <p class="cvl">
+   <a class="u" href="cv/">View the CV</a>
+   <a class="u" href="cv/#publications">Publications</a>
+   <a class="u" href="cv/#projects">Projects</a>
+   <a class="u" href="cv/#awards">Awards</a>
+   <a class="u" href="cv/#stays">Research stays</a>
+   <a class="u" href="cv/#teaching">Teaching</a>
+  </p>
+ </section>
+
  <footer>
-  The tools on this page are open source under the MIT license: you can copy, review and modify them. They do not replace the judgment of the person running the experiment or the safety procedures of each laboratory.
+  <p>The tools are open source under the MIT license, and their code is on <a href="https://github.com/F-J-A-M">GitHub</a>. The data in the antibacterial activity database are licensed under CC BY 4.0.</p>
+  <p>They do not replace the judgment of the person running the experiment or the safety procedures of each laboratory.</p>
  </footer>
 
 </div></div>

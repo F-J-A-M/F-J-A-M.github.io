@@ -526,8 +526,8 @@ destino: antibacterianos/en/index.html
 + } of $
 - ` · mediana <
 + ` · median <
-- > · de $
-+ > · from $
+- > · de ${num(vv[0])} a $
++ > · from ${num(vv[0])} to $
 - `Especies bacterianas en la selección: $
 + `Bacterial species in the selection: $
 - }. Estudios primarios: $
@@ -551,7 +551,7 @@ destino: antibacterianos/en/index.html
 - 'especies bacterianas'
 + 'bacterial species'
 - }. La marca gris señala la mediana de las bacterias con tres medidas o más.`
-+ }. The grey mark shows the median of the bacteria with three or more measurements.`
++ }. The gray mark shows the median of the bacteria with three or more measurements.`
 - >Sin datos con estos filtros.<
 + >No data with these filters.<
 - 'Número de medidas por especie de planta'
@@ -628,3 +628,15 @@ destino: antibacterianos/en/index.html
 + 'no limit'
 - >Las dos tablas completas están además como archivo fijo, para enlazarlas o leerlas desde un programa: <a href="actividad-antibacteriana.csv">actividad-antibacteriana.csv</a> y <a href="productos-naturales.csv">productos-naturales.csv</a>.<
 + >Both full tables are also available as fixed files, to link to or read from a program: <a href="antibacterial-activity.csv">antibacterial-activity.csv</a> and <a href="natural-products.csv">natural-products.csv</a>.<
+
+# Créditos
+- ><b>Créditos.</b> Los artículos de los que salen los datos los firman también Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez.<
++ ><b>Credits.</b> The articles the data come from were co-authored by Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol and Juan Carlos Rodríguez.<
+~ Borrás-Rocher
+~ Barrajón-Catalán
+~ Juan Carlos Rodríguez
+~ Rodríguez JC
+
+# Imagen al compartir el enlace
+- img/tarjeta-antibacterianos.png
++ img/tarjeta-antibacterianos-en.png

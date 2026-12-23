@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Escribe los dos CSV fijos de la base de datos de antibacterianos.
 
-    python3 traduccion/csv.py            los escribe
-    python3 traduccion/csv.py --revisar  comprueba que están al día
+    python3 traduccion/tablas_csv.py            los escribe
+    python3 traduccion/tablas_csv.py --revisar  comprueba que están al día
 
 Los datos viven dentro de la página, en el bloque <script id="datos">. Esto
 los saca y escribe los mismos archivos que descarga el botón de la página:

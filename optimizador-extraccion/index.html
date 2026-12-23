@@ -8,6 +8,9 @@
 <meta name="claude:search" content="Herramienta de diseño de experimentos y metodología de superficie de respuesta (RSM) para optimizar extracciones de compuestos bioactivos. Genera diseños Box-Behnken, central compuesto, Doehlert y factoriales, ajusta modelos cuadráticos con ANOVA, falta de ajuste y R² predictivo, dibuja contornos y superficies en 3D, optimiza varias respuestas con la función de deseabilidad y el frente de Pareto, y exporta figuras, tablas, informe en Word y código en R y Python. También llamada DoE, response surface methodology, Box-Behnken design, optimización multirrespuesta o alternativa a Design-Expert y Statgraphics.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a32'/%3E%3Cg fill='none' stroke='%2376bb9c' stroke-width='1.8'%3E%3Cpath d='M4 20c1-9 8-15 15-14s10 8 8 14-8 7-13 7S3 26 4 20z'/%3E%3Cpath d='M9 19c1-6 5-9 10-8s6 5 5 8-5 5-9 5-7-1-6-5z'/%3E%3C/g%3E%3Ccircle cx='17.5' cy='17' r='3' fill='%23ffa04d'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://f-j-a-m.github.io/optimizador-extraccion/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/optimizador-extraccion/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/optimizador-extraccion/en/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/optimizador-extraccion/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://f-j-a-m.github.io/optimizador-extraccion/">
 <meta property="og:title" content="Optimizador de extracciones · Diseño de experimentos y superficie de respuesta">
@@ -101,6 +104,8 @@ details>summary::marker{color:var(--acc)}
 #topo svg{width:100%;height:100%}
 @media(max-width:900px){#topo{width:100%;opacity:.3}}
 #hero .wrap{position:relative}
+#hero .lang{font-size:14px;margin:0 0 12px}
+.lang a{color:inherit}
 #hero h1{font-size:clamp(46px,7.4vw,92px);line-height:.92;margin:0 0 18px;max-width:13ch;letter-spacing:-.01em}
 #hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:46ch;color:#dcebe3}
 .ways{display:grid;gap:14px;margin-top:clamp(26px,3.4vw,44px);grid-template-columns:minmax(0,1fr)}
@@ -209,6 +214,7 @@ footer{font-size:14.5px;color:var(--mut)}
  <div id="topo" aria-hidden="true"></div>
  <div class="wrap">
   <div id="resume" hidden><span id="resT"></span><span class="row"><button id="btnRes" class="sm">Continuar</button><button class="link" id="btnForget">Borrarlo</button></span></div>
+  <p class="lang"><a href="en/" hreflang="en" lang="en">English</a></p>
   <h1>Optimizador de extracciones</h1>
   <p class="lead">Planifica los ensayos, comprueba si el modelo es fiable y encuentra las condiciones que mejor equilibran fenoles, actividad antioxidante, rendimiento o lo que midas. Sales con las figuras, las tablas y el texto del artículo.</p>
   <div class="ways">
@@ -1002,7 +1008,7 @@ function methods(){const F=P.F,g=good(),D=P.des.type?DES[P.des.type]:null,V=vali
   o.push(G.length>1||ff.length?L(`La optimización simultánea se realizó con la función de deseabilidad de Derringer y Suich (1980): ${andL(G.map(goalT))}${ff.length?'; '+andL(ff):''}${imp?`, con importancias relativas de ${G.map(q=>q.imp).join(', ')}`:''}.`,`Simultaneous optimisation was carried out with the desirability function of Derringer and Suich (1980): ${andL(G.map(goalT))}${ff.length?'; '+andL(ff):''}${imp?`, with relative importances of ${G.map(q=>q.imp).join(', ')}`:''}.`):L(`Las condiciones óptimas se obtuvieron buscando el ${G[0].goal==='min'?'mínimo':'máximo'} del modelo en la región experimental.`,`Optimal conditions were obtained by searching for the ${G[0].goal==='min'?'minimum':'maximum'} of the fitted model within the experimental region.`));
   if(S.inside)o.push(L('La búsqueda se limitó a la región en la que la varianza de predicción no supera la máxima de los puntos del diseño.','The search was restricted to the region where the prediction variance does not exceed its maximum over the design points.'));if(U)o.push(L('La incertidumbre de las condiciones óptimas se estimó con 400 simulaciones de los coeficientes de regresión.','The uncertainty of the optimal conditions was estimated from 400 simulations of the regression coefficients.'))}
  o.push(V.any?L(`Las condiciones óptimas se validaron con ${uniq(Object.values(V.r).map(v=>v.n)).sort().join(L(' o ',' or '))} extracciones independientes, cuya media se comparó con el intervalo de predicción al 95 % del modelo.`,`The optimal conditions were validated with ${uniq(Object.values(V.r).map(v=>v.n)).sort().join(' or ')} independent extractions, whose mean was compared with the 95% prediction interval of the model.`):mk(L('describir la validación experimental del óptimo','describe the experimental validation of the optimum')));
- o.push(L(`Los cálculos se realizaron con el Optimizador de extracciones (${URLT}).`,`Calculations were performed with the web tool Optimizador de extracciones (${URLT}).`));return[a,q,o].map(z=>z.join(' ')).join('\n\n')}
+ o.push(L(`Los cálculos se realizaron con el Optimizador de extracciones (${URLT}).`,`Calculations were performed with the web tool Extraction optimizer (${URLT}).`));return[a,q,o].map(z=>z.join(' ')).join('\n\n')}
 function results(){const g=good(),out=[],V=valid();
  g.forEach(i=>{const m=M[i],r=P.R[i],n=esc(r.name),sig=m.terms.map((T,k)=>({...m.tc[k],T})).filter(c=>c.p<.05).sort((a,b)=>Math.abs(b.t)-Math.abs(a.t)),tl=c=>`${tn(c.T,1)} (${c.b>0?'+':'−'}; ${pq(c.p)})`,lof=m.pe?.lof,pq=p=>`<i>p</i> ${p<.001?fp(p).replace('&lt;','&lt; '):'= '+fp(p)}`;
   let s=L(`El modelo de ${n} ${m.pF<.05?'fue':'no fue'} significativo (<i>F</i><sub>${m.dfm},${m.dfe}</sub> = ${fx(m.F,2)}; ${pq(m.pF)}), con R² = ${fx(m.r2,3)}, R² ajustado = ${fx(m.adj,3)} y R² predictivo = ${fx(m.pred,3)}.`,`The model for ${n} was ${m.pF<.05?'':'not '}significant (<i>F</i><sub>${m.dfm},${m.dfe}</sub> = ${fx(m.F,2)}; ${pq(m.pF)}), with R² = ${fx(m.r2,3)}, adjusted R² = ${fx(m.adj,3)} and predicted R² = ${fx(m.pred,3)}.`);
@@ -1328,7 +1334,7 @@ hero();showResume();document.fonts?.ready.then(redrawAll);
 <script>
 // Cómo citar. Cuando la herramienta tenga DOI en Zenodo, se pone en DOI (sin https://doi.org/) y cambia en todas partes.
 (function(){
- var DOI='',TITULO='Optimizador de extracciones',WEB='https://f-j-a-m.github.io/optimizador-extraccion/',ANIO='2026',clave='AlvarezMartinez2026Optimizador',
+ var DOI='10.5281/zenodo.25572535',TITULO='Optimizador de extracciones',WEB='https://f-j-a-m.github.io/optimizador-extraccion/',ANIO='2026',clave='AlvarezMartinez2026Optimizador',
   dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
   bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
   ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');

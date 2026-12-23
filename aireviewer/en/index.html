@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIReviewer · Topic map of the scientific literature</title>
+<meta name="description" content="Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser.">
+<meta name="claude:search" content="Text-mining tool for literature reviews. Load a Scopus, Web of Science or PubMed export with titles and abstracts, and the page groups the articles into topics with unsupervised learning, showing the words of each topic, a map of articles, the trend over the years, rising terms and a table that exports to Excel. Also known as bibliometric analysis, topic modeling, abstract clustering or AI-assisted systematic review.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b1030'/%3E%3Cg fill='%23fbf4f6'%3E%3Ccircle cx='16' cy='7.5' r='4.6'/%3E%3Ccircle cx='24.1' cy='13.4' r='4.6'/%3E%3Ccircle cx='21' cy='22.9' r='4.6'/%3E%3Ccircle cx='11' cy='22.9' r='4.6'/%3E%3Ccircle cx='7.9' cy='13.4' r='4.6'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='4.2' fill='%23f7b500'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://f-j-a-m.github.io/aireviewer/en/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/aireviewer/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/aireviewer/en/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/aireviewer/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f-j-a-m.github.io/aireviewer/en/">
+<meta property="og:title" content="AIReviewer · Topic map of the scientific literature">
+<meta property="og:description" content="Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-aireviewer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIReviewer · Topic map of the scientific literature">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "AIReviewer",
+ "url": "https://f-j-a-m.github.io/aireviewer/en/",
+ "description": "Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser.",
+ "inLanguage": "en",
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any",
+ "isAccessibleForFree": true,
+ "license": "https://opensource.org/license/mit",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "EUR"
+ },
+ "author": {
+  "@type": "Person",
+  "@id": "https://f-j-a-m.github.io/#person",
+  "name": "Francisco Javier Álvarez-Martínez",
+  "sameAs": "https://orcid.org/0000-0002-5275-1282"
+ },
+ "citation": "https://doi.org/10.3390/antibiotics12020327"
+}
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f0f3,#170b1a);--ink:light-dark(#2b1030,#f6ebf0);--deep:#2b1030;--petal:#fbf4f6;--sun:#f7b500;--acc:light-dark(#a3195b,#ff8fbd);--line:light-dark(#e3d2da,#432a4b);--card:light-dark(#fff,#24142a);--mut:light-dark(#735a75,#b9a0bb);--soft:light-dark(#f6ebf0,#321d39);--btn:light-dark(#2b1030,#f3dfe9);--btnT:light-dark(#fbf4f6,#2b1030)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(23px,2.8vw,31px);line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;line-height:1.3;margin:0}
+p{margin:0}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+.band{padding-block:clamp(26px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,2vw,22px)}
+.sec{margin-top:clamp(40px,5vw,64px)}
+.sub{color:var(--mut);max-width:70ch;margin-bottom:18px}
+.hint{font-size:13px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* controles */
+label.l{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+input,select,textarea,button{font:16px/1.4 Inter,system-ui,sans-serif;color:inherit}
+input[type=text],input[type=search],input[type=number],select,textarea{width:100%;padding:9px 11px;min-height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+textarea{min-height:92px;line-height:1.5;resize:vertical;font-size:15px}
+button,.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--btn);background:var(--btn);color:var(--btnT);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover{filter:brightness(1.12)}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover,.btn.ghost:hover{background:var(--soft);filter:none}
+button.sm{min-height:36px;padding:5px 11px;font-size:14px}
+button.link{min-height:0;padding:0;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:500;text-align:left;font-size:inherit;display:inline-block;vertical-align:top;line-height:inherit;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+button.link:hover{filter:none;text-decoration-color:currentColor}
+button:disabled{opacity:.45;cursor:default;filter:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;background:none;color:var(--ink);min-height:42px;padding:6px 13px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnT)}
+:root .seg button:focus-visible{outline-offset:-3px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;min-height:32px;border-radius:999px;font-size:14px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:500}
+button.chip s{opacity:.6}
+summary{cursor:pointer;font-weight:600;padding-block:4px}
+details>summary::marker{color:var(--acc)}
+
+/* portada */
+#hero{background:var(--deep);color:var(--petal);--acc:#ffd257;--line:#5b3763;--mut:#d9c1d6;--ink:#fbf4f6;--soft:#3d1d44}
+.heroGrid{display:grid;gap:clamp(22px,4vw,60px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){.heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
+#hero .lang{font-size:14px;margin:0 0 10px}
+.lang a{color:inherit}
+#hero h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:0 0 14px;letter-spacing:-.03em}
+#hero h1 span{color:var(--sun)}
+#hero .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:#eedbe8;max-width:50ch}
+#hero .priv{margin-top:20px;font-size:14px;color:var(--mut);max-width:54ch}
+#drop{display:grid;justify-items:center;text-align:center;gap:10px;border:2px dashed #8a5a92;border-radius:16px;padding:clamp(24px,3.6vw,44px) 20px;background:#371840;cursor:pointer;transition:background .15s,border-color .15s}
+#drop:hover,#drop.on{background:#43204d;border-color:var(--sun)}
+#drop:focus-within{outline:2px solid var(--sun);outline-offset:3px}
+#drop b{font:700 clamp(20px,2.2vw,25px)/1.2 'Space Grotesk',Inter,sans-serif}
+#drop svg{width:74px;height:74px}
+#drop .pet{transform-origin:50px 50px;transition:transform .35s}
+#drop:hover .pet,#drop.on .pet{transform:scale(1.07) rotate(8deg)}
+#drop .pick{background:var(--sun);color:#2b1030;border-radius:8px;padding:9px 18px;font-weight:600;margin-top:4px}
+.under{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;justify-content:center}
+#help{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+#help dl{display:grid;gap:14px 30px;margin:14px 0 4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+#help dt{font-weight:600;margin-bottom:3px}#help dd{margin:0;color:#eedbe8;line-height:1.5}
+
+/* avisos y progreso */
+#prog{margin-top:20px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:4px;transition:width .25s}
+.note{border-left:4px solid var(--sun);background:var(--card);border-radius:0 8px 8px 0;padding:11px 15px;font-size:15px;margin-top:12px}
+.note.err{border-color:#dc3c3d}
+
+/* barra de resultados */
+#tool{position:sticky;top:0;z-index:20;background:var(--card);border-block:1px solid var(--line);padding-block:10px}
+#tool .wrap{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:40px;min-height:40px;padding:0;justify-content:center;font-size:20px}
+.step output{font:700 20px/1 'Space Grotesk',sans-serif;min-width:5.4em;text-align:center}
+#tool nav{display:flex;gap:2px 16px;flex-wrap:wrap;font-size:15px}
+#tool nav a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+#tool nav a:hover{border-color:var(--acc)}
+#tool .end{margin-left:auto}
+@media(max-width:760px){#tool nav{display:none}#recNote{display:none}#tool .end{margin-left:auto}.step output{min-width:4.6em;font-size:17px}html{scroll-padding-top:76px}}
+
+.stats{display:grid;gap:18px 26px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:24px}
+.stat b{display:block;font:700 clamp(27px,3.2vw,38px)/1.05 'Space Grotesk',sans-serif;margin-bottom:5px}
+.stat span{font-size:14px;color:var(--mut);display:block;line-height:1.4}
+
+/* temas */
+.topics{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr))}
+.topic{display:flex;flex-direction:column;gap:13px;transition:opacity .15s}
+.topic.off{opacity:.45}
+.num{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:13px;font:700 14px/1 Inter,sans-serif;flex:none}
+.th{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.th textarea{font:700 18px/1.3 'Space Grotesk',Inter,sans-serif;border-color:transparent;background:none;padding:1px 6px;min-height:0;margin:0 -6px;resize:none;overflow:hidden;field-sizing:content;border-radius:6px}
+.th textarea:hover{border-color:var(--line)}
+.th textarea:focus{background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:600}
+.tb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:5px 10px;align-items:center;font-size:14px;line-height:1.3}
+.tb i{display:block;height:9px;border-radius:0 4px 4px 0;min-width:2px}
+.tb em{font-style:normal;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;font-size:13px}
+.reads{font-size:14px;line-height:1.45;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.reads p{font-weight:600;margin-bottom:5px}
+.reads ol{margin:0;padding-left:1.2em}.reads li{margin-bottom:6px}.reads li::marker{color:var(--mut)}
+
+/* figuras */
+.fh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.fig svg{display:block;max-width:100%;height:auto;touch-action:manipulation}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.leg button{min-height:34px;padding:3px 11px 3px 5px;font-size:14px;font-weight:500;line-height:1.25;background:none;color:var(--ink);border-color:var(--line);border-radius:18px;text-align:left}
+.leg button:hover{filter:none;background:var(--soft)}
+.leg button[aria-pressed=true]{background:var(--soft);border-color:var(--ink)}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#tip{position:fixed;z-index:60;pointer-events:none;max-width:310px;background:var(--deep);color:var(--petal);border:1px solid #5b3763;border-radius:8px;padding:9px 12px;font-size:14px;line-height:1.4;box-shadow:0 6px 24px #0005}
+#tip b{font-weight:600}#tip span{color:#d9c1d6;display:block}
+.inl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:16px}
+.inl input[type=number]{width:104px}.inl select{width:auto;max-width:100%}
+
+/* tablas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+th button{all:unset;cursor:pointer;color:inherit;font-weight:600}
+th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+#tbl tbody tr:hover{background:var(--soft)}
+#tbl td:first-child{min-width:240px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--mut);white-space:nowrap}
+.tt{display:inline-flex;gap:7px;align-items:center}
+.tt .num{min-width:22px;height:22px;font-size:12px}
+@media(max-width:640px){
+ #tbl thead{display:none}#tbl tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}
+ #tbl td{border:0;padding:0}#tbl td:first-child{grid-column:1/-1;min-width:0}#tbl td.n{text-align:left;color:var(--mut)}#tbl td.c::before{content:'Citas: '}#tbl td.c:empty{display:none}#tbl td.t{grid-column:1/-1;grid-row:2}
+}
+dialog{width:min(760px,calc(100vw - 28px));max-height:86dvh;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:clamp(18px,3vw,30px);overflow:auto}
+dialog::backdrop{background:#1a0a1ecc}
+dialog h3{font-size:22px;padding-right:44px}
+dialog .x{position:absolute;top:12px;right:12px;width:40px;padding:0;justify-content:center;min-height:40px}
+dialog mark{background:light-dark(#ffe9a8,#6b4e00);color:inherit;border-radius:3px;padding:0 2px}
+#dAbs{margin:16px 0;line-height:1.65;max-width:70ch}
+.cite{font-size:15px;line-height:1.6;max-width:80ch}
+#methods{white-space:pre-wrap;font-size:15px;line-height:1.6;background:var(--soft);border-radius:8px;padding:14px 16px;margin:12px 0}
+.dark{background:var(--deep);color:var(--petal);--card:#371840;--line:#5b3763;--mut:#d9c1d6;--ink:#fbf4f6;--soft:#43204d;--acc:#ffd257;--btn:#f7b500;--btnT:#2b1030}
+footer{font-size:14px;color:var(--mut);line-height:1.6}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section class="band" id="hero">
+ <div class="wrap">
+  <div class="heroGrid">
+   <div>
+    <p class="lang"><a href="../" hreflang="es" lang="es">Español</a></p>
+    <h1><span>AI</span>Reviewer</h1>
+    <p class="lead">Load the articles your search returns and you will see what topics they cover, how they have changed over the years and which ones to read first.</p>
+    <p class="priv">The analysis runs on your computer: neither the files nor the results leave the browser, and nothing is stored when you close the page.</p>
+   </div>
+   <div>
+    <label id="drop">
+     <input class="sr" type="file" id="file" multiple accept=".csv,.tsv,.txt,.xlsx,.ris,.bib,.nbib,.ciw">
+     <svg viewBox="0 0 100 100" aria-hidden="true"><g class="pet"><g fill="#fbf4f6"><ellipse cx="50" cy="24" rx="17" ry="21"/><ellipse cx="50" cy="24" rx="17" ry="21" transform="rotate(72 50 50)"/><ellipse cx="50" cy="24" rx="17" ry="21" transform="rotate(144 50 50)"/><ellipse cx="50" cy="24" rx="17" ry="21" transform="rotate(216 50 50)"/><ellipse cx="50" cy="24" rx="17" ry="21" transform="rotate(288 50 50)"/></g><g fill="#a3195b"><circle cx="50" cy="34" r="4.5"/><circle cx="50" cy="34" r="4.5" transform="rotate(72 50 50)"/><circle cx="50" cy="34" r="4.5" transform="rotate(144 50 50)"/><circle cx="50" cy="34" r="4.5" transform="rotate(216 50 50)"/><circle cx="50" cy="34" r="4.5" transform="rotate(288 50 50)"/></g></g><circle cx="50" cy="50" r="10" fill="#f7b500"/></svg>
+     <b>Drop your files here</b>
+     <span>Scopus, Web of Science, PubMed, Excel, RIS or BibTeX.<br>You can drop several: duplicates are removed automatically.</span>
+     <span class="pick">Choose files</span>
+    </label>
+    <div class="under"><button class="link" id="btnEx">Try it with a real example</button><a href="../cistus-ejemplo.csv" download>Download the example file</a></div>
+   </div>
+  </div>
+  <details id="help"><summary>How to export the articles from each database</summary>
+   <dl>
+    <div><dt>Scopus</dt><dd>Select the results, click “Export” and choose CSV. Also tick “Abstract”, which is not ticked by default.</dd></div>
+    <div><dt>Web of Science</dt><dd>“Export”, format “Plain text file” or “Excel”, and for the record content choose an option that includes the abstract.</dd></div>
+    <div><dt>PubMed</dt><dd>“Save”, with “All results” and format “PubMed”. The PubMed CSV does not include abstracts, so it will not work.</dd></div>
+    <div><dt>Otras fuentes</dt><dd>Any CSV or Excel table with a title column and an abstract column. With a year column you also get the trend over time.</dd></div>
+   </dl>
+   <p class="hint">The texts must be in English: the stop words and the stemmer are built for that language. It works from about 30 articles on; above 100 the topics are considerably more reliable.</p>
+  </details>
+ </div>
+</section>
+
+<section class="band" id="data" hidden style="padding-bottom:0">
+ <div class="wrap">
+  <div class="card">
+   <div class="row" style="justify-content:space-between"><h3 id="dataT" aria-live="polite"></h3><div class="row"><button class="ghost sm" id="btnAdd">Add files</button><button class="ghost sm" id="btnClear">Start over</button></div></div>
+   <p class="hint" id="dataS" style="margin-top:6px"></p>
+   <div id="maps"></div>
+   <details id="opts" style="margin-top:14px"><summary>Analysis settings</summary>
+    <div class="grid" style="margin-top:14px;gap:20px">
+     <div style="grid-column:1/-1"><p class="hint" style="margin-bottom:7px">Words that appear in more than 60% of the articles. They are left out because they do not help separate topics; click one to bring it back.</p><div class="chips" id="auto"></div></div>
+     <div><label class="l" for="oEx">Other words to ignore, separated by commas</label><textarea id="oEx" placeholder="spain, greece, in vitro"></textarea></div>
+     <div><label class="l" for="oSyn">Synonyms, one per line: term = variants</label><textarea id="oSyn" placeholder="antibacterial = antimicrobial, bactericidal"></textarea></div>
+     <div style="display:grid;gap:12px;align-content:start">
+      <label class="check"><input type="checkbox" id="oBi" checked> <span>Treat frequent two-word expressions, such as “essential oil”, as a single term</span></label>
+      <label class="check"><input type="checkbox" id="oAbs"> <span>Leave out articles without an abstract</span></label>
+     </div>
+    </div>
+    <div class="row" style="margin-top:16px"><button id="btnRun">Run the analysis again</button><span class="hint">Any names you gave to the topics will be lost.</span></div>
+   </details>
+  </div>
+  <div id="notes" aria-live="polite"></div>
+  <div class="card" id="prog" hidden role="status"><b id="pMsg"></b><div class="bar"><i id="pBar"></i></div></div>
+ </div>
+</section>
+
+<div id="res" hidden>
+ <section class="band" style="padding-bottom:24px"><div class="wrap">
+  <h2 id="head" style="font-size:clamp(27px,4vw,44px);max-width:24ch"></h2>
+  <p class="sub" id="headS" style="margin:10px 0 0;font-size:17px"></p>
+  <div class="stats" id="stats"></div>
+ </div></section>
+
+ <div id="tool" class="band" style="padding-block:10px"><div class="wrap">
+  <div class="step" role="group" aria-label="Number of topics"><button class="ghost" id="kM" aria-label="One topic fewer">−</button><output id="kO"></output><button class="ghost" id="kP" aria-label="One topic more">+</button></div>
+  <span class="hint" id="recNote"></span>
+  <nav aria-label="Sections"><a href="#temas">Topics</a><a href="#mapa">Map</a><a href="#evol">Trend</a><a href="#pal">Words</a><a href="#cuantos">Reliability</a><a href="#art">Articles</a></nav>
+  <button class="sm end" id="btnX">Download Excel</button>
+ </div></div>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+
+  <div class="sec" id="temas" style="margin-top:34px">
+   <h2>Topics</h2>
+   <p class="sub">The names come from the most characteristic words. Replace them with your own: they will be used in the figures and in the Excel file. The bars show in what percentage of the articles of the topic each term appears.</p>
+   <div class="topics" id="topics"></div>
+  </div>
+
+  <div class="sec" id="mapa">
+   <h2>Map of articles</h2>
+   <p class="sub">Each point is an article, and those about the same thing end up close together. Click a point to read its abstract, or a topic to highlight it.</p>
+   <div class="card fig" data-fig="mapa">
+    <div class="fh"><div class="seg" role="group" aria-label="Map type"><button data-mode="tsne" aria-pressed="true">By similarity</button><button data-mode="pca" aria-pressed="false">Principal components</button></div><span class="hint" id="mapMsg" role="status"></span></div>
+    <div class="leg" id="leg"></div>
+    <div class="plot" id="fMap"></div>
+    <p class="hint" id="mapNote" style="margin-top:10px"></p>
+   </div>
+  </div>
+
+  <div class="sec" id="evol">
+   <h2>Trend</h2>
+   <p class="sub" id="evSub"></p>
+   <div id="evBox">
+    <div class="inl">
+     <div><label class="l" for="y0">From</label><input type="number" id="y0"></div>
+     <div><label class="l" for="y1">To</label><input type="number" id="y1"></div>
+     <div><label class="l" for="yG">Group</label><select id="yG"><option value="1">Year by year</option><option value="2">Every 2 years</option><option value="3">Every 3 years</option><option value="5">Every 5 years</option></select></div>
+     <div class="seg" role="group" aria-label="Measure" id="yM"><button data-v="pct" aria-pressed="true">% of articles</button><button data-v="n" aria-pressed="false">Count</button></div>
+    </div>
+    <div class="card fig" data-fig="evolucion"><div class="fh"><h3>Share of the topics</h3></div><div class="plot" id="fStack"></div></div>
+    <div class="card fig" data-fig="tendencias" style="margin-top:16px"><div class="fh"><h3>Each topic separately</h3></div><div class="plot" id="fSmall"></div>
+     <details style="margin-top:14px"><summary>See the data as a table</summary><div class="scroll" id="yTbl" style="margin-top:10px"></div></details></div>
+   </div>
+  </div>
+
+  <div class="sec" id="pal">
+   <h2>Words</h2>
+   <p class="sub" id="palSub"></p>
+   <div class="inl"><div><label class="l" for="wS">See the words of</label><select id="wS"></select></div></div>
+   <div class="two">
+    <div class="card fig" data-fig="palabras"><div class="fh"><h3>The most distinctive</h3></div><div class="plot" id="fBars"></div></div>
+    <div class="card fig" data-fig="nube"><div class="fh"><h3>Word cloud</h3></div><div class="plot" id="fCloud"></div></div>
+   </div>
+   <div class="card fig" data-fig="alza" id="riseBox" style="margin-top:16px"><div class="fh"><h3 id="riseT"></h3></div><div class="plot" id="fRise"></div><p class="hint" id="riseN" style="margin-top:10px"></p></div>
+  </div>
+
+  <div class="sec" id="cuantos">
+   <h2>How many topics, and how far to trust them?</h2>
+   <p class="sub" id="kSub"></p>
+   <div class="three">
+    <div class="card fig" data-fig="silueta-k"><div class="fh"><h3>Separation</h3></div><div class="plot" id="fSil"></div><p class="hint" style="margin-top:8px">Mean silhouette index. The higher it is, the better each topic is distinguished from the rest.</p></div>
+    <div class="card fig" data-fig="estabilidad-k"><div class="fh"><h3>Stability</h3></div><div class="plot" id="fStab"></div><p class="hint" style="margin-top:8px">Agreement between four independent analyses. With 1 the result is always the same; with 0, something different every time.</p></div>
+    <div class="card fig" data-fig="codo-k"><div class="fh"><h3>Elbow method</h3></div><div class="plot" id="fElb"></div><p class="hint" style="margin-top:8px">Dispersion within the topics. It always falls as topics are added; what matters is the point where it stops falling quickly.</p></div>
+   </div>
+   <div class="card fig" data-fig="silueta" style="margin-top:16px"><div class="fh"><h3>How well each article fits its topic</h3></div><div class="plot" id="fSilP"></div><p class="hint" style="margin-top:8px">One line per article. Those to the left of zero are more similar to another topic than to their own; in the table they are marked as “uncertain”.</p></div>
+  </div>
+
+  <div class="sec" id="art">
+   <h2>Articles</h2>
+   <p class="sub">Sorted by how representative they are of their topic. Click a title to read the abstract.</p>
+   <div class="inl">
+    <div style="flex:1 1 260px"><label class="l" for="q">Search in titles, abstracts, authors and journals</label><input type="search" id="q"></div>
+    <div><label class="l" for="tF">Topic</label><select id="tF"></select></div>
+   </div>
+   <div class="card"><p class="hint" id="tN" role="status"></p><table id="tbl"><thead><tr></tr></thead><tbody></tbody></table><div class="row" style="justify-content:center;margin-top:14px"><button class="ghost" id="more">See more articles</button></div></div>
+  </div>
+ </div></section>
+
+ <section class="band dark" id="metodo"><div class="wrap">
+  <h2>Take it to your review</h2>
+  <p class="sub">Download the figures from each one and the full table as Excel. The methods paragraph already includes the parameters of this analysis.</p>
+  <div class="row"><button id="btnX2">Download Excel</button><div class="row" style="gap:8px"><span class="hint">Text of the figures</span><div class="seg" role="group" aria-label="Language of the figures" id="lang"><button data-v="es" aria-pressed="false">Spanish</button><button data-v="en" aria-pressed="true">English</button></div></div></div>
+  <div class="card" style="margin-top:20px"><div class="fh" style="margin:0"><h3>Paragraph for “Materials and methods”</h3><button class="ghost sm" data-copy="methods">Copy</button></div><p id="methods" lang="en"></p>
+   <p class="hint">Check it before you use it: the database, the search query and the date are missing, and only you know them.</p></div>
+ </div></section>
+</div>
+
+<section class="band"><div class="wrap">
+ <div class="card">
+  <h3>If you find it useful, please cite it</h3>
+  <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
+  <p class="hint" style="margin:0 0 12px">This page, as a program, is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cite the article; the DOI of the program is only needed if you want to point to the version you used.</p>
+  <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copy citation</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
+  <details style="margin-top:18px"><summary>How it works and how it differs from the article</summary>
+   <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
+    <p>The original idea is kept: clean titles and abstracts, reduce each word to its stem (Porter2), weight them with TF-IDF and group the articles with k-means, choosing the number of topics with the silhouette and the elbow.</p>
+    <p><b>Changes in the text.</b> Publisher copyright notices are removed, terms such as IL-6, IC50 or H2O2 are preserved, two-word expressions are recognized and whole words are shown instead of stems.</p>
+    <p><b>Changes in the clustering.</b> Before grouping, a latent semantic analysis of up to 50 dimensions is applied. Each solution is computed in four independent batches to measure how much it depends on chance, which a single analysis cannot show.</p>
+    <p><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighbouring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.</p>
+   </div></details>
+  <details style="margin-top:8px"><summary>About the example data</summary><p style="margin-top:10px;max-width:78ch;font-size:15px">116 articles mentioning <i>Cistus</i>, obtained from PubMed in December 2026, from a set of open access journals and all under a Creative Commons Attribution license (CC BY). It is a sample for trying the tool, not an exhaustive search nor the corpus of the article. The authors, journal, DOI and license of each one are in the file itself; the citation counts are those of Crossref on that date.</p></details>
+ </div>
+ <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.</footer>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dT"><button class="ghost x" id="dX" aria-label="Close">✕</button><h3 id="dT"></h3><p class="hint" id="dM" style="margin-top:8px"></p><p id="dK" style="margin-top:12px"></p><p id="dAbs" lang="en"></p><div class="row" id="dL"></div><div id="dN" style="margin-top:20px"></div></dialog>
+<div id="tip" hidden></div>
+
+<script id="motor">
+/* ================= Motor de análisis. Sin DOM: corre en un worker y también en Node. ================= */
+const STOP_NLTK='a about above after again against ain all am an and any are aren aren\'t as at be because been before being below between both but by can couldn couldn\'t d did didn didn\'t do does doesn doesn\'t doing don don\'t down during each few for from further had hadn hadn\'t has hasn hasn\'t have haven haven\'t having he he\'d he\'ll her here hers herself he\'s him himself his how i i\'d if i\'ll i\'m in into is isn isn\'t it it\'d it\'ll it\'s its itself i\'ve just ll m ma me mightn mightn\'t more most mustn mustn\'t my myself needn needn\'t no nor not now o of off on once only or other our ours ourselves out over own re s same shan shan\'t she she\'d she\'ll she\'s should shouldn shouldn\'t should\'ve so some such t than that that\'ll the their theirs them themselves then there these they they\'d they\'ll they\'re they\'ve this those through to too under until up ve very was wasn wasn\'t we we\'d we\'ll we\'re were weren weren\'t we\'ve what when where which while who whom why will with won won\'t wouldn wouldn\'t y you you\'d you\'ll your you\'re yours yourself yourselves you\'ve';
+const STOP_AIR='0o 0s 3a 3b 3d 6b 6o a\'s a1 a2 a3 a4 ab able abst abstract ac accordance according accordingly across act actually ad added addition additional additionally addressed adj ae af affected affecting affects afterwards ag ah aim aims ain\'t aj al allow allows almost alone along already also although always among amongst amoungst amount analysed analyses analysis announce another anybody anyhow anymore anyone anything anyway anyways anywhere ao ap apart apparently appear appreciate approach appropriate approximately ar arent arise around article articles aside ask asking assess assessed assesses assessing assessment assessments associated au auth author authors av available aw away awfully ax ay az b b1 b2 b3 ba back background based baseline bc bd became become becomes becoming beforehand begin beginning beginnings begins behind believe beside besides best better beyond bi bill biol bj bk bl bn bottom bp br brief briefly bs bt bu bx c c\'mon c\'s c1 c2 c3 ca call came can\'t cannot cant cause causes cc cd ce certain certainly cf cg ch changes chorot ci cit cj cl clearly cm cn co cohort collection com come comes comparable compare compared comparison comparisons con concerning conclusion conclusions consequently consider considering contain containing contains context control correlate correlated correlates correlations corresponding could couldnt course cp cq cr criteria cry cs ct cu current currently cv cx cy cz d2 da data date dc dd de definitely describe described design despite detail df di different discussion dj dk dl done downwards dp dr ds dt du due dx dy e e2 e3 ea ec ed edu ee ef effect eg ei eight eighty either ej el eleven else elsevi elsewhere em empty en end ending enough entirely eo ep eq er es especially est estimate estimated estimates estimation estimations et et-al etc eu ev even ever every everybody everyone everything everywhere evidence ex exactly examination examine examined examines examining example except experimented ey f f2 fa far fc ff fi fifteen fifth fify fill find finding findings fire first five fix fj fl fn fo follow followback followed following follows former formerly forth forty found four fr front fs ft fu full funding fundings furthermore fy g ga gave ge general get gets getting gi give given gives giving gj gl go goes going gone got gotten gr greetings group groups gs guide gy h h2 h3 happens hardly hasnt he\'d he\'ll he\'s hed hello help hence here\'s hereafter hereby herein heres hereupon hes hh hi hid hither hj ho home hopefully how\'s howbeit however hr hs http hu human humans hundred hy i\'d i\'ll i\'m i\'ve i2 i3 i4 i6 i7 i8 ia ib ibid ic id identifiable identification identified identifies ie ig ignored ih ii ij il im immediate immediately implication implications importance important importence in inasmuch inc indeed index indicate indicated indicates information inner insofar instead interest intervention interventions interview interviewed interviewing interviews introduction invention investigate investigated investigates investigating investigation investigations investigators inward io ip iq ir issue issues it\'d it\'ll itd iv ix iy iz j jj jr js jt ju k ke keep keeps kept kg kj km know known knows ko l l2 la largely last lately later latter latterly lb lc le least les less lest let let\'s lets lf like liked likely limitation limitations line little lj ln lo logistic look looking looks los lr ls lt ltd m2 made main mainly make makes mammal mammalian many material materials may maybe mean means meantime meanwhile measure measurements measures merely meta method methods mg might mill million mine miss ml mn mo models moreover mostly move mr mrs ms mt mu much mug must n n2 na name namely national nationally nay nc nd ne near nearly necessarily necessary need needs neither never nevertheless new next ng ni nine ninety nj nl nn nobody non none nonetheless noone normally nos noted nothing novel nowhere nr ns nt ny oa ob objective objectives observation observational observations observed observer obtain obtained obviously oc od odds often og oh oi oj ok okay ol old om omitted on one ones onto oo op opinion opinions oq ord os ot others otherwise ou ought outcome outcomes outside overall overestimate overview ow owing ox oz p p1 p2 p3 page pagecount pages par part participant participants particular particularly pas past patient patients pc pd pe people peoples per perhaps person persons pf ph pi pj pk pl placed please plus pm pn po poisson poorly possible possibly potentially pp pq pr predominantly present presumably previously primarily probably procedure procedures promptly proud provides ps pt pu purpose purposes put py q qj qu que quickly quite qv r r2 ra ran random rather ratio rational rationals rc rd readily really reanalysing reasonably recent recently ref refs regarding regardless regards registration regression related relatively relevance report reported reporting reports research research-articl respectively result resulted resulting results reveal revealed revealing reveals review rf rh ri right rj rl rm rn ro rq rr rs rt ru run rv ry s2 sa said sample sampled samples saw say saying says sc scientific sd se search sec second secondly section see seeing seem seemed seeming seems seen selection selections self selves sensible sent serious seriously setting settings seven several sf shall she\'d she\'ll shed shes show showed shown showns shows si side significance significant significantly similar similarly since sincere six sixty sj sl slightly sm sn somebody somehow someone somethan something sometime sometimes somewhat somewhere soon sorry sp specifically specified specify specifying sq sr ss st still stop strongly studied studies study sub subject subjected subjective subjects subsample substantially successfully sufficiently suggest summaries summarization summarize summarized summary sup sure survey sy system sz t\'s t1 t2 t3 take taken taking tb tc td te tell ten tends test tested testing tf th thank thanks thanx that\'s that\'ve thats thence there\'ll there\'s there\'ve thereafter thereby thered therefore therein thereof therere theres thereto thereupon they\'d they\'ll they\'re they\'ve theyd theyre thickv thin think third thorough thoroughly thou though thoughh thousand three throug throughout thru thus ti til tip tj tl tm tn together took top total toward towards tp tq tr trial trials tried tries truly try trying ts tt tv tweetable twelve twenty twice two tx u u201d ue ui uj uk um un underestimation unfortunately unless unlike unlikely unobserved unobserver unto uo upon ups ur us usage usages use used useful usefully usefulness user users uses using usually ut v va value various vd versus via viz vj vo vol vols volumtype vq vs vt vu w wa want wants wasnt way we\'d we\'ll we\'re we\'ve wed welcome well well-b went werent what\'ll what\'s whatever whats when\'s whence whenever where\'s whereafter whereas whereby wherein wheres whereupon wherever whether whim whither who\'ll who\'s whod whoever whole whomever whos whose why\'s wi widely willing wish within without wo wonder wont words world would wouldnt www x x1 x2 x3 xf xi xj xk xl xn xo xs xt xv xx y2 year years yes yet yj yl youd youre yr ys yt z zero zi zz';
+
+const STOP_EXTRA='elsevier springer mdpi wiley blackwell taylor francis frontiers verlag gmbh licensee copyright rights reserved published publisher publishing exclusive licence license abstr include includes included including greater great promising paper papers high higher highest low lower lowest increase increases increased increasing decrease decreases decreased decreasing demonstrate demonstrated demonstrates exhibit exhibited exhibits evaluate evaluated evaluating evaluation determine determined provide provided providing present presented presents represent represents total respectively separately performed main novel basel llc';
+const GREEK={'α':'alpha','β':'beta','γ':'gamma','δ':'delta','ε':'epsilon','κ':'kappa','λ':'lambda','μ':'mu','µ':'mu','ω':'omega','σ':'sigma','τ':'tau'};
+
+const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+function cleanAbstract(a){
+ a=String(a||'').replace(/<[^>]{1,80}>/g,' ').replace(/&(amp|lt|gt|nbsp|quot|#\d+);/g,' ').replace(/\s+/g,' ').trim();
+ if(/^\[?no abstract available\]?\.?$/i.test(a)||/^(n\/?a|-|null|nan)$/i.test(a))return'';
+ // Aviso de derechos: al principio se quita la primera frase; al final, hasta el fin del texto
+ a=a.replace(/^(copyright\s*)?(©|\(c\))\s*(copyright\s*)?\d{4}[^.]*\.\s*(all rights reserved\.\s*)?/i,'');
+ const m=[...a.matchAll(/(copyright\s*)?(©|\(c\)\s*(?=\d{4})|copyright\s+(?=\d{4}))/gi)].filter(x=>x.index>a.length*.5)[0];
+ if(m)a=a.slice(0,m.index).trim();
+ return a;
+}
+
+/* Stemmer de Porter2 (Snowball, inglés): el mismo algoritmo que usaba el cuaderno con NLTK */
+const stem=(()=>{
+ const V='aeiouy',isV=c=>V.includes(c),
+ EX={skis:'ski',skies:'sky',dying:'die',lying:'lie',tying:'tie',idly:'idl',gently:'gentl',ugly:'ugli',early:'earli',only:'onli',singly:'singl',sky:'sky',news:'news',howe:'howe',atlas:'atlas',cosmos:'cosmos',bias:'bias',andes:'andes'},
+ EX2=new Set(['inning','outing','canning','herring','earring','proceed','exceed','succeed']),
+ DB=['bb','dd','ff','gg','mm','nn','pp','rr','tt'],
+ S2=[['ization','ize'],['ational','ate'],['fulness','ful'],['ousness','ous'],['iveness','ive'],['tional','tion'],['biliti','ble'],['lessli','less'],['entli','ent'],['ation','ate'],['alism','al'],['aliti','al'],['ousli','ous'],['iviti','ive'],['fulli','ful'],['enci','ence'],['anci','ance'],['abli','able'],['izer','ize'],['ator','ate'],['alli','al'],['bli','ble'],['ogi','og'],['li','']],
+ S3=[['ational','ate'],['tional','tion'],['alize','al'],['icate','ic'],['iciti','ic'],['ative',''],['ical','ic'],['ness',''],['ful','']],
+ S4=['ement','ance','ence','able','ible','ment','ant','ent','ism','ate','iti','ous','ive','ize','ion','al','er','ic'];
+ const reg=(w,from)=>{let i=from;while(i<w.length&&!isV(w[i]))i++;while(i<w.length&&isV(w[i]))i++;return i<w.length?i+1:w.length};
+ const shortSyl=w=>{const n=w.length;return n===2?isV(w[0])&&!isV(w[1]):n>2&&!isV(w[n-1])&&!'wxY'.includes(w[n-1])&&isV(w[n-2])&&!isV(w[n-3])};
+ const hasV=s=>/[aeiouy]/.test(s);
+ const memo=new Map();
+ function st(w){
+  if(w.length<=2)return w;
+  if(EX[w])return EX[w];
+  w=w.replace(/^y/,'Y').replace(/([aeiouy])y/g,'$1Y');
+  let r1=/^(gener|arsen)/.test(w)?5:/^commun/.test(w)?6:reg(w,0),r2=reg(w,r1);
+  if(w.endsWith('sses'))w=w.slice(0,-2);
+  else if(/(ied|ies)$/.test(w))w=w.length>4?w.slice(0,-2):w.slice(0,-1);
+  else if(!/(us|ss)$/.test(w)&&w.endsWith('s')&&hasV(w.slice(0,-2)))w=w.slice(0,-1);
+  if(EX2.has(w))return w;
+  let m;
+  if(m=w.match(/(eedly|eed)$/)){if(w.length-m[0].length>=r1)w=w.slice(0,-m[0].length)+'ee'}
+  else if((m=w.match(/(ingly|edly|ing|ed)$/))&&hasV(w.slice(0,-m[0].length))){
+   w=w.slice(0,-m[0].length);
+   if(/(at|bl|iz)$/.test(w))w+='e';
+   else if(DB.includes(w.slice(-2)))w=w.slice(0,-1);
+   else if(r1>=w.length&&shortSyl(w))w+='e';
+  }
+  if(w.length>2&&/[yY]$/.test(w)&&!isV(w[w.length-2]))w=w.slice(0,-1)+'i';
+  for(const [s,r] of S2)if(w.endsWith(s)){
+   const p=w.length-s.length;
+   if(p>=r1){if(s==='ogi'){if(w[p-1]==='l')w=w.slice(0,p)+r}else if(s==='li'){if('cdeghkmnrt'.includes(w[p-1]))w=w.slice(0,p)}else w=w.slice(0,p)+r}
+   break}
+  for(const [s,r] of S3)if(w.endsWith(s)){
+   const p=w.length-s.length;
+   if(p>=r1){if(s==='ative'){if(p>=r2)w=w.slice(0,p)}else w=w.slice(0,p)+r}
+   break}
+  for(const s of S4)if(w.endsWith(s)){
+   const p=w.length-s.length;
+   if(p>=r2&&(s!=='ion'||'st'.includes(w[p-1])))w=w.slice(0,p);
+   break}
+  if(w.endsWith('e')){const p=w.length-1;if(p>=r2||(p>=r1&&!shortSyl(w.slice(0,-1))))w=w.slice(0,-1)}
+  else if(w.endsWith('l')&&w.length-1>=r2&&w[w.length-2]==='l')w=w.slice(0,-1);
+  return w.toLowerCase();
+ }
+ return w=>{let r=memo.get(w);if(r===undefined){r=st(w);memo.set(w,r)}return r};
+})();
+
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- texto → términos ---------- */
+function makeTokenizer(o={}){
+ const stop=new Set((STOP_NLTK+' '+STOP_AIR+' '+STOP_EXTRA).split(' '));
+ for(const w of [...stop])if(w.includes("'"))stop.add(w.replace(/'/g,''));
+ const user=new Set(),userRe=[];
+ for(const w of o.exclude||[]){const f=fold(w).trim();if(!f)continue;if(/[^a-z0-9]/.test(f))userRe.push(f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));else{user.add(f);user.add(stem(f))}}
+ const ex=userRe.length?new RegExp('(?<![a-z0-9])('+userRe.join('|')+')(?![a-z0-9])','g'):null;
+ const syn=(o.synonyms||[]).map(([to,vs])=>[new RegExp('(?<![a-z0-9])('+vs.map(v=>fold(v).trim()).filter(Boolean).sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![a-z0-9])','g'),fold(to)]);
+ const isStop=w=>stop.has(w)||(w.length>4&&w.endsWith('s')&&stop.has(w.slice(0,-1)));
+ // Devuelve pares [raíz, forma]; null marca un corte (puntuación o palabra vacía)
+ return function(text){
+  let t=fold(String(text)).replace(/[αβγδεκλμµωστ]/g,c=>GREEK[c]);
+  t=t.replace(/\S*@\S*/g,' | ').replace(/(https?:|www\.)\S+/g,' | ');
+  for(const [re,to] of syn)t=t.replace(re,to);
+  if(ex)t=t.replace(ex,' | ');
+  t=t.replace(/['’]s\b/g,'').replace(/\b([a-z]{1,5})[-‐‑–](\d{1,4})\b/g,'$1$2'); // IL-6 → il6, MCF-7 → mcf7
+  const out=[];
+  for(const m of t.matchAll(/anti[-‐‑][a-z]{3,}|in (?:vitro|vivo|silico)(?![a-z])|[a-z0-9]+|[^\sa-z0-9]/g)){
+   const w=m[0];
+   if(!/[a-z0-9]/.test(w)){if(!'-‐‑/'.includes(w))out.push(null);continue}
+   if(w.length<3||w.length>25||/^\d/.test(w)||isStop(w)||user.has(w)){out.push(null);continue}
+   const s=stem(w.replace(/[^a-z0-9]/g,''));
+   if(s.length<3||user.has(s)){out.push(null);continue}
+   out.push([s,w]);
+  }
+  return out;
+ };
+}
+
+function buildMatrix(docs,o){
+ const n=docs.length,tok=makeTokenizer(o),T=docs.map(d=>tok(d.title+' | '+d.abstract));
+ const df=new Map(),forms=new Map();
+ const note=(k,f)=>{let m=forms.get(k);if(!m)forms.set(k,m=new Map());m.set(f,(m.get(f)||0)+1)};
+ for(const t of T){const seen=new Set();for(const p of t)if(p){note(p[0],p[1]);if(!seen.has(p[0])){seen.add(p[0]);df.set(p[0],(df.get(p[0])||0)+1)}}}
+ // Términos que están en casi todo el corpus (la propia búsqueda): no separan temas
+ const keep=new Set((o.keep||[]).map(w=>stem(fold(w)))),auto=[];
+ if(n>=20)for(const [k,c] of df)if(c>n*(o.maxDf||.6)&&!keep.has(k))auto.push(k);
+ const best=k=>{let b='',c=-1;for(const [f,x] of forms.get(k))if(x>c||(x===c&&f<b)){b=f;c=x}return b};
+ const autoSet=new Set(auto),autoList=auto.sort((a,b)=>df.get(b)-df.get(a)).map(k=>({term:best(k),df:df.get(k)}));
+ const minDf=o.minDf||(n<=60?2:n<=1500?3:n<=5000?5:8);
+ // Expresiones de dos palabras: frecuentes y más unidas de lo que daría el azar
+ const bdf=new Map(),bok=new Set();
+ if(o.bigrams!==false){
+  for(const t of T){const seen=new Set();for(let i=1;i<t.length;i++){const a=t[i-1],b=t[i];if(!a||!b||a[0]===b[0]||autoSet.has(a[0])||autoSet.has(b[0]))continue;const k=a[0]+' '+b[0];if(!seen.has(k)){seen.add(k);bdf.set(k,(bdf.get(k)||0)+1)}}}
+  const mb=Math.max(3,minDf,Math.ceil(n*.006));
+  for(const [k,c] of bdf)if(c>=mb){const [a,b]=k.split(' '),pa=df.get(a)/n,pb=df.get(b)/n,p=c/n;if(Math.log(p/(pa*pb))/-Math.log(p)>.3)bok.add(k)}
+ }
+ const vocab=[],idx=new Map(),vdf=[];
+ for(const [k,c] of df)if(c>=minDf&&!autoSet.has(k)){idx.set(k,vocab.length);vocab.push(k);vdf.push(c)}
+ for(const k of bok){idx.set(k,vocab.length);vocab.push(k);vdf.push(bdf.get(k))}
+ const ptr=[0],ind=[],val=[],kept=[],lost=[];
+ for(let d=0;d<n;d++){
+  const c=new Map(),t=T[d];
+  for(let i=0;i<t.length;i++){const p=t[i];if(!p)continue;
+   let j=idx.get(p[0]);if(j!==undefined)c.set(j,(c.get(j)||0)+1);
+   const q=i&&t[i-1];if(q){const bk=q[0]+' '+p[0];if(bok.has(bk)){j=idx.get(bk);c.set(j,(c.get(j)||0)+1);note(bk,q[1]+' '+p[1])}}}
+  if(c.size<3){lost.push(d);continue}
+  let s=0;const e=[...c].map(([j,f])=>{const v=(1+Math.log(f))*(Math.log((1+n)/(1+vdf[j]))+1);s+=v*v;return[j,v]});
+  s=Math.sqrt(s);for(const [j,v] of e){ind.push(j);val.push(v/s)}
+  ptr.push(ind.length);kept.push(d);
+ }
+ return{n:kept.length,m:vocab.length,ptr:Int32Array.from(ptr),ind:Int32Array.from(ind),val:Float64Array.from(val),vocab,disp:vocab.map(best),df:Int32Array.from(vdf),kept,lost,auto:autoList,minDf};
+}
+
+/* ---------- álgebra ---------- */
+function jacobi(A,n){ // valores y vectores propios de una matriz simétrica
+ const V=new Float64Array(n*n);for(let i=0;i<n;i++)V[i*n+i]=1;
+ for(let sw=0;sw<60;sw++){
+  let off=0,tr=0;for(let i=0;i<n;i++){tr+=A[i*n+i]**2;for(let j=i+1;j<n;j++)off+=A[i*n+j]**2}
+  if(off<=1e-22*(tr+1e-300))break;
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){
+   const g=A[p*n+q];if(Math.abs(g)<1e-300)continue;
+   const th=(A[q*n+q]-A[p*n+p])/(2*g),t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+   for(let k=0;k<n;k++){const a=A[k*n+p],b=A[k*n+q];A[k*n+p]=c*a-s*b;A[k*n+q]=s*a+c*b}
+   for(let k=0;k<n;k++){const a=A[p*n+k],b=A[q*n+k];A[p*n+k]=c*a-s*b;A[q*n+k]=s*a+c*b}
+   for(let k=0;k<n;k++){const a=V[k*n+p],b=V[k*n+q];V[k*n+p]=c*a-s*b;V[k*n+q]=s*a+c*b}
+  }}
+ const o=[...Array(n).keys()].sort((a,b)=>A[b*n+b]-A[a*n+a]);
+ return{val:o.map(i=>A[i*n+i]),vec:o.map(i=>{const v=new Float64Array(n);for(let k=0;k<n;k++)v[k]=V[k*n+i];return v})};
+}
+function orth(Q,n,r){ // Gram-Schmidt por columnas, con dos pasadas
+ for(let j=0;j<r;j++)for(let pass=0;pass<2;pass++){
+  for(let i=0;i<j;i++){let d=0;for(let k=0;k<n;k++)d+=Q[k*r+i]*Q[k*r+j];for(let k=0;k<n;k++)Q[k*r+j]-=d*Q[k*r+i]}
+  let s=0;for(let k=0;k<n;k++)s+=Q[k*r+j]**2;s=Math.sqrt(s);
+  for(let k=0;k<n;k++)Q[k*r+j]=s>1e-10?Q[k*r+j]/s:0;
+ }}
+function lsa(X,rank,rnd){ // SVD truncada aleatorizada (Halko et al.): devuelve U·S con filas normalizadas
+ const{n,m,ptr,ind,val}=X,r=Math.min(rank+12,n,m);
+ const mulXt=Q=>{const B=new Float64Array(m*r);for(let d=0;d<n;d++)for(let p=ptr[d];p<ptr[d+1];p++){const j=ind[p]*r,v=val[p],q=d*r;for(let c=0;c<r;c++)B[j+c]+=v*Q[q+c]}return B};
+ const mulX=B=>{const Q=new Float64Array(n*r);for(let d=0;d<n;d++)for(let p=ptr[d];p<ptr[d+1];p++){const j=ind[p]*r,v=val[p],q=d*r;for(let c=0;c<r;c++)Q[q+c]+=v*B[j+c]}return Q};
+ const g=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());
+ let B=new Float64Array(m*r);for(let i=0;i<B.length;i++)B[i]=g();
+ let Q=mulX(B);orth(Q,n,r);
+ for(let it=0;it<5;it++){B=mulXt(Q);orth(B,m,r);Q=mulX(B);orth(Q,n,r)}
+ B=mulXt(Q);
+ const G=new Float64Array(r*r);for(let k=0;k<m;k++)for(let a=0;a<r;a++){const x=B[k*r+a];if(x)for(let b=0;b<r;b++)G[a*r+b]+=x*B[k*r+b]}
+ const e=jacobi(G,r),R=Math.min(rank,r),Z=new Float64Array(n*R);
+ for(let d=0;d<n;d++){let s=0;for(let c=0;c<R;c++){let x=0;for(let a=0;a<r;a++)x+=Q[d*r+a]*e.vec[c][a];x*=Math.sqrt(Math.max(0,e.val[c]));Z[d*R+c]=x;s+=x*x}
+  s=Math.sqrt(s)||1;for(let c=0;c<R;c++)Z[d*R+c]/=s}
+ return{Z,r:R,sv:e.val.slice(0,R).map(v=>Math.sqrt(Math.max(0,v))),expl:e.val.slice(0,R).reduce((a,b)=>a+Math.max(0,b),0)/n};
+}
+function pca2(Z,n,r){
+ const mu=new Float64Array(r);for(let d=0;d<n;d++)for(let c=0;c<r;c++)mu[c]+=Z[d*r+c]/n;
+ const C=new Float64Array(r*r);for(let d=0;d<n;d++)for(let a=0;a<r;a++){const x=Z[d*r+a]-mu[a];for(let b=0;b<r;b++)C[a*r+b]+=x*(Z[d*r+b]-mu[b])}
+ const e=jacobi(C,r),P=new Float64Array(n*2);
+ for(let d=0;d<n;d++)for(let k=0;k<2;k++){let s=0;for(let c=0;c<r;c++)s+=(Z[d*r+c]-mu[c])*(e.vec[k]?.[c]||0);P[d*2+k]=s}
+ return P;
+}
+
+/* ---------- k-means ---------- */
+function kmeans(Z,n,r,k,rnd,maxIt=40){
+ const C=new Float64Array(k*r),lab=new Int32Array(n).fill(-1),D=new Float64Array(n).fill(Infinity);
+ const d2=(i,c)=>{let s=0;const a=i*r,b=c*r;for(let x=0;x<r;x++){const t=Z[a+x]-C[b+x];s+=t*t}return s};
+ let first=Math.floor(rnd()*n);
+ for(let c=0;c<k;c++){ // k-means++
+  let pick=first;
+  if(c){let s=0;for(let i=0;i<n;i++)s+=D[i];let u=rnd()*s;pick=n-1;for(let i=0;i<n;i++){u-=D[i];if(u<=0){pick=i;break}}}
+  C.set(Z.subarray(pick*r,pick*r+r),c*r);
+  for(let i=0;i<n;i++){const v=d2(i,c);if(v<D[i])D[i]=v}
+ }
+ const cnt=new Int32Array(k),r4=r-r%4;let sse=0;
+ for(let it=0;it<maxIt;it++){
+  let ch=0;sse=0;
+  const half=new Float64Array(k);for(let c=0;c<k;c++){let s=0;for(let x=0;x<r;x++)s+=C[c*r+x]**2;half[c]=s}
+  for(let i=0;i<n;i++){ // filas de norma 1: ‖z−c‖² = 1 + ‖c‖² − 2·z·c
+   let b=0,bv=Infinity;const a=i*r;
+   for(let c=0;c<k;c++){let s=0;const q=c*r;let x=0;for(;x<r4;x+=4)s+=Z[a+x]*C[q+x]+Z[a+x+1]*C[q+x+1]+Z[a+x+2]*C[q+x+2]+Z[a+x+3]*C[q+x+3];for(;x<r;x++)s+=Z[a+x]*C[q+x];const v=1+half[c]-2*s;if(v<bv){bv=v;b=c}}
+   if(lab[i]!==b){lab[i]=b;ch++}D[i]=bv;sse+=bv}
+  if(!ch)break;
+  C.fill(0);cnt.fill(0);
+  for(let i=0;i<n;i++){const c=lab[i];cnt[c]++;for(let x=0;x<r;x++)C[c*r+x]+=Z[i*r+x]}
+  for(let c=0;c<k;c++){
+   if(!cnt[c]){let f=0;for(let i=1;i<n;i++)if(D[i]>D[f])f=i;D[f]=0;C.set(Z.subarray(f*r,f*r+r),c*r);continue}
+   for(let x=0;x<r;x++)C[c*r+x]/=cnt[c]}
+ }
+ return{lab,sse};
+}
+function ari(a,b,k){
+ const n=a.length,M=new Float64Array(k*k),A=new Float64Array(k),B=new Float64Array(k),c2=x=>x*(x-1)/2;
+ for(let i=0;i<n;i++){M[a[i]*k+b[i]]++;A[a[i]]++;B[b[i]]++}
+ let s=0,x=0,y=0;for(const v of M)s+=c2(v);for(const v of A)x+=c2(v);for(const v of B)y+=c2(v);
+ const e=x*y/c2(n),mx=(x+y)/2;return mx===e?1:(s-e)/(mx-e);
+}
+function silhouette(Z,n,r,lab,k){ // exacta con distancia coseno: basta la suma de vectores de cada grupo
+ const S=new Float64Array(k*r),c=new Int32Array(k),out=new Float32Array(n);
+ for(let i=0;i<n;i++){c[lab[i]]++;for(let x=0;x<r;x++)S[lab[i]*r+x]+=Z[i*r+x]}
+ let t=0;
+ for(let i=0;i<n;i++){let a=0,b=Infinity;
+  for(let g=0;g<k;g++){if(!c[g])continue;let s=0;for(let x=0;x<r;x++)s+=Z[i*r+x]*S[g*r+x];
+   if(g===lab[i])a=c[g]>1?(c[g]-s)/(c[g]-1):0;else b=Math.min(b,1-s/c[g])}
+  const v=c[lab[i]]>1&&isFinite(b)?(b-a)/Math.max(a,b,1e-12):0;out[i]=v;t+=v}
+ return{per:out,avg:t/n};
+}
+function fitK(Z,n,r,k,seed,runs){
+ // Cuatro tandas independientes; de cada una se guarda el mejor ajuste. La estabilidad es cuánto coinciden esas cuatro respuestas.
+ const T=[];for(let t=0;t<4;t++){let m=null;for(let s=0;s<runs;s++){const x=kmeans(Z,n,r,k,mulberry(seed*7919+k*101+t*1009+s));if(!m||x.sse<m.sse-1e-9)m=x}T.push(m)}
+ let st=0;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)st+=ari(T[i].lab,T[j].lab,k)/6;
+ const R=T,b=T.reduce((q,x,i)=>x.sse<T[q].sse-1e-9?i:q,0);
+ // Tema 1 = el más grande
+ const cnt=Array(k).fill(0);for(const l of R[b].lab)cnt[l]++;
+ const ord=[...cnt.keys()].sort((x,y)=>cnt[y]-cnt[x]||x-y),map=[];ord.forEach((o,i)=>map[o]=i);
+ const lab=R[b].lab.map(l=>map[l]),sil=silhouette(Z,n,r,lab,k);
+ // Solidez de cada tema: cuánto se conserva (Jaccard) en las otras tres respuestas
+ const solid=ord.map(o=>{let t=0;R.forEach((x,i)=>{if(i===b)return;const h=Array(k).fill(0),c=Array(k).fill(0);for(let d=0;d<n;d++){c[x.lab[d]]++;if(R[b].lab[d]===o)h[x.lab[d]]++}t+=Math.max(...h.map((v,g)=>v/(c[g]+cnt[o]-v||1)))/3});return t});
+ return{k,lab,solid,sse:R[b].sse,stab:st,sil:sil.avg,per:sil.per,size:ord.map(o=>cnt[o])};
+}
+function recommendK(M){ // entre 3 y 8: buena separación y resultado que se repite
+ const c=M.filter(m=>m.k>=3&&m.k<=8);if(!c.length)return M[0].k;
+ const mx=Math.max(...c.map(m=>m.sil)),sc=m=>m.sil/(mx||1)+m.stab*.5,top=Math.max(...c.map(sc));
+ return c.find(m=>sc(m)>=top-.03).k;
+}
+
+/* ---------- t-SNE ---------- */
+function tsne(Z,n,r,init,rnd,onIter){
+ const cap=3000;let S=null,N=n;
+ if(n>cap){const p=Int32Array.from({length:n},(_,i)=>i);for(let i=0;i<cap;i++){const j=i+Math.floor(rnd()*(n-i));[p[i],p[j]]=[p[j],p[i]]}S=p.subarray(0,cap);N=cap}
+ const at=i=>S?S[i]:i,perp=Math.max(3,Math.min(30,(N-1)/3.5)),kn=Math.min(N-1,Math.ceil(perp*3)),H=Math.log(perp);
+ const I=[],J=[],P=[],pm=new Map(),row=new Float64Array(N);
+ for(let i=0;i<N;i++){
+  const a=at(i)*r;for(let j=0;j<N;j++){let s=0;const b=at(j)*r;for(let x=0;x<r;x++)s+=Z[a+x]*Z[b+x];row[j]=i===j?Infinity:Math.max(0,2-2*s)}
+  const nn=Array.from(row.keys()).sort((x,y)=>row[x]-row[y]).slice(0,kn);
+  let lo=0,hi=Infinity,be=1,p;
+  for(let t=0;t<50;t++){let s=0,h=0;p=nn.map(j=>Math.exp(-(row[j]-row[nn[0]])*be));for(const v of p)s+=v;nn.forEach((j,q)=>{p[q]/=s;if(p[q]>1e-12)h-=p[q]*Math.log(p[q])});
+   if(Math.abs(h-H)<1e-4)break;if(h>H){lo=be;be=hi===Infinity?be*2:(be+hi)/2}else{hi=be;be=(be+lo)/2}}
+  nn.forEach((j,q)=>{const key=i<j?i*N+j:j*N+i;pm.set(key,(pm.get(key)||0)+p[q]/(2*N))});
+ }
+ for(const [key,v] of pm){I.push(Math.floor(key/N));J.push(key%N);P.push(v)}
+ const Y=new Float64Array(N*2),U=new Float64Array(N*2),G=new Float64Array(N*2),gain=new Float64Array(N*2).fill(1);
+ let sd=0;for(let i=0;i<N;i++)sd+=init[at(i)*2]**2;sd=Math.sqrt(sd/N)||1;
+ for(let i=0;i<N;i++){Y[i*2]=init[at(i)*2]/sd*1e-2+(rnd()-.5)*1e-4;Y[i*2+1]=init[at(i)*2+1]/sd*1e-2+(rnd()-.5)*1e-4}
+ const its=N>1800?380:500,lr=Math.max(50,N/12);
+ for(let it=0;it<its;it++){
+  const ex=it<110?12:1,mom=it<110?.5:.8;G.fill(0);let q=0;
+  for(let i=0;i<N;i++){const xi=Y[i*2],yi=Y[i*2+1];let gx=0,gy=0;
+   for(let j=i+1;j<N;j++){const dx=xi-Y[j*2],dy=yi-Y[j*2+1],w=1/(1+dx*dx+dy*dy),w2=w*w;q+=w;gx+=w2*dx;gy+=w2*dy;G[j*2]-=w2*dx;G[j*2+1]-=w2*dy}
+   G[i*2]+=gx;G[i*2+1]+=gy}
+  q*=2;for(let i=0;i<N*2;i++)G[i]*=-4/q;
+  for(let e=0;e<I.length;e++){const i=I[e],j=J[e],dx=Y[i*2]-Y[j*2],dy=Y[i*2+1]-Y[j*2+1],f=4*ex*P[e]/(1+dx*dx+dy*dy);G[i*2]+=f*dx;G[i*2+1]+=f*dy;G[j*2]-=f*dx;G[j*2+1]-=f*dy}
+  let mx=0,my=0;
+  for(let i=0;i<N*2;i++){gain[i]=Math.max(.01,Math.sign(G[i])!==Math.sign(U[i])?gain[i]+.2:gain[i]*.8);U[i]=mom*U[i]-lr*gain[i]*G[i];Y[i]+=U[i];if(i&1)my+=Y[i];else mx+=Y[i]}
+  for(let i=0;i<N;i++){Y[i*2]-=mx/N;Y[i*2+1]-=my/N}
+  if(onIter&&it%25===0)onIter(it/its);
+ }
+ if(!S)return Y;
+ const O=new Float64Array(n*2),pos=new Map();S.forEach((d,i)=>pos.set(d,i)); // el resto, junto a sus 5 vecinos de la muestra
+ for(let d=0;d<n;d++){if(pos.has(d)){O[d*2]=Y[pos.get(d)*2];O[d*2+1]=Y[pos.get(d)*2+1];continue}
+  const b=[];for(let i=0;i<N;i++){let s=0;for(let x=0;x<r;x++)s+=Z[d*r+x]*Z[S[i]*r+x];if(b.length<5||s>b[4][0]){b.push([s,i]);b.sort((x,y)=>y[0]-x[0]);b.length=Math.min(5,b.length)}}
+  let w=0;for(const [s,i] of b){const v=Math.max(1e-3,s)**4;w+=v;O[d*2]+=v*Y[i*2];O[d*2+1]+=v*Y[i*2+1]}O[d*2]/=w;O[d*2+1]/=w}
+ return O;
+}
+
+/* ---------- palabras de cada tema ---------- */
+function topicTerms(X,lab,k,mode='dist',top=30){
+ const M=Array.from({length:k},()=>new Float64Array(X.m)),dfc=Array.from({length:k},()=>new Int32Array(X.m)),c=Array(k).fill(0);
+ for(let d=0;d<X.n;d++){const g=lab[d];c[g]++;for(let p=X.ptr[d];p<X.ptr[d+1];p++){M[g][X.ind[p]]+=X.val[p];dfc[g][X.ind[p]]++}}
+ const tot=new Float64Array(X.m);for(const v of M)for(let j=0;j<X.m;j++)tot[j]+=v[j];
+ return M.map((v,g)=>{
+  const e=[];for(let j=0;j<X.m;j++)if(v[j]&&dfc[g][j]>=Math.min(2,c[g])){const a=v[j]/c[g],b=X.n>c[g]?(tot[j]-v[j])/(X.n-c[g]):0;e.push({j,w:a,s:mode==='dist'?a*a/(a+b):a,df:dfc[g][j]})}
+  e.sort((x,y)=>y.s-x.s);return pruneBigrams(e.slice(0,top*3),X).slice(0,top);
+ });
+}
+function pruneBigrams(e,X){ // si «essential oil» ya está, no repetir «essential» y «oil» cuando casi siempre van juntas
+ const by=new Map(e.map((t,i)=>[X.vocab[t.j],i])),drop=new Set();
+ e.forEach((t,i)=>{const p=X.vocab[t.j].split(' ');if(p.length<2)return;
+  if(i>=e.length/2)return;
+  for(const w of p){const q=by.get(w);if(q!==undefined&&t.df>=.5*e[q].df)drop.add(q)}});
+ return e.filter((_,i)=>!drop.has(i));
+}
+
+/* Se entrega por partes: con K ≤ 8 ya se puede empezar a leer; el resto llega mientras tanto. */
+function analyse(docs,o,post){
+ post({t:'p',p:.03,msg:'Cleaning and splitting the texts'});
+ const X=buildMatrix(docs,o);
+ if(X.n<10||X.m<12){post({t:'error',code:'POCOS',n:X.n,m:X.m});return}
+ post({t:'p',p:.12,msg:'Computing the semantic space'});
+ const seed=o.seed||42,rnd=mulberry(seed),L=lsa(X,Math.min(50,Math.floor(X.n/3),X.m-1),rnd),runs=X.n>3000?2:X.n>1200?4:X.n>500?8:15;
+ const kmax=Math.max(2,Math.min(20,Math.floor(X.n/5))),M=[],k1=Math.min(8,kmax),pca=pca2(L.Z,X.n,L.r);
+ for(let k=2;k<=k1;k++){post({t:'p',p:.2+.75*(k*k)/(k1*k1),msg:'Grouping into '+k+' topics'});M.push(fitK(L.Z,X.n,L.r,k,seed,runs))}
+ post({t:'ready',X,models:M,rec:recommendK(M),pca,expl:L.expl,rank:L.r,runs:runs*4,kmax});
+ post({t:'tsne',Y:tsne(L.Z,X.n,L.r,pca,rnd,p=>post({t:'tp',p})),sampled:X.n>3000});
+ for(let k=k1+1;k<=kmax;k++)post({t:'model',m:fitK(L.Z,X.n,L.r,k,seed,runs)});
+ post({t:'done'});
+}
+</script>
+<script>
+/* ================= Lectura de exportaciones: CSV/TSV, Excel, RIS, BibTeX, PubMed y Web of Science ================= */
+const STD=['Title','Abstract','Year','DOI','Authors','Source title','Cited by','Keywords','Link'];
+const COLS={
+ title:['title','article title','document title','titulo','ti','publication title','nombre'],
+ abstract:['abstract','ab','resumen','abstract note','summary','abstracts'],
+ year:['year','publication year','pubyear','py','ano','year published','publication date','earliest publication','date','fecha','priority date','publication date online','fecha de publicacion'],
+ doi:['doi','di','digital object identifier'],
+ authors:['authors','author','au','autores','inventors','author full names','creator'],
+ source:['source title','journal','so','source','journal book','revista','applicants','journal title','publication venue'],
+ cited:['cited by','times cited','citations','tc','citas','times cited all databases','citing works count','cited by count'],
+ link:['link','url','article url','enlace','source linkout']
+};
+const nrm=h=>String(h||'').replace(/^\uFEFF/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function guessCols(headers){
+ const H=headers.map(nrm),out={};
+ for(const k in COLS){out[k]=-1;for(const s of COLS[k]){const i=H.indexOf(s);if(i>=0){out[k]=i;break}}}
+ return out;
+}
+function decodeText(buf){
+ const b=new Uint8Array(buf);
+ if(b[0]===0xFF&&b[1]===0xFE)return new TextDecoder('utf-16le').decode(b);
+ if(b[0]===0xFE&&b[1]===0xFF)return new TextDecoder('utf-16be').decode(b);
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-1252').decode(b)}
+}
+function parseDelimited(t){
+ t=t.replace(/^\uFEFF/,'').replace(/^sep=(.)\r?\n/i,'');
+ const cnt={',':0,';':0,'\t':0};let q=false,ln=0;
+ for(const c of t.slice(0,20000)){if(c==='"')q=!q;else if(!q){if(c in cnt)cnt[c]++;else if(c==='\n'&&++ln>=8)break}}
+ const d=cnt['\t']>0&&cnt['\t']>=cnt[',']/3&&cnt['\t']>=cnt[';']/3?'\t':cnt[';']>cnt[',']?';':',';
+ const rows=[];let row=[],s='',i=0,inq=false;const n=t.length;
+ for(;i<n;i++){const c=t[i];
+  if(inq){if(c==='"'){if(t[i+1]==='"'){s+='"';i++}else inq=false}else s+=c}
+  else if(c==='"'&&s.trim()===''){inq=true;s=''}
+  else if(c===d){row.push(s);s=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(s);s='';if(row.some(x=>x!==''))rows.push(row);row=[]}
+  else s+=c}
+ row.push(s);if(row.some(x=>x!==''))rows.push(row);
+ return rows;
+}
+// Algunas bases ponen líneas de aviso antes de la cabecera
+function toTable(rows){
+ let h=0,best=-1;
+ for(let i=0;i<Math.min(12,rows.length);i++){const g=guessCols(rows[i]),s=(g.title>=0?3:0)+(g.abstract>=0?2:0)+(g.year>=0?1:0)+(g.doi>=0?1:0);if(s>best&&(s>=3||i===0)){best=s;h=i}}
+ const headers=(rows[h]||[]).map((x,i)=>String(x??'').replace(/^\uFEFF/,'').trim()||'Column '+(i+1));
+ return{headers,rows:rows.slice(h+1),score:best};
+}
+const std=r=>[r.title,r.abstract,r.year,r.doi,r.authors,r.source,r.cited,r.keywords,r.link].map(x=>x??'');
+const yr=s=>(String(s??'').match(/(?:^|\D)(1[89]\d\d|20\d\d)(?!\d)/)||[])[1]||'';
+
+function parseTagged(t,re,end,cont){ // formato «etiqueta + valor» con líneas de continuación
+ const R=[];let r=null,k=null;
+ for(const l of t.split(/\r?\n/)){
+  const m=l.match(re);
+  if(m){k=m[1].trim();if(end(k)){if(r&&Object.keys(r).length)R.push(r);r=null;k=null;continue}
+   r=r||{};(r[k]=r[k]||[]).push(m[2].trim())}
+  else if(r&&k&&l.trim()&&cont.test(l)){const a=r[k];if('AU AF C1 CR'.split(' ').includes(k)&&cont===WOSC)a.push(l.trim());else a[a.length-1]+=' '+l.trim()}
+  else if(!l.trim()&&end('')){if(r&&Object.keys(r).length)R.push(r);r=null;k=null}
+ }
+ if(r&&Object.keys(r).length)R.push(r);return R;
+}
+const WOSC=/^ {2,}/;
+const j=(r,...ks)=>{for(const k of ks)if(r[k])return r[k].join('; ');return''};
+function parseRIS(t){return parseTagged(t,/^([A-Z][A-Z0-9]) {1,2}- ?(.*)$/,k=>k==='ER',/^\s*\S/).map(r=>std({title:j(r,'TI','T1'),abstract:j(r,'AB','N2'),year:yr(j(r,'PY','Y1','DA')),doi:j(r,'DO'),authors:j(r,'AU','A1'),source:j(r,'T2','JO','JF','JA'),cited:(j(r,'N1').match(/(?:cited by|citations?)\D{0,12}(\d+)/i)||[])[1],keywords:j(r,'KW'),link:j(r,'UR')}))}
+function parsePubMed(t){return parseTagged(t,/^([A-Z]{2,4}) *- (.*)$/,k=>k==='',/^ {4,}/).filter(r=>r.PMID||r.TI).map(r=>std({title:j(r,'TI','BTI'),abstract:j(r,'AB','OAB'),year:yr(j(r,'DP','DEP')),doi:([...(r.LID||[]),...(r.AID||[])].find(x=>/\[doi\]/.test(x))||'').replace(/\s*\[doi\].*/,''),authors:j(r,'AU','FAU'),source:j(r,'TA','JT'),keywords:j(r,'OT','MH'),link:r.PMID?'https://pubmed.ncbi.nlm.nih.gov/'+r.PMID[0]+'/':''}))}
+function parseWoS(t){return parseTagged(t,/^([A-Z][A-Z0-9])(?: (.*)|)$/,k=>k==='ER'||k==='EF',WOSC).filter(r=>r.TI).map(r=>std({title:j(r,'TI'),abstract:j(r,'AB'),year:yr(j(r,'PY','EA')),doi:j(r,'DI'),authors:j(r,'AU'),source:j(r,'SO'),cited:j(r,'TC','Z9'),keywords:j(r,'DE')}))}
+function parseBib(t){
+ const out=[];let i=0;
+ const clean=s=>s.replace(/\\[`'^"~=.uvHtcdb]\s*\{?\\?([A-Za-z])\}?/g,'$1').replace(/\\([&%$#_])/g,'$1').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+ while((i=t.indexOf('@',i))>=0){
+  const m=/^@(\w+)\s*\{/.exec(t.slice(i,i+60));if(!m){i++;continue}
+  let p=i+m[0].length,dep=1;const st=p;while(p<t.length&&dep){if(t[p]==='\\')p++;else if(t[p]==='{')dep++;else if(t[p]==='}')dep--;p++}
+  const b=t.slice(st,p-1);i=p;if(/^(comment|string|preamble)$/i.test(m[1]))continue;
+  const f={},re=/(?:^|,)\s*([\w-]+)\s*=\s*/g;let x;re.lastIndex=Math.max(0,b.indexOf(','));
+  while(x=re.exec(b)){let q=re.lastIndex,v='';
+   if(b[q]==='{'){let d=1,s=++q;while(q<b.length&&d){if(b[q]==='\\')q++;else if(b[q]==='{')d++;else if(b[q]==='}')d--;q++}v=b.slice(s,q-1)}
+   else if(b[q]==='"'){let s=++q,d=0;while(q<b.length&&!(b[q]==='"'&&!d)){if(b[q]==='{')d++;if(b[q]==='}')d--;q++}v=b.slice(s,q++)}
+   else{const s=q;while(q<b.length&&b[q]!==',')q++;v=b.slice(s,q)}
+   f[x[1].toLowerCase()]=clean(v);re.lastIndex=q}
+  if(f.title)out.push(std({title:f.title,abstract:f.abstract,year:yr(f.year||f.date),doi:f.doi,authors:(f.author||'').replace(/ and /g,'; '),source:f.journal||f.journaltitle||f.booktitle,cited:(f.note||'').match(/cited by:? (\d+)/i)?.[1],keywords:f.keywords||f.author_keywords,link:f.url}));
+ }
+ return out;
+}
+function parseText(t){
+ const h=t.replace(/^\uFEFF/,'').trimStart().slice(0,6000);
+ let fmt='CSV',r=null;
+ if(/^PMID *- /m.test(h)){fmt='PubMed';r=parsePubMed(t.replace(/^\uFEFF/,''))}
+ else if(/^TY {1,2}- /m.test(h)){fmt='RIS';r=parseRIS(t.replace(/^\uFEFF/,''))}
+ else if(/^(FN |VR |PT [A-Z]\s*$)/m.test(h)&&/^TI /m.test(t)){fmt='Web of Science';r=parseWoS(t.replace(/^\uFEFF/,''))}
+ else if(/^@\w+\s*\{/m.test(h)&&!/^[^@\n]*[,;\t][^@\n]*\n/.test(h)){fmt='BibTeX';r=parseBib(t)}
+ if(r)return{fmt,headers:STD,rows:r};
+ const{headers,rows}=toTable(parseDelimited(t));return{fmt,headers,rows};
+}
+
+/* Excel: un .xlsx es un zip con XML. El navegador ya sabe descomprimir, así que no hace falta ninguna biblioteca. */
+async function unzip(buf){
+ const dv=new DataView(buf),u8=new Uint8Array(buf),out={};let e=buf.byteLength-22;
+ while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('ZIP');
+ let p=dv.getUint32(e+16,true);const n=dv.getUint16(e+10,true);
+ for(let i=0;i<n;i++){
+  const me=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),data=u8.subarray(s,s+cs);
+  out[name]=async()=>{if(me===0)return new TextDecoder().decode(data);if(me!==8)throw new Error('ZIP');return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
+ }
+ return out;
+}
+async function parseXlsx(buf){
+ const z=await unzip(buf),X=s=>new DOMParser().parseFromString(s,'application/xml'),T=(el,t)=>[...el.getElementsByTagNameNS('*',t)];
+ if(!z['xl/workbook.xml'])throw new Error('ZIP');
+ const ss=z['xl/sharedStrings.xml']?T(X(await z['xl/sharedStrings.xml']()),'si').map(si=>T(si,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('')):[];
+ const rel={};if(z['xl/_rels/workbook.xml.rels'])for(const r of T(X(await z['xl/_rels/workbook.xml.rels']()),'Relationship'))rel[r.getAttribute('Id')]=r.getAttribute('Target').replace(/^\/?(xl\/)?/,'xl/');
+ const sheets=T(X(await z['xl/workbook.xml']()),'sheet').map(s=>rel[s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id')]).filter(n=>z[n]);
+ let best=null;
+ for(const n of sheets.length?sheets:Object.keys(z).filter(k=>/^xl\/worksheets\/.*\.xml$/.test(k))){
+  const rows=[];
+  for(const r of T(X(await z[n]()),'row')){const a=[];
+   for(const c of T(r,'c')){
+    const ref=(c.getAttribute('r')||'').match(/^[A-Z]+/)?.[0];let i=a.length;if(ref){i=0;for(const ch of ref)i=i*26+ch.charCodeAt(0)-64;i--}
+    const t=c.getAttribute('t'),v=T(c,'v')[0]?.textContent??'';
+    a[i]=t==='s'?ss[+v]??'':t==='inlineStr'?T(c,'t').map(x=>x.textContent).join(''):v}
+   const row=Array.from(a,x=>x??'');if(row.some(x=>x!==''))rows.push(row)}
+  if(!rows.length)continue;
+  const tb=toTable(rows);if(!best||tb.score>best.score)best=tb;
+ }
+ if(!best)throw new Error('VACIO');
+ return{fmt:'Excel',headers:best.headers,rows:best.rows};
+}
+async function parseFile(name,buf){
+ const b=new Uint8Array(buf.slice(0,4));
+ if(b[0]===0x50&&b[1]===0x4B)return parseXlsx(buf);
+ if(b[0]===0xD0&&b[1]===0xCF)throw new Error('XLS');
+ if(b[0]===0x25&&b[1]===0x50&&b[2]===0x44)throw new Error('PDF');
+ return parseText(decodeText(buf));
+}
+
+/* Junta los archivos en una sola lista, sin repetidos */
+const normDoi=d=>String(d||'').trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//,'').replace(/^doi:\s*/,'');
+function collectDocs(files,{needAbstract=false}={}){
+ const docs=[],byDoi=new Map(),byT=new Map(),c={read:0,dup:0,empty:0,noAbs:0,dropped:0,noYear:0};
+ files.forEach((f,fi)=>f.rows.forEach((r,ri)=>{
+  c.read++;const g=k=>{const i=f.map[k];return i>=0?String(r[i]??'').trim():''};
+  const title=g('title').replace(/<[^>]{1,60}>/g,'').replace(/\s+/g,' '),abstract=cleanAbstract(g('abstract'));
+  if(!title&&!abstract){c.empty++;return}
+  const y=yr(g('year')),d={title:title||'(untitled)',abstract,year:y?+y:null,doi:normDoi(g('doi')),authors:g('authors'),source:g('source'),cited:g('cited')!==''&&isFinite(+g('cited'))?+g('cited'):null,link:g('link'),f:fi,r:ri};
+  const tk=title?fold(title).replace(/[^a-z0-9]+/g,''):'',o=(d.doi&&byDoi.get(d.doi))||(tk.length>12&&(byT.get(tk)||[]).find(x=>(!x.year||!d.year||Math.abs(x.year-d.year)<=1)&&(!x.doi||!d.doi||x.doi===d.doi||x.f!==d.f)));
+  if(o){c.dup++;if(d.abstract.length>o.abstract.length)o.abstract=d.abstract;for(const k of['year','doi','authors','source','cited','link'])if(o[k]==null||o[k]==='')o[k]=d[k];return}
+  docs.push(d);if(d.doi)byDoi.set(d.doi,d);if(tk)byT.set(tk,[...(byT.get(tk)||[]),d]);
+ }));
+ c.noAbs=docs.filter(d=>!d.abstract).length;c.noYear=docs.filter(d=>!d.year).length;
+ let out=docs;if(needAbstract){out=docs.filter(d=>d.abstract);c.dropped=docs.length-out.length}
+ return{docs:out,c};
+}
+</script>
+<script>
+/* ================= Interfaz ================= */
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>Number(v).toLocaleString(S.lang==='en'?'en-GB':'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),es=(v,d=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});
+const pl=(n,a,b)=>es(n)+' '+(n===1?a:b);
+const S={files:[],docs:[],R:null,M:{},k:0,rec:0,names:{},focus:-1,lang:'en',mode:'tsne',tsne:null,meas:'pct',keep:[],shown:40,sort:'fit',dir:-1,userK:null,maxK:0,example:false};
+let worker=null,runId=0;
+const L=(a,b)=>S.lang==='en'?b:a;
+
+/* ---------- tema visual de las figuras ---------- */
+const PAL={light:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],dark:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
+const mq=matchMedia('(prefers-color-scheme: dark)'),isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mq.matches};
+const TH=d=>d?{bg:'#24142a',ink:'#f6ebf0',mut:'#b9a0bb',line:'#432a4b',off:'#5a4161',one:'#ff8fbd',pal:PAL.dark,rest:'#9b8a9d'}:{bg:'#ffffff',ink:'#2b1030',mut:'#735a75',line:'#e8dbe1',off:'#ddd0d8',one:'#a3195b',pal:PAL.light,rest:'#8d7c8f'};
+const col=(t,i)=>i<0?t.off:i<8?t.pal[i]:t.rest;
+const on=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]>.24?'#2b1030':'#ffffff'};
+const badge=i=>{const c=col(TH(isDark()),i);return`<span class="num" style="background:${c};color:${on(c)}">${i+1}</span>`};
+const FF="Inter,'Helvetica Neue',Arial,sans-serif";
+const svg=(w,h,b,l,t)=>t?`<svg xmlns="http://www.w3.org/2000/svg" width="${w+40}" height="${h+40}" viewBox="-20 -20 ${w+40} ${h+40}" role="img" aria-label="${esc(l)}" font-family="${FF}"><rect x="-20" y="-20" width="${w+40}" height="${h+40}" fill="${t}"/>${b}</svg>`:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(l)}" font-family="${FF}">${b}</svg>`;
+const mc=document.createElement('canvas').getContext('2d'),tw=(s,px,f='500 ',fam='Inter,Arial,sans-serif')=>{mc.font=f+px+'px '+fam;return mc.measureText(s).width};
+const fit=(s,px,w)=>{if(tw(s,px)<=w)return s;let a=s;while(a.length>1&&tw(a+'…',px)>w)a=a.slice(0,-1);return a.trimEnd()+'…'};
+const nice=mx=>{if(!(mx>0))return{t:[0,1],m:1};const p=10**Math.floor(Math.log10(mx/4)),s=[1,2,2.5,5,10].map(x=>x*p).find(x=>mx/x<=5);const t=[];for(let v=0;v<mx+s*.999;v+=s)t.push(+v.toFixed(10));return{t,m:t[t.length-1]}};
+const rbar=(x,y,w,h,f,x2='')=>{const r=Math.min(4,w,h/2);return`<path d="M${x} ${y}h${Math.max(0,w-r)}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-Math.max(0,w-r)}z" fill="${f}"${x2}/>`};
+
+/* ---------- carga ---------- */
+const ERR={XLS:'is an old Excel file (.xls). Open it in Excel, save it as .xlsx or CSV and load it again.',PDF:'is a PDF. What you load here is the list of articles exported from the database, not the articles themselves.',ZIP:'could not be opened as Excel. Try saving it as CSV.',VACIO:'contains no table.'};
+let noteQ=[];
+const note=(h,e)=>noteQ.push(`<p class="note${e?' err':''}">${h}</p>`);
+async function addFiles(list){
+ noteQ=[];
+ if(S.example){S.files=[];S.example=false}
+ for(const f of list){
+  try{const r=await parseFile(f.name,await f.arrayBuffer());
+   if(!r.rows.length){note(`<b>${esc(f.name)}</b> contains no table.`,1);continue}
+   S.files.push({name:f.name,...r,map:guessCols(r.headers)});
+  }catch(e){note(`<b>${esc(f.name)}</b> ${ERR[e.message]||'could not be read.'}`,1);if(!ERR[e.message])console.error(e)}
+ }
+ S.keep=[];S.userK=null;start();
+}
+function start(){
+ $('data').hidden=false;
+ const {docs,c}=collectDocs(S.files,{needAbstract:$('oAbs').checked});S.docs=docs;S.c=c;
+ $('dataT').textContent=S.files.length?pl(docs.length,'article ready','articles ready'):'No articles loaded';
+ const b=[];if(S.files.length)b.push(S.files.map(f=>f.name+' ('+f.fmt+')').join(', '));
+ if(c.dup)b.push(pl(c.dup,'duplicate removed','duplicates removed'));
+ if(c.noAbs)b.push(pl(c.noAbs,'no abstract','no abstract')+(c.dropped?', excluded':', the title alone is used'));
+ if(c.noYear&&docs.length)b.push(pl(c.noYear,'no year','no year'));
+ $('dataS').textContent=b.join(' · ');
+ drawMaps();
+ if(S.files.some(f=>f.map.title<0&&f.map.abstract<0))note('I do not recognize the columns of one of the files. Say which one is the title and which one is the abstract.',1);
+ else if(docs.length&&c.noAbs>docs.length*.5&&!c.dropped)note('More than half of the articles have no abstract. With titles alone the topics come out much less precise: check that you ticked “Abstract” when exporting.');
+ const smp=docs.slice(0,400).map(d=>' '+d.title.toLowerCase()+' '+d.abstract.toLowerCase()+' '),fo=smp.filter(t=>(t.match(/ (de|la|el|que|los|und|der|die|des|les|et|do|da) /g)||[]).length>(t.match(/ (the|of|and|in|to|for|with) /g)||[]).length).length;
+ if(docs.length&&fo>smp.length*.25)note('A sizeable part of the texts does not seem to be in English. The analysis will tend to group by language instead of by topic.');
+ $('notes').innerHTML=noteQ.join('');
+ if(worker){worker.terminate();worker=null}
+ if(docs.length<30){$('prog').hidden=true;$('res').hidden=true;
+  if(S.files.length&&docs.length)$('notes').innerHTML+=`<p class="note err">At least 30 articles are needed to find topics, and there are ${es(docs.length)}. Widen the search or add another file.</p>`;return}
+ run();
+}
+function drawMaps(){
+ const need=S.files.some(f=>f.map.title<0||f.map.abstract<0),lab={title:'Title',abstract:'Abstract',year:'Year',doi:'DOI'};
+ $('maps').innerHTML=S.files.length?`<details style="margin-top:12px"${need?' open':''}><summary>Columns of the file</summary>${S.files.map((f,i)=>`<div style="margin-top:12px">${S.files.length>1?`<p class="hint" style="margin-bottom:6px"><b>${esc(f.name)}</b> <button class="link" data-rm="${i}">Remove</button></p>`:''}<div class="grid">${Object.keys(lab).map(k=>`<div><label class="l" for="m${i}${k}">${lab[k]}</label><select id="m${i}${k}" data-f="${i}" data-k="${k}"><option value="-1">Not present</option>${f.headers.map((h,j)=>`<option value="${j}"${f.map[k]===j?' selected':''}>${esc(h.slice(0,60))}</option>`).join('')}</select></div>`).join('')}</div></div>`).join('')}</details>`:'';
+}
+const opts=()=>({seed:42,bigrams:$('oBi').checked,keep:S.keep,exclude:$('oEx').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean),synonyms:$('oSyn').value.split('\n').map(l=>l.split('=')).filter(p=>p.length===2&&p[0].trim()&&p[1].split(',').some(v=>v.trim())).map(p=>[p[0].trim(),p[1].split(',').map(v=>v.trim()).filter(Boolean)])});
+function run(){
+ const id=++runId;if(worker)worker.terminate();
+ const src=$('motor').textContent+'\n;onmessage=e=>{try{analyse(e.data.docs,e.data.o,m=>postMessage(m))}catch(x){postMessage({t:"error",code:String(x&&x.stack||x)})}}';
+ const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);
+ $('prog').hidden=false;$('pMsg').textContent='Preparing the texts';$('pBar').style.width='2%';$('res').style.opacity=S.R?.45:1;S.o=opts();
+ worker.onmessage=e=>{if(id!==runId)return;const m=e.data;
+  if(m.t==='p'){$('pMsg').textContent=m.msg+'…';$('pBar').style.width=m.p*100+'%'}
+  else if(m.t==='ready')ready(m);
+  else if(m.t==='tp'){$('mapMsg').textContent='Laying out the map: '+Math.round(m.p*100)+' %'}
+  else if(m.t==='tsne'){S.tsne=m.Y;S.sampled=m.sampled;$('mapMsg').textContent='';drawMap()}
+  else if(m.t==='model'){S.M[m.m.k]=m.m;S.maxK=m.m.k;if(S.userK===m.m.k&&S.k!==S.userK)setK(S.userK);else{drawTool();drawK()}}
+  else if(m.t==='done'){S.done=true;drawTool();drawK()}
+  else if(m.t==='error'){$('prog').hidden=true;$('res').hidden=true;$('res').style.opacity=1;S.R=null;$('notes').innerHTML+=`<p class="note err">${m.code==='POCOS'?'After cleaning the texts, too few words are left in common to find topics. Check that the title and abstract columns are the right ones.':'The analysis stopped because of an unexpected error. Try again, or try with fewer articles.'}</p>`;if(m.code!=='POCOS')console.error(m.code)}
+ };
+ worker.onerror=e=>{if(id!==runId)return;console.error(e.message);$('prog').hidden=true;$('notes').innerHTML+='<p class="note err">The browser could not complete the analysis. Try a recent version of Chrome, Edge, Firefox or Safari.</p>'};
+ worker.postMessage({docs:S.docs.map(d=>({title:d.title,abstract:d.abstract})),o:S.o});
+}
+function ready(m){
+ const first=!S.R||$('res').hidden;
+ S.R=m;S.M={};S.terms={};S.names={};S.tsne=null;S.done=false;S.focus=-1;S.rec=m.rec;for(const x of m.models)S.M[x.k]=x;S.maxK=Math.max(...m.models.map(x=>x.k));
+ S.pos=new Int32Array(S.docs.length).fill(-1);m.X.kept.forEach((d,i)=>S.pos[d]=i);
+ $('prog').hidden=true;$('res').hidden=false;$('res').style.opacity=1;$('mapMsg').textContent='Laying out the map…';
+ $('auto').innerHTML=m.X.auto.map(a=>`<button class="chip" data-keep="${esc(a.term)}" title="It appears in ${es(a.df)} articles"><s>${esc(a.term)}</s> bring back</button>`).join('')+S.keep.map(w=>`<button class="chip" data-drop="${esc(w)}">${esc(w)} remove again</button>`).join('')||'<span class="hint">None in this corpus.</span>';
+ const ys=S.docs.map(d=>d.year).filter(Boolean).sort((a,b)=>a-b);S.years=ys;
+ if(ys.length){const q=ys[Math.floor(ys.length*.03)],mx=ys[ys.length-1];$('y0').value=Math.max(q,mx-24);$('y1').value=mx;const near=ys.filter(y=>y>=+$('y0').value).length,sp=mx-+$('y0').value+1;$('yG').value=String([1,2,3,5].find(g=>near/(sp/g)>=15)||5);const g=+$('yG').value;$('y0').value=mx-g*Math.max(1,Math.floor(sp/g))+1}
+ setK(S.userK&&S.M[S.userK]?S.userK:S.rec);
+ if(first)$('res').scrollIntoView({block:'start'});
+}
+
+/* ---------- datos derivados del número de temas ---------- */
+const lab=d=>S.pos[d]<0?-1:S.M[S.k].lab[S.pos[d]],per=d=>S.pos[d]<0?null:S.M[S.k].per[S.pos[d]];
+const terms=(k=S.k)=>S.terms[k]||(S.terms[k]=topicTerms(S.R.X,S.M[k].lab,k,'dist',40));
+const name=i=>{if(i<0)return L('No topic','No topic');const n=S.names[S.k]||(S.names[S.k]=[]);return n[i]||auto(i)};
+const auto=i=>{const t=terms()[i].slice(0,3).map(x=>S.R.X.disp[x.j]).join(', ');return t.charAt(0).toUpperCase()+t.slice(1)};
+function trend(){ // últimos 5 años frente a los anteriores; prueba z de dos proporciones
+ const ys=S.years;if(ys.length<40)return null;const mx=ys[ys.length-1],cut=mx-4,A=Array(S.k).fill(0),B=Array(S.k).fill(0);let a=0,b=0;
+ S.docs.forEach((d,i)=>{const t=lab(i);if(!d.year||t<0)return;if(d.year>=cut){A[t]++;a++}else{B[t]++;b++}});
+ if(a<15||b<15)return null;
+ return{cut,mx,v:A.map((x,i)=>{const p=x/a,q=B[i]/b,r=(x+B[i])/(a+b),z=(p-q)/(Math.sqrt(r*(1-r)*(1/a+1/b))||1);return{p,q,z}})};
+}
+function setK(k){S.k=k;S.focus=-1;S.shown=40;const m=S.M[k];
+ // cercanía al centro de cada tema, para elegir los artículos representativos
+ const X=S.R.X,C=Array.from({length:k},()=>new Float64Array(X.m));for(let d=0;d<X.n;d++)for(let p=X.ptr[d];p<X.ptr[d+1];p++)C[m.lab[d]][X.ind[p]]+=X.val[p];
+ const nr=C.map(v=>Math.sqrt(v.reduce((s,x)=>s+x*x,0))||1);S.rep=new Float32Array(X.n);for(let d=0;d<X.n;d++){let s=0;const c=C[m.lab[d]];for(let p=X.ptr[d];p<X.ptr[d+1];p++)s+=X.val[p]*c[X.ind[p]];S.rep[d]=s/nr[m.lab[d]]}
+ drawAll()}
+function drawAll(){drawHead();drawTool();drawTopics();drawNamed();drawK()}
+function drawNamed(){drawLeg();drawMap();drawEvol();drawWords();drawSilP();drawFilter();drawTable();drawMethods()}
+const stabW=s=>s>=.75?'high':s>=.5?'medium':'low';
+function drawHead(){
+ const m=S.M[S.k],t=trend(),ys=S.years,up=t&&t.v.map((x,i)=>({...x,i})).filter(x=>x.z>1.96).sort((a,b)=>b.p-b.q-(a.p-a.q))[0];
+ $('head').textContent=`${pl(S.R.X.n,'article','articles')} in ${S.k} topics`;
+ const gr=up&&`from ${es(100*up.q)}% to ${es(100*up.p)} %`;$('headS').innerHTML=`The most studied one is “${esc(name(0))}”, with ${es(100*m.size[0]/S.R.X.n)}% of the articles.`+(up?up.i===0?` It is also the one that has grown the most since ${t.cut}: ${gr}.`:` The one that has grown the most since ${t.cut} is “${esc(name(up.i))}”, which goes ${gr}.`:'');
+ const lost=S.R.X.lost.length;
+ $('stats').innerHTML=[[ys.length?ys[0]===ys[ys.length-1]?ys[0]:ys[0]+'–'+ys[ys.length-1]:'—','Years covered'],[es(S.R.X.m),'Terms analysed'],[es(m.sil,2),'Separation between topics (silhouette)'],[es(m.stab,2),'Stability '+stabW(m.stab)],...(lost?[[es(lost),'Not enough text to assign a topic']]:[])].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+}
+function drawTool(){$('kO').textContent=S.k+' topics';$('kM').disabled=!S.M[S.k-1];$('kP').disabled=!S.M[S.k+1];
+ $('recNote').innerHTML=S.k===S.rec?'Recommended number':`<button class="link" data-k="${S.rec}">Back to ${S.rec}, the recommended one</button>`}
+
+/* ---------- temas ---------- */
+function drawTopics(){
+ const m=S.M[S.k],T=terms(),t=trend(),th=TH(isDark()),X=S.R.X;
+ const by=Array.from({length:S.k},()=>[]);for(let d=0;d<X.n;d++)by[m.lab[d]].push(d);
+ $('topics').innerHTML=by.map((ds,i)=>{
+  const c=col(th,i),r=ds.sort((a,b)=>S.rep[b]-S.rep[a]).slice(0,3),tr=t&&t.v[i];
+  const tt=tr?tr.z>1.96?`<span title="From ${es(100*tr.q,1)}% to ${es(100*tr.p,1)}% since ${t.cut}">↗ <b>Rising</b></span>`:tr.z<-1.96?`<span title="From ${es(100*tr.q,1)}% to ${es(100*tr.p,1)}% since ${t.cut}">↘ <b>Declining</b></span>`:'<span>→ No clear change</span>':'';
+  const so=m.solid[i];
+  return`<article class="card topic" data-t="${i}"><div class="th">${badge(i)}<textarea rows="1" data-name="${i}" aria-label="Name of topic ${i+1}" spellcheck="false">${esc(name(i))}</textarea></div>
+  <div class="meta"><span><b>${es(ds.length)}</b> ${ds.length===1?'article':'articles'}, ${es(100*ds.length/X.n)} %</span>${tt}<span title="Share of the topic that stays the same when the analysis is repeated: ${es(100*so)} %">${so>=.75?'Solid topic':so>=.5?'Intermediate topic':'Fuzzy topic'}</span></div>
+  <div class="tb">${T[i].slice(0,8).map(x=>`<span>${esc(X.disp[x.j])}</span><i style="width:${100*x.df/ds.length}%;background:${c}"></i><em>${es(100*x.df/ds.length)} %</em>`).join('')}</div>
+  <div class="reads"><p>Where to start reading</p><ol>${r.map(d=>`<li><button class="link" data-doc="${X.kept[d]}">${esc(S.docs[X.kept[d]].title)}</button></li>`).join('')}</ol></div>
+  <div class="row"><button class="ghost sm" data-goto="${i}">See all</button><button class="ghost sm" data-map="${i}">See on the map</button></div></article>`}).join('');
+ growNames();
+}
+function growNames(){if(CSS.supports('field-sizing','content'))return;for(const a of document.querySelectorAll('.th textarea')){a.style.height='auto';a.style.height=a.scrollHeight+2+'px'}}
+
+/* ---------- mapa ---------- */
+function drawLeg(){$('leg').innerHTML=S.M[S.k].size.map((n,i)=>`<button data-focus="${i}" aria-pressed="${S.focus===i}">${badge(i)} ${esc(name(i))}</button>`).join('')}
+function mapPts(){const P=S.mode==='tsne'&&S.tsne||S.R.pca;return P}
+function mapSVG(W,t,bg){
+ const P=mapPts(),n=S.R.X.n,m=S.M[S.k],H=Math.round(Math.min(W*.68,Math.max(380,W*.56))),pad=W<520?18:34;let a=1e9,b=-1e9,c=1e9,d=-1e9;
+ for(let i=0;i<n;i++){a=Math.min(a,P[i*2]);b=Math.max(b,P[i*2]);c=Math.min(c,P[i*2+1]);d=Math.max(d,P[i*2+1])}
+ const sx=(W-2*pad)/(b-a||1),sy=(H-2*pad)/(d-c||1),xy=new Float32Array(n*2);
+ for(let i=0;i<n;i++){xy[i*2]=pad+(P[i*2]-a)*sx;xy[i*2+1]=pad+(d-P[i*2+1])*sy}
+ const r=n<250?5.5:n<900?4.2:n<3000?3.2:2.2,o=[...Array(n).keys()];if(S.focus>=0)o.sort((x,y)=>(m.lab[x]===S.focus)-(m.lab[y]===S.focus));
+ let s='';for(const i of o){const l=m.lab[i],off=S.focus>=0&&l!==S.focus;s+=`<circle cx="${xy[i*2].toFixed(1)}" cy="${xy[i*2+1].toFixed(1)}" r="${r}" fill="${off?t.off:col(t,l)}" stroke="${t.bg}" stroke-width="${n<900?1.5:.7}"/>`}
+ // etiquetas: número y nombre en la mediana de cada tema, separadas entre sí
+ const med=v=>{v.sort((x,y)=>x-y);return v[v.length>>1]},lb=m.size.map((_,g)=>{const X=[],Y=[];for(let i=0;i<n;i++)if(m.lab[i]===g){X.push(xy[i*2]);Y.push(xy[i*2+1])}return{g,x:med(X),y:med(Y)}});
+ const fs=W<520?12:14,own=g=>S.names[S.k]?.[g],shortN=g=>own(g)||auto(g).split(', ').slice(0,2).join(', '),put=[];
+ // Cada etiqueta se coloca cerca del centro de su tema, donde tape menos puntos y no pise a otra
+ for(const q of lb){q.t=W<520?'':fit(shortN(q.g),fs,220);q.w=q.t?tw(q.t,fs,'600 ')+38:26;let bs=Infinity,bx=q.x,by=q.y;
+  for(let dy=-75;dy<=75;dy+=15)for(let dx=-90;dx<=90;dx+=30){const x=Math.min(W-q.w-4,Math.max(4,q.x+dx-q.w/2)),y=Math.min(H-16,Math.max(16,q.y+dy));let c=Math.hypot(dx,dy)/22;
+   for(const p of put)if(x<p.x+p.w+5&&p.x<x+q.w+5&&Math.abs(y-p.y)<30)c+=400;
+   if(c<bs)for(let i=0;i<n;i++)if(xy[i*2]>x-r&&xy[i*2]<x+q.w+r&&Math.abs(xy[i*2+1]-y)<13+r)c+=n<400?1.4:300/n;
+   if(c<bs){bs=c;bx=x;by=y}}
+  q.x=bx;q.y=by;put.push(q)}
+ for(const q of lb){if(S.focus>=0&&q.g!==S.focus)continue;const k=col(t,q.g);s+=`<g><rect x="${q.x.toFixed(1)}" y="${(q.y-13).toFixed(1)}" width="${q.w.toFixed(1)}" height="26" rx="13" fill="${t.bg}" fill-opacity=".93" stroke="${k}" stroke-width="1.5"/><circle cx="${(q.x+13).toFixed(1)}" cy="${q.y.toFixed(1)}" r="10" fill="${k}"/><text x="${(q.x+13).toFixed(1)}" y="${(q.y+4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="${on(k)}">${q.g+1}</text>${q.t?`<text x="${(q.x+28).toFixed(1)}" y="${(q.y+fs*.35).toFixed(1)}" font-size="${fs}" font-weight="600" fill="${t.ink}">${esc(q.t)}</text>`:''}</g>`}
+ S.xy=bg?S.xy:xy;
+ return svg(W,H,s,L('Map of articles coloured by topic','Map of articles coloured by topic'),bg&&t.bg);
+}
+const wOf=id=>Math.max(260,Math.floor($(id).clientWidth||600));
+function drawMap(){$('fMap').innerHTML=mapSVG(wOf('fMap'),TH(isDark()));for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===S.mode);
+ $('mapNote').textContent=S.mode==='tsne'?(S.tsne?'t-SNE map. Close neighbours are reliable; large distances between groups and the axes themselves mean nothing.'+(S.sampled?' With this many articles, 3,000 are laid out and the rest are placed next to their closest matches.':''):'Provisional view by principal components, while the map is laid out.'):'The two directions in which the texts vary the most, as in the original article. Topics overlapping is normal: two axes capture only a small part of the differences.'}
+function near(e){const s=$('fMap').firstElementChild,b=s.getBoundingClientRect(),k=s.viewBox.baseVal.width/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k;let q=-1,v=(e.pointerType==='touch'?26:16)**2;const l=S.M[S.k].lab;for(let i=0;i<S.R.X.n;i++){if(S.focus>=0&&l[i]!==S.focus)continue;const d=(S.xy[i*2]-x)**2+(S.xy[i*2+1]-y)**2;if(d<v){v=d;q=i}}return q}
+
+/* ---------- evolución ---------- */
+function periods(){
+ let a=Math.round(+$('y0').value),b=Math.round(+$('y1').value);const ys=S.years;if(!a)a=ys[0];if(!b)b=ys[ys.length-1];if(a>b)[a,b]=[b,a];a=Math.max(a,ys[0]);b=Math.min(b,ys[ys.length-1]);if(a>b)a=b=ys[ys.length-1];const g=+$('yG').value,P=[];
+ for(let e=b;e>=a;e-=g){const s=Math.max(a,e-g+1);P.unshift({s,e,l:s===e?String(e):s+'–'+String(e).slice(2),n:0,c:Array(S.k).fill(0)})}
+ S.docs.forEach((d,i)=>{const t=lab(i);if(!d.year||t<0)return;const p=P.find(p=>d.year>=p.s&&d.year<=p.e);if(p){p.c[t]++;p.n++}});return P}
+const tk=(P,w)=>{const m=Math.max(...P.map(p=>Math.max(tw(p.l,12),tw('n = '+p.n,11))))+10;return Math.max(1,Math.ceil(m/w))};
+function stackSVG(W,t,bg){
+ const P=periods(),pct=S.meas==='pct',l=44,r=6,top=bg?26+20*S.k:10,H=344+top,h=H-top-42,N=nice(pct?100:Math.max(...P.map(p=>p.n))),bw=(W-l-r)/P.length,w=Math.min(46,Math.max(3,bw*.78));let s='';
+ if(bg)s+=S.M[S.k].size.map((_,i)=>`<circle cx="${l+8}" cy="${16+20*i}" r="7" fill="${col(t,i)}"/><text x="${l+8}" y="${19.5+20*i}" font-size="10" font-weight="700" text-anchor="middle" fill="${on(col(t,i))}">${i+1}</text><text x="${l+22}" y="${20.5+20*i}" font-size="13" fill="${t.ink}">${esc(name(i))}</text>`).join('');
+ for(const v of N.t){const y=top+h-h*v/N.m;s+=`<path d="M${l} ${y}H${W-r}" stroke="${t.line}"/><text x="${l-8}" y="${y+4}" font-size="12" text-anchor="end" fill="${t.mut}">${nf(v)}${pct?' %':''}</text>`}
+ const st=tk(P,bw);
+ P.forEach((p,j)=>{const x=l+bw*(j+.5)-w/2;let y=top+h;
+  for(let i=0;i<S.k;i++){if(!p.c[i])continue;const z=h*(pct?100*p.c[i]/p.n:p.c[i])/N.m;y-=z;const c=S.focus>=0&&i!==S.focus?t.off:col(t,i);
+   s+=`<rect x="${x.toFixed(1)}" y="${(y+(z>4?1:0)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(.6,z-(z>4?2:.4)).toFixed(1)}" fill="${c}"/>`;
+   if(z>17&&w>=17)s+=`<text x="${(x+w/2).toFixed(1)}" y="${(y+z/2+4).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" fill="${on(c)}">${i+1}</text>`}
+  s+=`<rect data-p="${j}" x="${l+bw*j}" y="${top}" width="${bw}" height="${h}" fill="transparent"/>`;
+  if((P.length-1-j)%st===0)s+=`<text x="${x+w/2}" y="${H-22}" font-size="12" text-anchor="middle" fill="${t.ink}">${p.l}</text><text x="${x+w/2}" y="${H-6}" font-size="11" text-anchor="middle" fill="${t.mut}">n = ${p.n}</text>`});
+ return svg(W,H,s,L('Topic share by year','Topic share by year'),bg&&t.bg);
+}
+function smallSVG(W,t,bg){
+ const P=periods(),pct=S.meas==='pct',V=i=>P.map(p=>p.n?pct?100*p.c[i]/p.n:p.c[i]:null),mx=Math.max(1,...S.M[S.k].size.flatMap((_,i)=>V(i).filter(v=>v!=null))),N=nice(mx),nc=Math.max(1,Math.min(S.k,Math.floor(W/235))),cw=W/nc,ch=158,rows=Math.ceil(S.k/nc),H=rows*ch;let s='';
+ for(let i=0;i<S.k;i++){const x0=(i%nc)*cw,y0=Math.floor(i/nc)*ch,l=38,r=18,top=36,h=ch-top-34,w=cw-l-r,c=col(t,i),X=j=>x0+l+(P.length>1?w*j/(P.length-1):w/2),Y=v=>y0+top+h-h*v/N.m,v=V(i);
+  s+=`<circle cx="${x0+10}" cy="${y0+14}" r="9" fill="${c}"/><text x="${x0+10}" y="${y0+18}" font-size="11" font-weight="700" text-anchor="middle" fill="${on(c)}">${i+1}</text><text x="${x0+25}" y="${y0+18.5}" font-size="13" font-weight="600" fill="${t.ink}">${esc(fit(name(i),13.4,cw-40))}</text>`;
+  for(const g of [0,N.m])s+=`<path d="M${x0+l} ${Y(g)}H${x0+l+w}" stroke="${t.line}"/><text x="${x0+l-6}" y="${Y(g)+4}" font-size="11" text-anchor="end" fill="${t.mut}">${nf(g)}${pct?' %':''}</text>`;
+  let d='',pen=false;v.forEach((q,j)=>{if(q==null){pen=false;return}d+=(pen?'L':'M')+X(j).toFixed(1)+' '+Y(q).toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const e=v.findLastIndex(q=>q!=null);if(e>=0)s+=`<circle cx="${X(e)}" cy="${Y(v[e])}" r="4" fill="${c}" stroke="${t.bg}" stroke-width="2"/>`;
+  s+=`<text x="${x0+l}" y="${y0+ch-18}" font-size="11" fill="${t.mut}">${P[0].l}</text>`+(P.length>1?`<text x="${x0+l+w}" y="${y0+ch-18}" font-size="11" text-anchor="end" fill="${t.mut}">${P[P.length-1].l}</text>`:'');
+  P.forEach((p,j)=>s+=`<rect data-p="${j}" data-i="${i}" x="${X(j)-w/P.length/2}" y="${y0+top-6}" width="${w/P.length}" height="${h+10}" fill="transparent"/>`)}
+ return svg(W,H,s,L('Trend of each topic','Trend of each topic'),bg&&t.bg);
+}
+function drawEvol(){
+ const ok=S.years.length>=S.docs.length*.3&&S.years[0]!==S.years[S.years.length-1];$('evBox').hidden=!ok;
+ $('evSub').textContent=ok?'Each column splits the articles of that period between the topics, with the same number and colour as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.':'To see the trend you need articles from more than one year, with the year column identified.';
+ if(!ok)return;const t=TH(isDark());$('fStack').innerHTML=stackSVG(wOf('fStack'),t);$('fSmall').innerHTML=smallSVG(wOf('fSmall'),t);
+ const P=periods();$('yTbl').innerHTML=`<table><thead><tr><th>Period</th>${S.M[S.k].size.map((_,i)=>`<th class="n" title="${esc(name(i))}">Topic ${i+1}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.l}</td>${p.c.map(v=>`<td class="n">${v}${p.n?` <span class="hint">(${es(100*v/p.n)} %)</span>`:''}</td>`).join('')}<td class="n">${p.n}</td></tr>`).join('')}</tbody></table>`;
+}
+const perTip=(p,i)=>{const o=i!=null?[+i]:p.c.map((_,q)=>q).reverse().filter(q=>p.c[q]);return`<b>${p.l}</b><span>${pl(p.n,'article','articles')}</span>`+(p.n?o.map(q=>`<div>${q+1}. ${esc(name(q))}: <b>${es(100*p.c[q]/p.n)} %</b> (${p.c[q]})</div>`).join(''):'')};
+
+/* ---------- palabras ---------- */
+const wsel=()=>{const v=$('wS').value===''?-1:+$('wS').value;return v>=0&&v<S.k?v:-1};
+function wordList(){ // [término, % en el ámbito, % en el resto, peso]
+ const X=S.R.X,g=wsel();
+ if(g>=0){const n=S.M[S.k].size[g];return terms()[g].map(t=>({w:X.disp[t.j],p:100*t.df/n,q:X.n>n?100*(X.df[t.j]-t.df)/(X.n-n):0,s:t.s}))}
+ if(!S.R.all)S.R.all=topicTerms(X,new Int32Array(X.n),1,'freq',60)[0].map(t=>({w:X.disp[t.j],p:100*t.df/X.n,s:t.w}));return S.R.all}
+function barsSVG(W,t,bg){
+ const g=wsel(),A=wordList().slice(0,18),c=g>=0?col(t,g):t.one,l=Math.min(W*.42,Math.max(...A.map(a=>tw(a.w,14)))+12),r=50,mx=Math.max(...A.map(a=>Math.max(a.p,a.q||0))),rh=24,y0=g>=0?26:4,H=y0+A.length*rh+4;let s='';
+ if(g>=0){const a=L('In this topic','In this topic'),b=L('In the rest','In the rest');s+=`<rect x="${l}" y="5" width="14" height="10" rx="2" fill="${c}"/><text x="${l+20}" y="14.5" font-size="12" fill="${t.mut}">${a}</text><path d="M${l+38+tw(a,12)} 3v14" stroke="${t.ink}" stroke-width="2"/><text x="${l+46+tw(a,12)}" y="14.5" font-size="12" fill="${t.mut}">${b}</text>`}
+ A.forEach((a,i)=>{const y=y0+i*rh,w=(W-l-r)*a.p/mx;s+=`<text x="${l-8}" y="${y+16}" font-size="14" text-anchor="end" fill="${t.ink}">${esc(fit(a.w,14,l-10))}</text>`+rbar(l,y+5,Math.max(2,w),14,c);
+  let e=l+w;if(g>=0){const x=l+(W-l-r)*a.q/mx;s+=`<path d="M${x.toFixed(1)} ${y+3}v18" stroke="${t.bg}" stroke-width="5"/><path d="M${x.toFixed(1)} ${y+3}v18" stroke="${t.ink}" stroke-width="2"/>`;e=Math.max(e,x)}
+  s+=`<text x="${(e+7).toFixed(1)}" y="${y+16}" font-size="12" fill="${t.mut}">${nf(a.p)} %</text>`});
+ return svg(W,H,s,L('Top words','Top words'),bg&&t.bg)}
+function cloudSVG(W,t,bg){
+ const A=wordList().slice(0,W<420?40:60),H=Math.round(Math.max(300,Math.min(470,W*.82))),g=wsel(),fam=bg?'Arial':"'Space Grotesk',Arial",mx=A[0].s,mn=A[A.length-1].s,box=[];let s='';
+ A.forEach((a,i)=>{let f=12+(Math.min(54,W/8.5)-12)*Math.sqrt((a.s-mn)/(mx-mn||1));f=Math.min(f,f*(W*.8)/tw(a.w,f,'700 ',fam));const w=tw(a.w,f,'700 ',fam)+8,h=f*1.12;
+  for(let q=0;q<2600;q++){const an=q*.35+i,ra=q*.17,x=W/2+ra*Math.cos(an)*1.25-w/2,y=H/2+ra*Math.sin(an)*.85-h/2;
+   if(x<2||y<2||x+w>W-2||y+h>H-2)continue;if(box.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h))continue;
+   box.push([x,y,w,h]);s+=`<text x="${(x+4).toFixed(1)}" y="${(y+h*.79).toFixed(1)}" font-size="${f.toFixed(1)}" font-weight="700" font-family="${fam}" fill="${i<6?(g<0?t.one:t.ink):i<22?t.ink:t.mut}">${esc(a.w)}</text>`;break}});
+ return svg(W,H,s,L('Word cloud','Word cloud'),bg&&t.bg)}
+function rising(){
+ const X=S.R.X,ys=S.years;if(ys.length<60)return null;const mx=ys[ys.length-1],cut=mx-4,A=new Int32Array(X.m),B=new Int32Array(X.m),g=wsel();let a=0,b=0;
+ for(let d=0;d<X.n;d++){const y=S.docs[X.kept[d]].year;if(!y||(g>=0&&S.M[S.k].lab[d]!==g))continue;const T=y>=cut?(a++,A):(b++,B);for(let p=X.ptr[d];p<X.ptr[d+1];p++)T[X.ind[p]]++}
+ if(a<20||b<20)return null;const E=[];
+ for(let j=0;j<X.m;j++){const c=A[j]+B[j];if(c<Math.max(6,(a+b)*.015))continue;const p=A[j]/a,q=B[j]/b,r=c/(a+b),z=(p-q)/Math.sqrt(r*(1-r)*(1/a+1/b));if(Math.abs(z)>=1.96)E.push({j,p:100*p,q:100*q,z,s:z,df:c})}
+ const pr=e=>pruneBigrams(e,X).slice(0,8);
+ return{cut,mx,a,b,up:pr(E.filter(e=>e.z>0).sort((x,y)=>y.z-x.z)),dn:pr(E.filter(e=>e.z<0).sort((x,y)=>x.z-y.z))}}
+function riseSVG(W,t,bg){
+ const R=S.rise,two=W>=700,cw=two?(W-40)/2:W,c=t.one,rh=26,mx=Math.max(...[...R.up,...R.dn].map(e=>Math.max(e.p,e.q)),1);
+ const pan=(E,x0,y0,T)=>{const l=Math.min(cw*.42,150),w=cw-l-20;let s=`<text x="${x0}" y="${y0+14}" font-size="14" font-weight="600" fill="${t.ink}">${T}</text>`;
+  if(!E.length)s+=`<text x="${x0}" y="${y0+40}" font-size="13" fill="${t.mut}">${L('None with a clear difference','None with a clear difference')}</text>`;
+  E.forEach((e,i)=>{const y=y0+38+i*rh,a=x0+l+w*e.q/mx,b=x0+l+w*e.p/mx;s+=`<g data-r="${e.j}"><rect x="${x0}" y="${y-13}" width="${cw}" height="${rh}" fill="transparent"/><text x="${x0+l-10}" y="${y+4.5}" font-size="14" text-anchor="end" fill="${t.ink}">${esc(fit(S.R.X.disp[e.j],14,l-12))}</text><path d="M${x0+l} ${y}H${x0+l+w}" stroke="${t.line}"/><path d="M${a.toFixed(1)} ${y}H${b.toFixed(1)}" stroke="${c}" stroke-width="2"/><circle cx="${a.toFixed(1)}" cy="${y}" r="5" fill="${t.bg}" stroke="${c}" stroke-width="2"/><circle cx="${b.toFixed(1)}" cy="${y}" r="6" fill="${c}" stroke="${t.bg}" stroke-width="1.5"/></g>`});return s};
+ const hU=50+Math.max(1,R.up.length)*rh,hD=50+Math.max(1,R.dn.length)*rh,k=30,A=L('Before ','Before ')+R.cut,B=R.cut+'–'+R.mx;
+ const leg=`<circle cx="7" cy="10" r="5" fill="${t.bg}" stroke="${c}" stroke-width="2"/><text x="18" y="14" font-size="12" fill="${t.mut}">${A}</text><circle cx="${40+tw(A,12)}" cy="10" r="6" fill="${c}"/><text x="${51+tw(A,12)}" y="14" font-size="12" fill="${t.mut}">${B} (${L('% of articles with the term, from 0 to ','% of articles with the term, from 0 to ')}${nf(mx)} %)</text>`;
+ return svg(W,k+(two?Math.max(hU,hD):hU+hD),leg+pan(R.up,0,k,L('Rising','Rising'))+(two?pan(R.dn,cw+40,k,L('Declining','Declining')):pan(R.dn,0,k+hU,L('Declining','Declining'))),L('Rising and declining terms','Rising and declining terms'),bg&&t.bg)}
+function drawWords(){
+ const v=wsel();$('wS').innerHTML='<option value="-1">All articles</option>'+S.M[S.k].size.map((_,i)=>`<option value="${i}"${i===v?' selected':''}>${i+1}. ${esc(name(i))}</option>`).join('');
+ const g=wsel(),t=TH(isDark());$('palSub').textContent=g<0?'The bars show in what percentage of the articles each term appears. The ones in almost all of them do not count, because they carry no information.':'The bars show in what percentage of the articles of the topic each term appears, and the vertical mark, in the rest. The greater the distance, the more specific it is to the topic.';
+ $('fBars').innerHTML=barsSVG(wOf('fBars'),t);$('fCloud').innerHTML=cloudSVG(wOf('fCloud'),t);
+ S.rise=rising();const R=S.rise;$('riseBox').hidden=!R;
+ if(R){$('riseT').textContent=`What has changed since ${R.cut}`;$('fRise').innerHTML=riseSVG(wOf('fRise'),t);$('riseN').textContent=`Compares ${es(R.a)} articles from ${R.cut}–${R.mx} with ${es(R.b)} earlier ones. Only terms with |z| ≥ 1.96 are shown, with no correction for multiple comparisons: take them as hints, not as results.`}
+}
+
+/* ---------- número de temas ---------- */
+function kSVG(W,t,f,dec,zero,bg,T){
+ const A=Object.values(S.M).sort((a,b)=>a.k-b.k),H=210,l=48,r=14,top=12,h=H-top-44,v=A.map(f);let lo=zero?0:Math.min(...v),hi=zero?Math.max(...v,.001):Math.max(...v);if(!zero){const d=(hi-lo)*.12||1;lo-=d;hi+=d}
+ const N=zero?nice(hi):{t:[lo,(lo+hi)/2,hi],m:hi},K=Math.max(S.R.kmax,3),X=k=>l+(W-l-r)*(k-2)/(K-2),Y=y=>top+h-h*(y-(zero?0:lo))/((zero?N.m:hi)-(zero?0:lo));let s='';
+ for(const g of N.t)s+=`<path d="M${l} ${Y(g)}H${W-r}" stroke="${t.line}"/><text x="${l-7}" y="${Y(g)+4}" font-size="11" text-anchor="end" fill="${t.mut}">${nf(g,dec)}</text>`;
+ s+=`<path d="${A.map((a,i)=>(i?'L':'M')+X(a.k).toFixed(1)+' '+Y(v[i]).toFixed(1)).join('')}" fill="none" stroke="${t.one}" stroke-width="2" stroke-linejoin="round"/>`;
+ A.forEach((a,i)=>{const c=a.k===S.k;s+=`<circle cx="${X(a.k).toFixed(1)}" cy="${Y(v[i]).toFixed(1)}" r="${c?7:4}" fill="${c?t.one:t.bg}" stroke="${c?t.bg:t.one}" stroke-width="2"/><rect data-k="${a.k}" data-v="${nf(v[i],dec===0?0:2)}" x="${X(a.k)-(W-l-r)/(K-2)/2}" y="0" width="${(W-l-r)/(K-2)}" height="${H-22}" fill="transparent" style="cursor:pointer"/>`;if(a.k%2===0||K<12||c)s+=`<text x="${X(a.k).toFixed(1)}" y="${H-26}" font-size="12"${c?' font-weight="700"':''} text-anchor="middle" fill="${c?t.ink:t.mut}">${a.k}</text>`});
+ s+=`<text x="${(l+W-r)/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="${t.mut}">${L('Number of topics','Number of topics')}</text>`;
+ return svg(W,H,s,T,bg&&t.bg)}
+const FK={fSil:(W,t,b)=>kSVG(W,t,m=>m.sil,2,1,b,L('Mean silhouette by number of topics','Mean silhouette by number of topics')),fStab:(W,t,b)=>kSVG(W,t,m=>m.stab,2,1,b,L('Stability by number of topics','Stability by number of topics')),fElb:(W,t,b)=>kSVG(W,t,m=>m.sse,0,0,b,L('Within-topic dispersion by number of topics','Within-topic dispersion by number of topics'))};
+function drawK(){const t=TH(isDark()),m=S.M[S.k];for(const i in FK)$(i).innerHTML=FK[i](wOf(i),t);
+ $('kSub').textContent=`There is no correct number: few topics give an overview and many give more detail. The tool recommends ${S.rec} because, between 3 and 8, it is the best balance between separation and stability. Click a point to change it. `+(m.stab>=.75?`With ${S.k} topics the result barely depends on chance.`:m.stab>=.5?`With ${S.k} topics the stability is medium: the general picture holds when the analysis is repeated, but some articles change topic.`:`With ${S.k} topics the stability is low: when the analysis is repeated, part of the groups comes out differently. Rely above all on the topics marked as solid.`)}
+function silpSVG(W,t,bg){
+ const m=S.M[S.k],H=30+Math.max(300,S.k*34),l=34,r=10,h=H-30-(S.k-1)*8;let lo=0,hi=0;for(const v of m.per){lo=Math.min(lo,v);hi=Math.max(hi,v)}lo=Math.floor(lo*10)/10;hi=Math.ceil(hi*10)/10||.1;
+ const X=v=>l+(W-l-r)*(v-lo)/(hi-lo),st=hi-lo>.8?.2:.1;let s='',y=0;
+ for(let v=lo;v<=hi+1e-9;v+=st)s+=`<path d="M${X(v)} 0V${H-24}" stroke="${t.line}"/><text x="${X(v)}" y="${H-8}" font-size="12" text-anchor="middle" fill="${t.mut}">${nf(Math.abs(v)<1e-9?0:v,1)}</text>`;
+ for(let g=0;g<S.k;g++){const v=[];for(let i=0;i<m.per.length;i++)if(m.lab[i]===g)v.push(m.per[i]);v.sort((a,b)=>b-a);const z=h*v.length/m.per.length,c=col(t,g);
+  let d=`M${X(0)} ${y}`;v.forEach((q,i)=>d+=`H${X(q).toFixed(1)}V${(y+z*(i+1)/v.length).toFixed(2)}`);d+=`H${X(0)}Z`;
+  s+=`<path d="${d}" fill="${c}" data-g="${g}"/><circle cx="12" cy="${y+z/2}" r="10" fill="${c}"/><text x="12" y="${y+z/2+4}" font-size="12" font-weight="700" text-anchor="middle" fill="${on(c)}">${g+1}</text>`;y+=z+8}
+ s+=`<path d="M${X(0)} 0V${H-24}" stroke="${t.mut}"/><path d="M${X(m.sil)} 0V${H-24}" stroke="${t.mut}" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(m.sil)+6}" y="13" font-size="12" fill="${t.ink}" paint-order="stroke" stroke="${t.bg}" stroke-width="4">${L('Mean','Mean')} ${nf(m.sil,2)}</text>`;
+ return svg(W,H,s,L('Silhouette plot','Silhouette plot'),bg&&t.bg)}
+function drawSilP(){$('fSilP').innerHTML=silpSVG(wOf('fSilP'),TH(isDark()))}
+
+/* ---------- artículos ---------- */
+function drawFilter(){const v=$('tF').value;$('tF').innerHTML='<option value="">All topics</option>'+S.M[S.k].size.map((n,i)=>`<option value="${i}">${i+1}. ${esc(name(i))}</option>`).join('')+(S.R.X.lost.length?'<option value="-1">No topic assigned</option>':'');if([...$('tF').options].some(o=>o.value===v))$('tF').value=v}
+const HC=[['title','Title'],['topic','Topic'],['year','Year','n'],['cited','Citations','n'],['fit','Representative','n']];
+function drawTable(){
+ const q=fold($('q').value.trim()).split(/\s+/).filter(Boolean),f=$('tF').value,g=(i)=>{const d=S.docs[i];return S.sort==='title'?d.title.toLowerCase():S.sort==='topic'?(lab(i)<0?99:lab(i)):S.sort==='fit'?(S.pos[i]<0?-1:S.rep[S.pos[i]]):d[S.sort]??-1};
+ const A=[];S.docs.forEach((d,i)=>{if(f!==''&&lab(i)!==+f)return;if(q.length){d.h=d.h||fold([d.title,d.abstract,d.authors,d.source,d.year].join(' '));if(!q.every(w=>d.h.includes(w)))return}A.push(i)});
+ A.sort((a,b)=>{const x=g(a),y=g(b);return(x<y?-1:x>y?1:0)*S.dir||a-b});
+ $('tbl').tHead.rows[0].innerHTML=HC.map(([k,t,c])=>`<th class="${c||''}" aria-sort="${S.sort===k?S.dir>0?'ascending':'descending':'none'}"><button data-sort="${k}">${t}${S.sort===k?S.dir>0?' ↑':' ↓':''}</button></th>`).join('');
+ $('tbl').tBodies[0].innerHTML=A.slice(0,S.shown).map(i=>{const d=S.docs[i],t=lab(i);return`<tr><td><button class="link" data-doc="${i}">${esc(d.title)}</button><div class="hint">${esc([d.authors.split(/;|, (?=[A-ZÀ-Ý][^,]* [A-Z]\.)/)[0].trim()+(/;/.test(d.authors)?' et al.':''),d.source].filter(Boolean).join(' · '))}</div></td><td class="t"><span class="tt">${t<0?'No topic':badge(t)+' '+esc(name(t))}</span>${t>=0&&per(i)<0?' <span class="tag">uncertain</span>':''}</td><td class="n">${d.year||'—'}</td><td class="n c">${d.cited==null?'':es(d.cited)}</td><td class="n">${t<0?'':es(100*S.rep[S.pos[i]])}</td></tr>`}).join('');
+ $('tN').textContent=A.length?pl(A.length,'article','articles')+(A.length>S.shown?`, showing ${S.shown}`:''):'No article matches the search.';$('more').hidden=A.length<=S.shown}
+const href=d=>d.doi?'https://doi.org/'+encodeURI(d.doi):/^https?:\/\//i.test(d.link)?d.link:'';
+function openDoc(i){
+ const d=S.docs[i],t=lab(i),X=S.R.X;$('dT').textContent=d.title;$('dM').textContent=[d.authors.length>220?d.authors.slice(0,220)+'…':d.authors,d.source,d.year,d.cited!=null?pl(d.cited,'cita','citas'):''].filter(Boolean).join(' · ');
+ $('dK').innerHTML=t<0?'It did not have enough text to assign it a topic.':`<span class="tt">${badge(t)} ${esc(name(t))}</span>${per(i)<0?' <span class="tag">uncertain: it is also similar to another topic</span>':''}`;
+ const hot=new Set(t<0?[]:terms()[t].slice(0,20).flatMap(x=>X.vocab[x.j].split(' ')));
+ $('dAbs').innerHTML=d.abstract?d.abstract.split(/([A-Za-zÀ-ÿ]+)/).map((w,q)=>q%2&&hot.has(stem(fold(w)))?`<mark>${esc(w)}</mark>`:esc(w)).join(''):'<span class="hint">This record does not include the abstract.</span>';
+ const u=href(d);$('dL').innerHTML=u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Open the article</a>`:'';
+ let N='';if(S.pos[i]>=0){ // artículos con el texto más parecido
+  const a=S.pos[i],v=new Float64Array(X.m);for(let p=X.ptr[a];p<X.ptr[a+1];p++)v[X.ind[p]]=X.val[p];const b=[];
+  for(let e=0;e<X.n;e++){if(e===a)continue;let s=0;for(let p=X.ptr[e];p<X.ptr[e+1];p++)s+=X.val[p]*v[X.ind[p]];b.push([s,e])}b.sort((x,y)=>y[0]-x[0]);
+  N='<h3 style="font-size:16px;margin-bottom:8px;padding:0">Most similar</h3><ol style="margin:0;padding-left:1.2em;font-size:15px">'+b.slice(0,4).map(([,e])=>`<li style="margin-bottom:6px"><button class="link" data-doc="${X.kept[e]}">${esc(S.docs[X.kept[e]].title)}</button></li>`).join('')+'</ol>'}
+ $('dN').innerHTML=N;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+
+/* ---------- método y exportación ---------- */
+function drawMethods(){
+ const m=S.M[S.k],X=S.R.X,o=S.o,c=S.c,e=(v,d=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+ $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analysed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialisation, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
+const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+const FIG={mapa:[mapSVG,1100],evolucion:[stackSVG,1000],tendencias:[smallSVG,1000],palabras:[barsSVG,640],nube:[cloudSVG,760],alza:[riseSVG,1000],'silueta-k':[FK.fSil,560],'estabilidad-k':[FK.fStab,560],'codo-k':[FK.fElb,560],silueta:[silpSVG,760]};
+async function figure(n,png){
+ const f=S.focus;if(n==='mapa')S.focus=f;const s=FIG[n][0](FIG[n][1],TH(false),true);S.focus=f;const file='aireviewer-'+n;
+ if(!png)return save(new Blob([s],{type:'image/svg+xml'}),file+'.svg');
+ const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})),i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas'),k=3;c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+ c.toBlob(b=>save(b,file+'.png'),'image/png')}
+for(const c of document.querySelectorAll('[data-fig]'))c.querySelector('.fh').insertAdjacentHTML('beforeend',`<div class="row" style="gap:6px;margin-left:auto"><button class="ghost sm" data-dl="png" aria-label="Download the figure as PNG">PNG</button><button class="ghost sm" data-dl="svg" aria-label="Download the figure as SVG">SVG</button></div>`);
+// Libro de Excel mínimo: XML dentro de un zip sin comprimir
+const crcT=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=b=>{let c=~0;for(const x of b)c=crcT[(c^x)&255]^c>>>8;return~c>>>0};
+function zip(files){const E=new TextEncoder(),out=[],cd=[];let off=0;
+ for(const[n,t]of files){const nb=E.encode(n),b=E.encode(t),c=crc(b),h=(sig,x)=>{const v=new DataView(new ArrayBuffer(x?46:30));let p=0;const u=(s,q)=>{s===4?v.setUint32(p,q,true):v.setUint16(p,q,true);p+=s};u(4,sig);if(x)u(2,20);u(2,20);u(2,0x800);u(2,0);u(2,0);u(2,0x5a21);u(4,c);u(4,b.length);u(4,b.length);u(2,nb.length);u(2,0);if(x){u(2,0);u(2,0);u(2,0);u(4,0);u(4,off)}return new Uint8Array(v.buffer)};
+  out.push(h(0x04034b50),nb,b);cd.push(h(0x02014b50,1),nb);off+=30+nb.length+b.length}
+ const sz=cd.reduce((s,x)=>s+x.length,0),v=new DataView(new ArrayBuffer(22));v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,sz,true);v.setUint32(16,off,true);
+ return new Blob([...out,...cd,new Uint8Array(v.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(sheets){
+ const xe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g,'').slice(0,32767).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='http://schemas.openxmlformats.org/';
+ const ws=s=>H+`<worksheet xmlns="${NS}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${s.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${s.rows.map((r,i)=>`<row>${r.map(v=>v==null||v===''?'<c/>':typeof v==='number'&&isFinite(v)?`<c><v>${v}</v></c>`:`<c t="inlineStr"${i?'':' s="1"'}><is><t xml:space="preserve">${xe(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`;
+ return zip([['[Content_Types].xml',H+`<Types xmlns="${NS}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',H+`<Relationships xmlns="${NS}package/2006/relationships"><Relationship Id="rId1" Type="${NS}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',H+`<workbook xmlns="${NS}spreadsheetml/2006/main" xmlns:r="${NS}officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${NS}package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${NS}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rIdS" Type="${NS}officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',H+`<styleSheet xmlns="${NS}spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf fontId="0"/><xf fontId="1" applyFont="1"/></cellXfs></styleSheet>`],
+ ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,ws(s)])])}
+function exportX(){
+ const X=S.R.X,T=terms(),m=S.M[S.k],HD=[];S.files.forEach(f=>f.headers.forEach(h=>{if(!HD.includes(h))HD.push(h)}));
+ const num=(h,v)=>/^(year|cited by|page count|publication year|times cited)/i.test(h)&&v!==''&&isFinite(+v)?+v:v;
+ const A=[['Topic','Topic name','Representative (0-100)','Fit (silhouette)',...HD],...S.docs.map((d,i)=>{const t=lab(i),f=S.files[d.f],row=f.rows[d.r];return[t<0?'':t+1,t<0?'No topic':name(t),t<0?'':Math.round(100*S.rep[S.pos[i]]),t<0?'':+per(i).toFixed(3),...HD.map(h=>{const c=f.headers.indexOf(h);return c<0?'':num(h,row[c]??'')})]}).sort((a,b)=>(a[0]||99)-(b[0]||99)||b[2]-a[2])];
+ const B=[['Topic','Name','Articles','% of total','Solidity (0-1)','Characteristic terms'],...m.size.map((n,i)=>[i+1,name(i),n,+(100*n/X.n).toFixed(1),+m.solid[i].toFixed(2),T[i].slice(0,20).map(t=>X.disp[t.j]).join(', ')])];
+ const sh=[{n:'Articles',rows:A,w:[7,34,14,12,...HD.map(h=>/title|abstract|título|resumen/i.test(h)?48:18)]},{n:'Topics',rows:B,w:[7,40,11,11,13,110]}];
+ if(S.years.length){const Y={};S.docs.forEach((d,i)=>{const t=lab(i);if(d.year&&t>=0)(Y[d.year]=Y[d.year]||Array(S.k).fill(0))[t]++});sh.push({n:'Topics per year',rows:[['Year',...m.size.map((_,i)=>`${i+1}. ${name(i)}`),'Total'],...Object.keys(Y).sort().map(y=>[+y,...Y[y],Y[y].reduce((a,b)=>a+b,0)])],w:[8,...m.size.map(()=>22),9]})}
+ save(xlsx(sh),'aireviewer-articles-by-topic.xlsx')}
+
+/* ---------- eventos ---------- */
+const drop=$('drop');
+$('file').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)addFiles(f)};
+let dragN=0;addEventListener('dragenter',e=>{e.preventDefault();dragN++;drop.classList.add('on')});addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;drop.classList.remove('on')}});addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dragN=0;drop.classList.remove('on');const f=[...(e.dataTransfer?.files||[])];if(f.length)addFiles(f)});
+$('btnAdd').onclick=()=>$('file').click();
+$('btnClear').onclick=()=>{runId++;if(worker)worker.terminate();worker=null;S.files=[];S.docs=[];S.R=null;S.keep=[];S.userK=null;S.example=false;$('data').hidden=true;$('res').hidden=true;$('prog').hidden=true;$('notes').innerHTML='';$('oEx').value='';$('oSyn').value='';$('oAbs').checked=false;$('oBi').checked=true;$('q').value='';scrollTo({top:0})};
+$('btnEx').onclick=async()=>{noteQ=[];const b=$('btnEx');b.disabled=true;
+ try{const r=await fetch('../cistus-ejemplo.csv');if(!r.ok)throw 0;const p=parseText(decodeText(await r.arrayBuffer()));S.files=[{name:'cistus-ejemplo.csv',...p,map:guessCols(p.headers)}];S.example=true;S.keep=[];S.userK=null;start()}
+ catch{$('data').hidden=false;$('notes').innerHTML='<p class="note err">The example could not be loaded. If you saved the page on your computer, download “cistus-ejemplo.csv” as well and drag it here.</p>'}
+ b.disabled=false};
+$('btnRun').onclick=()=>{noteQ=[];start();$('prog').scrollIntoView({block:'center'})};
+$('maps').onchange=e=>{const s=e.target;S.files[s.dataset.f].map[s.dataset.k]=+s.value;noteQ=[];start()};
+$('kM').onclick=()=>pickK(S.k-1);$('kP').onclick=()=>pickK(S.k+1);
+function pickK(k){if(!S.M[k])return;const y=scrollY;S.userK=k;setK(k);scrollTo({top:y,behavior:'instant'})}
+function focusT(i){S.focus=S.focus===i?-1:i;drawLeg();drawMap();if(!$('evBox').hidden)$('fStack').innerHTML=stackSVG(wOf('fStack'),TH(isDark()))}
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-doc]'))openDoc(+b.dataset.doc);
+ else if(b=q('[data-focus]')){const i=b.dataset.focus;focusT(+i);document.querySelector(`[data-focus="${i}"]`)?.focus()}
+ else if(b=q('[data-map]')){S.focus=-1;focusT(+b.dataset.map);$('mapa').scrollIntoView()}
+ else if(b=q('[data-goto]')){$('q').value='';$('tF').value=b.dataset.goto;S.shown=40;drawTable();$('art').scrollIntoView()}
+ else if(b=q('[data-mode]')){S.mode=b.dataset.mode;drawMap()}
+ else if(b=q('[data-dl]'))figure(b.closest('[data-fig]').dataset.fig,b.dataset.dl==='png');
+ else if(b=q('[data-k]'))pickK(+b.dataset.k);
+ else if(b=q('[data-keep]')){S.keep.push(b.dataset.keep);noteQ=[];start()}
+ else if(b=q('[data-drop]')){S.keep=S.keep.filter(w=>w!==b.dataset.drop);noteQ=[];start()}
+ else if(b=q('[data-rm]')){S.files.splice(+b.dataset.rm,1);noteQ=[];start()}
+ else if(b=q('[data-sort]')){const k=b.dataset.sort;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=k==='title'||k==='topic'?1:-1}drawTable();document.querySelector(`[data-sort="${k}"]`).focus()}
+ else if(b=q('[data-copy]')){const o=b.textContent;navigator.clipboard.writeText($(b.dataset.copy).textContent+(b.dataset.copy==='citeT'?' https://doi.org/10.3390/antibiotics12020327':'')).then(()=>b.textContent='Copied',()=>b.textContent='Could not copy').then(()=>setTimeout(()=>b.textContent=o,1800))}
+ else if(b=q('#fMap')){const i=near(e);if(i>=0)openDoc(S.R.X.kept[i])}
+});
+const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);f(b.dataset.v)};
+seg('yM',v=>{S.meas=v;drawEvol()});seg('lang',v=>{S.lang=v;drawMap();drawEvol();drawWords();drawK();drawSilP()});
+$('y0').onchange=$('y1').onchange=$('yG').onchange=drawEvol;$('wS').onchange=drawWords;$('tF').onchange=()=>{S.shown=40;drawTable()};
+let qT;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{S.shown=40;drawTable()},180)};
+$('more').onclick=()=>{S.shown+=80;drawTable()};$('btnX').onclick=$('btnX2').onclick=exportX;
+$('topics').addEventListener('input',e=>{if(e.target.dataset.name!=null){const i=+e.target.dataset.name;(S.names[S.k]=S.names[S.k]||[])[i]=e.target.value.replace(/\n/g,' ').trim();growNames()}});
+$('topics').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.name!=null){e.preventDefault();e.target.blur()}});
+$('topics').addEventListener('focusout',e=>{if(e.target.dataset.name!=null){e.target.value=name(+e.target.dataset.name);growNames();drawHead();drawNamed()}});
+$('dX').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+const tip=$('tip'),showTip=(e,h)=>{tip.innerHTML=h;tip.hidden=false;const w=tip.offsetWidth,t=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=(e.clientY+t+22>innerHeight?Math.max(6,e.clientY-t-14):e.clientY+16)+'px'};
+document.addEventListener('pointermove',e=>{
+ const q=s=>e.target.closest?.(s);let b;
+ if(!S.R)return;
+ if(q('#fMap svg')){const i=near(e);$('fMap').style.cursor=i>=0?'pointer':'';if(i>=0){const d=S.docs[S.R.X.kept[i]],t=S.M[S.k].lab[i];return showTip(e,`<b>${esc(d.title)}</b><span>${[d.year,`${t+1}. ${esc(name(t))}`].filter(Boolean).join(' · ')}</span>`)}}
+ else if(b=q('[data-p]'))return showTip(e,perTip(periods()[b.dataset.p],b.dataset.i));
+ else if(b=q('rect[data-k]'))return showTip(e,`<b>${b.dataset.k} topics</b><span>${b.dataset.v}</span>`);
+ else if(b=q('[data-r]')){const r=[...S.rise.up,...S.rise.dn].find(x=>x.j===+b.dataset.r);return showTip(e,`<b>${esc(S.R.X.disp[r.j])}</b><span>From ${es(r.q,1)}% to ${es(r.p,1)}% of the articles</span>`)}
+ else if(b=q('path[data-g]')){const g=+b.dataset.g,m=S.M[S.k];let s=0,n=0;m.lab.forEach((l,i)=>{if(l===g){s+=m.per[i];if(m.per[i]<0)n++}});return showTip(e,`<b>${g+1}. ${esc(name(g))}</b><span>Mean fit ${es(s/m.size[g],2)}; ${pl(n,'uncertain article','uncertain articles')}</span>`)}
+ tip.hidden=true});
+document.addEventListener('pointerleave',()=>tip.hidden=true);addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+const redraw=()=>{if(S.R&&!$('res').hidden){drawTopics();drawNamed();drawK()}};
+let rT,lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rT);rT=setTimeout(redraw,150)});mq.addEventListener('change',redraw);
+document.fonts?.ready.then(()=>{if(S.R)redraw()});
+</script>
+<script>
+// Cita del artículo en BibTeX y RIS.
+(function(){
+ var clave='AlvarezMartinez2023AIReviewer',
+  bib=String.raw`@article{AlvarezMartinez2023AIReviewer,
+  author = {Álvarez-Martínez, Francisco Javier and Borrás-Rocher, Fernando and Micol, Vicente and Barrajón-Catalán, Enrique},
+  title = {Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of {Cistus} Plants as Proof of Concept},
+  journal = {Antibiotics},
+  year = {2023},
+  volume = {12},
+  number = {2},
+  pages = {327},
+  doi = {10.3390/antibiotics12020327}
+}
+`,
+  ris=['TY  - JOUR','AU  - Álvarez-Martínez, Francisco Javier','AU  - Borrás-Rocher, Fernando','AU  - Micol, Vicente','AU  - Barrajón-Catalán, Enrique','TI  - Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of Cistus Plants as Proof of Concept','JO  - Antibiotics','PY  - 2023','VL  - 12','IS  - 2','SP  - 327','DO  - 10.3390/antibiotics12020327','UR  - https://doi.org/10.3390/antibiotics12020327','ER  - ',''].join('\r\n');
+ document.getElementById('citar').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cita]');if(!b)return;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b.dataset.cita==='bib'?bib:ris],{type:'text/plain;charset=utf-8'}));
+  a.download=clave+'.'+b.dataset.cita;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+ });
+})();
+</script>
+</body>
+</html>

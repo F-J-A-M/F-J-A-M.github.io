@@ -1,0 +1,67 @@
+cff-version: 1.2.0
+message: >-
+  Este repositorio contiene la página personal y tres herramientas científicas.
+  Cada herramienta tiene su propio DOI en Zenodo: cita la que hayas usado.
+title: 'Francisco Javier Álvarez-Martínez: página y herramientas científicas'
+abstract: >-
+  Página personal y herramientas web de un solo archivo para el laboratorio, en
+  español y en inglés: AIReviewer (mapa temático de la literatura científica),
+  Optimizador de extracciones (diseño de experimentos y superficie de
+  respuesta) y la base de datos de actividad antibacteriana de productos
+  naturales. Funcionan en el navegador, sin instalación ni registro.
+type: software
+authors:
+  - family-names: Álvarez-Martínez
+    given-names: Francisco Javier
+    orcid: https://orcid.org/0000-0002-5275-1282
+    affiliation: >-
+      Instituto de Investigación, Desarrollo e Innovación en Biotecnología
+      Sanitaria de Elche (IDiBE), Universidad Miguel Hernández (UMH)
+repository-code: https://github.com/F-J-A-M/F-J-A-M.github.io
+url: https://f-j-a-m.github.io/
+license: MIT
+version: 1.0.0
+date-released: '2026-12-23'
+references:
+  - type: software
+    title: AIReviewer
+    doi: 10.5281/zenodo.25572572
+    url: https://f-j-a-m.github.io/aireviewer/
+    authors:
+      - family-names: Álvarez-Martínez
+        given-names: Francisco Javier
+        orcid: https://orcid.org/0000-0002-5275-1282
+  - type: software
+    title: Extraction Optimizer / Optimizador de extracciones
+    doi: 10.5281/zenodo.25572535
+    url: https://f-j-a-m.github.io/optimizador-extraccion/
+    authors:
+      - family-names: Álvarez-Martínez
+        given-names: Francisco Javier
+        orcid: https://orcid.org/0000-0002-5275-1282
+  - type: database
+    title: >-
+      Antibacterial activity of natural products: a curated database /
+      Actividad antibacteriana de productos naturales: base de datos
+    doi: 10.5281/zenodo.25580263
+    url: https://f-j-a-m.github.io/antibacterianos/
+    authors:
+      - family-names: Álvarez-Martínez
+        given-names: Francisco Javier
+        orcid: https://orcid.org/0000-0002-5275-1282
+  - type: article
+    title: >-
+      Artificial Intelligence Applied to Improve Scientific Reviews: The
+      Antibacterial Activity of Cistus Plants as Proof of Concept
+    doi: 10.3390/antibiotics12020327
+    journal: Antibiotics
+    year: 2023
+    authors:
+      - family-names: Álvarez-Martínez
+        given-names: Francisco Javier
+      - family-names: Borrás-Rocher
+        given-names: Fernando
+      - family-names: Micol
+        given-names: Vicente
+      - family-names: Barrajón-Catalán
+        given-names: Enrique

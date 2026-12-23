@@ -7,7 +7,7 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Siete páginas, cada una en un único archivo con todo dentro:
+Diez páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
@@ -25,6 +25,10 @@ Siete páginas, cada una en un único archivo con todo dentro:
   `actividad-antibacteriana.csv` y `productos-naturales.csv`, las dos tablas
   completas como archivo fijo para enlazarlas o leerlas desde un programa. Los
   datos van también dentro del HTML, así que la página funciona sin ellos.
+- `aireviewer/en/index.html`, `optimizador-extraccion/en/index.html` y
+  `antibacterianos/en/index.html`, las versiones en inglés de las tres
+  herramientas de este repositorio, generadas desde las españolas (ver «Versión
+  en inglés»). La última lleva al lado sus dos CSV con las columnas en inglés.
 
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
@@ -34,19 +38,41 @@ para el laboratorio. AIReviewer y el Optimizador de extracciones están en este
 repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
 dominio:
 
-| Herramienta | Repositorio | Dirección |
-|---|---|---|
-| Analizador de placas MIC | [`analizador-mic`](https://github.com/F-J-A-M/analizador-mic) | <https://f-j-a-m.github.io/analizador-mic/> |
-| Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> |
-| Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> |
-| AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> |
-| Actividad antibacteriana de productos naturales | este, en `antibacterianos/` | <https://f-j-a-m.github.io/antibacterianos/> |
+| Herramienta | Repositorio | Dirección | En inglés |
+|---|---|---|---|
+| Analizador de placas MIC | [`analizador-mic`](https://github.com/F-J-A-M/analizador-mic) | <https://f-j-a-m.github.io/analizador-mic/> | `en/` del suyo |
+| Calculadora de síntesis de CuONPs | [`calculadora-cuonps`](https://github.com/F-J-A-M/calculadora-cuonps) | <https://f-j-a-m.github.io/calculadora-cuonps/> | `en/` del suyo |
+| Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> | `optimizador-extraccion/en/` |
+| AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> | `aireviewer/en/` |
+| Actividad antibacteriana de productos naturales | este, en `antibacterianos/` | <https://f-j-a-m.github.io/antibacterianos/> | `antibacterianos/en/` |
 
 ## Versión en inglés
 
 La portada y el currículum están en español y en inglés, en archivos separados.
 **Cualquier cambio en uno hay que hacerlo también en el otro.** Las publicaciones
 son iguales en los dos, salvo los textos de ayuda de `D1` y `Q1`.
+
+Las herramientas son distintas: su versión en inglés no se escribe a mano, sino
+que la **genera un programa** a partir de la española, para que el código de
+cálculo sea exactamente el mismo en los dos idiomas.
+
+- `traduccion/<nombre>.txt` es la tabla de traducción de una página: dice de qué
+  archivo sale, a cuál va y, línea a línea, qué texto español (`-`) se cambia por
+  qué texto inglés (`+`). Con `~` se marca lo que debe quedarse en español
+  (nombres propios, listas de palabras en varios idiomas, nombres de variables).
+- `python3 traduccion/generar.py` rehace todas las páginas en inglés;
+  `--revisar` solo comprueba que están al día y falla si no lo están.
+- `python3 traduccion/csv.py` rehace los dos CSV de `antibacterianos/` en los dos
+  idiomas a partir de los datos de cada página; `--revisar` los comprueba.
+
+**Después de tocar una página en español hay que volver a generar la inglesa.**
+Si un texto de la tabla ya no está en la página, el programa se para y dice
+cuál: entonces hay que actualizar la tabla, nunca el archivo generado. Al
+terminar avisa de lo que parezca haberse quedado en español.
+
+Las páginas en inglés se sirven en la subcarpeta `en/` de cada herramienta
+(<https://f-j-a-m.github.io/aireviewer/en/>, etc.), enlazadas desde la española
+con `hreflang` y un enlace «English» en la cabecera.
 
 ## Buscadores y enlaces compartidos
 
@@ -158,7 +184,8 @@ hay que volver a comprobarlos.
 2. Añadir una tarjeta más en la sección «Herramientas» de `index.html` y de
    `en/index.html`, copiando la estructura de las que ya hay y cambiando el enlace,
    el título y la descripción.
-3. Añadir su dirección a `sitemap.xml`.
+3. Añadir su dirección a `sitemap.xml`, con las dos variantes de idioma.
+4. Escribir su tabla en `traduccion/` y generar la versión en inglés.
 
 ## Cómo actualizar el currículum
 
@@ -200,8 +227,22 @@ y el currículum ni los datos de ejemplo, que conservan la suya. Los datos de
 esa misma licencia, no con la MIT.
 
 Cada herramienta ofrece su cita en texto, BibTeX y RIS. AIReviewer pide citar el
-artículo; las demás, la propia herramienta. En esas, cuando haya DOI de Zenodo basta
-con ponerlo en `DOI`, en el último bloque de código de su `index.html`.
+artículo; las demás, la propia herramienta. En esas, el DOI de Zenodo está en
+`DOI`, en el último bloque de código de su `index.html`. El mismo DOI vale para
+las dos versiones de idioma: el depósito de Zenodo lleva el título en los dos,
+porque la página inglesa cita la herramienta con su nombre en inglés.
+
+| Depósito en Zenodo | DOI de todas las versiones |
+|---|---|
+| AIReviewer | [10.5281/zenodo.25572572](https://doi.org/10.5281/zenodo.25572572) |
+| Extraction Optimizer / Optimizador de extracciones | [10.5281/zenodo.25572535](https://doi.org/10.5281/zenodo.25572535) |
+| Antibacterial activity of natural products / Actividad antibacteriana | [10.5281/zenodo.25580263](https://doi.org/10.5281/zenodo.25580263) |
+| MIC Plate Analyzer / Analizador de placas MIC | [10.5281/zenodo.25572525](https://doi.org/10.5281/zenodo.25572525) |
+| CuONP Synthesis Calculator / Calculadora de síntesis de CuONPs | [10.5281/zenodo.25572530](https://doi.org/10.5281/zenodo.25572530) |
+
+Cada DOI de la tabla apunta a todas las versiones; al publicar una nueva, Zenodo
+le da además el suyo. `CITATION.cff` recoge estos datos para el botón «Cite this
+repository» de GitHub; hay que actualizarlo al publicar una versión.
 
 ## Líneas de investigación
 

@@ -1,0 +1,787 @@
+origen: optimizador-extraccion/index.html
+destino: optimizador-extraccion/en/index.html
+
+# Cabecera, enlaces, almacenamiento y formato de los números
+- <html lang="es">
++ <html lang="en">
+- <link rel="canonical" href="https://f-j-a-m.github.io/optimizador-extraccion/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/optimizador-extraccion/en/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/optimizador-extraccion/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/optimizador-extraccion/en/">
+-  "url": "https://f-j-a-m.github.io/optimizador-extraccion/",
++  "url": "https://f-j-a-m.github.io/optimizador-extraccion/en/",
+- <a href="en/" hreflang="en" lang="en">English</a>
++ <a href="../" hreflang="es" lang="es">Español</a>
+- <a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.
++ <a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.
+- fetch('pera-ejemplo.csv')
++ fetch('../pera-ejemplo.csv')
+- KEY='optimizador-extraccion'
++ KEY='optimizador-extraccion-en'
+- const E=(v,d=0)=>{const o=NL;NL='es';const s=fx(v,d);NL=o;return s}; // números de la interfaz, siempre en español
++ const E=(v,d=0)=>{const o=NL;NL='en';const s=fx(v,d);NL=o;return s}; // números de la interfaz, siempre en inglés
+- toLocaleDateString('es-ES',{day:'numeric',month:'long'})
++ toLocaleDateString('en-GB',{day:'numeric',month:'long'})
+~ Álvarez-Martínez
+~ hreflang="es" lang="es">Español
+# nombres de variables y del archivo de ejemplo, que no se ven en la página
+~ id="datos"
+~ 'datos'
+~ ('datos')
+~ pera-ejemplo.csv
+~ Optimizador de extracciones (
+
+# Textos que no salieron de la lista automática
+- id="dT">Datos</h2>
++ id="dT">Data</h2>
+- done?'Datos':'Hoja de ensayos'
++ done?'Data':'Run sheet'
+- <h2>Condiciones óptimas</h2>
++ <h2>Optimal conditions</h2>
+- <h3>Materiales y métodos</h3>
++ <h3>Materials and methods</h3>
+- u.fix?'Valor fijo':`Intervalo del 90 %: de 
++ u.fix?'Fixed value':`90% interval: from 
+- O.edge[j]<0?'mínimo':'máximo'
++ O.edge[j]<0?'minimum':'maximum'
+- Tienes a medias ${o.name?`«
++ You have ${o.name?`“
+- }»`:'un proyecto'}, guardado el 
++ }”`:'a project'} half-finished, saved on 
+- «${esc(c.name
++ “${esc(c.name
+- «${esc(R[i].name
++ “${esc(R[i].name
+- «${esc(F[a].name)}» y «${esc(F[b].name
++ “${esc(F[a].name)}” and “${esc(F[b].name
+- aria-label="Secciones"
++ aria-label="Sections"
+~ Díaz-Puertas
+~ Math.sin(
+~ Math.cos(
+# los nombres de columna se reconocen en varios idiomas: eso no se traduce
+~ desviaci[oó]n(?:[\s_]*(?:est[aá]ndar|t[ií]pica))?
+~ r[ée]plica
+~ href="#datos"
+# nombres de los archivos que se descargan
+- '-figuras.zip'
++ '-figures.zip'
+- '-informe.docx'
++ '-report.docx'
+- (all?'-tablas':'-ensayos')
++ (all?'-tables':'-runs')
+
+# Etiquetas de una sola palabra que no salieron en la lista automática
+- >A medida</button>
++ >Custom</button>
+- <option value="azul">Azul</option>
++ <option value="azul">Blue</option>
+- <option value="verde">Verde</option>
++ <option value="verde">Green</option>
+- <option value="gris">Grises</option>
++ <option value="gris">Greys</option>
+- <option value="log">Logaritmo</option>
++ <option value="log">Logarithm</option>
+- IM=[[1,'Muy baja'],[2,'Baja'],[3,'Normal'],[4,'Alta'],[5,'Muy alta']]
++ IM=[[1,'Very low'],[2,'Low'],[3,'Normal'],[4,'High'],[5,'Very high']]
+- const GO=[['max','Maximizar'],['min','Minimizar'],['target','Valor concreto'],['none','No tenerla en cuenta']],FO=[['','Me da igual'],['min','Cuanto menos, mejor'],['max','Cuanto más, mejor'],['fix','Fijar en']]
++ const GO=[['max','Maximize'],['min','Minimize'],['target','Set value'],['none','Ignore it']],FO=[['','No preference'],['min','The less, the better'],['max','The more, the better'],['fix','Fix at']]
+- >Codificadas</button>
++ >Coded</button>
+- >Unidades reales</button>
++ >Actual units</button>
+- >Completo</button>
++ >Full</button>
+- >Reducido</button>
++ >Reduced</button>
+- ['Reducido',m.red]
++ ['Reduced',m.red]
+- <details><summary>Comprobaciones</summary>
++ <details><summary>Checks</summary>
+- data-copyh="tMet">Copiar</button>
++ data-copyh="tMet">Copy</button>
+- for="rp">Color</label>
++ for="rp">Colour</label>
+- for="pA1">Eje horizontal</label>
++ for="pA1">Horizontal axis</label>
+- for="pA2">Eje vertical</label>
++ for="pA2">Vertical axis</label>
+- id="btnSave">Guardar proyecto</button>
++ id="btnSave">Save project</button>
+- id="btnNew">Nuevo</button>
++ id="btnNew">New</button>
+- <div><span class="l">Idioma</span>
++ <div><span class="l">Language</span>
+- aria-label="Idioma"
++ aria-label="Language"
+- <h3>Observado frente a predicho</h3>
++ <h3>Observed versus predicted</h3>
+- <h3>Resultados</h3>
++ <h3>Results</h3>
+- style="margin-bottom:8px">Tablas</h3>
++ style="margin-bottom:8px">Tables</h3>
+- <option value="*">Todas</option>
++ <option value="*">All</option>
+- <span class="sr">Usar</span>
++ <span class="sr">Use</span>
+
+# Encabezados y nombres de columna que faltaban
+- <th>Respuesta</th>
++ <th>Response</th>
+- <th>Objetivo</th><th>Inaceptable</th><th>Ideal</th><th>Importancia</th>
++ <th>Goal</th><th>Unacceptable</th><th>Ideal</th><th>Importance</th>
+- for="sR">Respuesta</label>
++ for="sR">Response</label>
+- <span>Respuesta</span><span>Unidad</span>
++ <span>Response</span><span>Unit</span>
+- ROLE=[['x','Factor'],['y','Respuesta'],['sd','Desviación'],['block','Bloque'],['no','No usar']]
++ ROLE=[['x','Factor'],['y','Response'],['sd','Deviation'],['block','Block'],['no','Do not use']]
+- cols=[{name:'Ensayo',unit:'',role:'no'},...(b>1?[{name:'Bloque',unit:'',role:'block'}]:[])
++ cols=[{name:'Run',unit:'',role:'no'},...(b>1?[{name:'Block',unit:'',role:'block'}]:[])
+- name:'Respuesta '+(S.plan.r.length+1)
++ name:'Response '+(S.plan.r.length+1)
+- c.name==='Respuesta '+String.fromCharCode(64+n)
++ c.name==='Response '+String.fromCharCode(64+n)
+- S.T.cols.push({name:'Respuesta '+String.fromCharCode(64+n)
++ S.T.cols.push({name:'Response '+String.fromCharCode(64+n)
+- >1 columna, 85 mm</button>
++ >1 column, 85 mm</button>
+- >2 columnas, 180 mm</button>
++ >2 columns, 180 mm</button>
+- >300 ppp</button>
++ >300 dpi</button>
+- >600 ppp</button>
++ >600 dpi</button>
+- aria-label="Quitar ${esc(f.name)}"
++ aria-label="Remove ${esc(f.name)}"
+- aria-label="Quitar ${esc(r.name)}"
++ aria-label="Remove ${esc(r.name)}"
+- >Continuar</button>
++ >Continue</button>
+- id="btnForget">Borrarlo
++ id="btnForget">Delete it
+- data-copyh="tRes">Copiar</button>
++ data-copyh="tRes">Copy</button>
+
+- content="Diseña los ensayos, ajusta modelos de superficie de respuesta y encuentra las mejores condiciones de extracción para varias respuestas a la vez. Exporta figuras, tablas y texto para el artículo. Gratis, sin registro y sin que los datos salgan del navegador."
++ content="Design the runs, fit response surface models and find the best extraction conditions for several responses at once. Export figures, tables and text for the article. Free, no sign-up, and your data never leave the browser."
+- content="Herramienta de diseño de experimentos y metodología de superficie de respuesta (RSM) para optimizar extracciones de compuestos bioactivos. Genera diseños Box-Behnken, central compuesto, Doehlert y factoriales, ajusta modelos cuadráticos con ANOVA, falta de ajuste y R² predictivo, dibuja contornos y superficies en 3D, optimiza varias respuestas con la función de deseabilidad y el frente de Pareto, y exporta figuras, tablas, informe en Word y código en R y Python. También llamada DoE, response surface methodology, Box-Behnken design, optimización multirrespuesta o alternativa a Design-Expert y Statgraphics."
++ content="Design of experiments and response surface methodology (RSM) tool for optimizing extractions of bioactive compounds. It generates Box-Behnken, central composite, Doehlert and factorial designs, fits quadratic models with ANOVA, lack of fit and predicted R², draws contour plots and 3D surfaces, optimizes several responses with the desirability function and the Pareto front, and exports figures, tables, a Word report and R and Python code. Also known as DoE, response surface methodology, Box-Behnken design, multi-response optimization or an alternative to Design-Expert and Statgraphics."
+- content="Optimizador de extracciones · Diseño de experimentos y superficie de respuesta"
++ content="Extraction optimizer · Design of experiments and response surface"
+- content="es_ES"
++ content="en_US"
+- >Optimizador de extracciones · Diseño de experimentos y superficie de respuesta<
++ >Extraction optimizer · Design of experiments and response surface<
+- aria-label="Términos del modelo"
++ aria-label="Model terms"
+- aria-label="Unidades de la ecuación"
++ aria-label="Units of the equation"
+- aria-label="Ancho de las figuras"
++ aria-label="Width of the figures"
+- aria-label="Resolución"
++ aria-label="Resolution"
+- >Optimizador de extracciones<
++ >Extraction optimizer<
+- >Planifica los ensayos, comprueba si el modelo es fiable y encuentra las condiciones que mejor equilibran fenoles, actividad antioxidante, rendimiento o lo que midas. Sales con las figuras, las tablas y el texto del artículo.<
++ >Plan the runs, check whether the model is reliable and find the conditions that best balance phenolics, antioxidant activity, yield or whatever you measure. You leave with the figures, the tables and the text of the article.<
+- >Voy a empezar<
++ >Plan<
+- >Di qué factores quieres probar y entre qué valores. Te propone el diseño y prepara la hoja de ensayos.<
++ >Say which factors you want to test and between which values. It proposes the design and prepares the run sheet.<
+- >Planificar los ensayos<
++ >Plan the runs<
+- >Ya tengo resultados<
++ >I already have results<
+- >Arrastra aquí tu Excel o CSV, con un ensayo por fila. También puedes copiar la tabla en Excel y pegarla en esta página con Ctrl+V.<
++ >Drop your Excel or CSV file here, with one run per row. You can also copy the table in Excel and paste it into this page with Ctrl+V.<
+- >Elegir archivo<
++ >Choose a file<
+- >Quiero verlo antes<
++ >Example<
+- >Abre un estudio publicado: fenoles de orujo de pera con ultrasonidos, 30 ensayos y dos respuestas.<
++ >Open a published study: phenolics from pear pomace with ultrasound, 30 runs and two responses.<
+- >Abrir el ejemplo<
++ >Open the example<
+- >Los cálculos se hacen en tu ordenador y los datos no salen de él. El proyecto queda guardado en este navegador para que puedas seguir otro día.<
++ >The calculations run on your computer and your data do not leave it. The project is saved in this browser so you can carry on another day.<
+- >Escribe los nombres y las unidades tal como quieras verlos en las figuras. Los límites deben ser valores que puedas ensayar de verdad: el diseño nunca se sale de ellos.<
++ >Write the names and the units just as you want to see them in the figures. The limits must be values you can really test: the design never goes outside them.<
+- >Factores que vas a cambiar<
++ >Factors you are going to change<
+- >Añadir factor<
++ >Add factor<
+- >Respuestas que vas a medir<
++ >Responses you are going to measure<
+- >Añadir respuesta<
++ >Add response<
+- >Lecturas de cada extracto<
++ >Readings per extract<
+- >Son las réplicas analíticas, como los tres pocillos o cubetas de un mismo extracto. Se promedian.<
++ >These are the analytical replicates, such as the three wells or cuvettes of the same extract. They are averaged.<
+- >Diseño<
++ >Design<
+- >Puntos centrales<
++ >Centre points<
+- >Repetir todo el diseño<
++ >Repeat the whole design<
+- >No, una vez<
++ >No, once<
+- >2 veces, en 2 bloques<
++ >2 times, in 2 blocks<
+- >3 veces, en 3 bloques<
++ >3 times, in 3 blocks<
+- >Crear la hoja de ensayos<
++ >Create the run sheet<
+- ><a href="#datos">Datos</a><a href="#modelos">Modelos</a><a href="#superficies">Superficies</a><a href="#optimo">Óptimo</a><a href="#validacion">Validación</a><a href="#articulo">Artículo</a><
++ ><a href="#datos">Data</a><a href="#modelos">Models</a><a href="#superficies">Surfaces</a><a href="#optimo">Optimum</a><a href="#validacion">Validation</a><a href="#articulo">Article</a><
+- >Nombre del proyecto<
++ >Project name<
+- >Descargar en Excel<
++ >Download as Excel<
+- >Imprimir la hoja<
++ >Print the sheet<
+- >Añadir ensayo<
++ >Add run<
+- >Puedes pegar un bloque de celdas copiado de Excel. Desmarca un ensayo para dejarlo fuera del análisis.<
++ >You can paste a block of cells copied from Excel. Untick a run to leave it out of the analysis.<
+- >¿Son fiables los modelos?<
++ >Are the models reliable?<
+- >Antes de buscar el óptimo conviene saber si el modelo predice. El dato clave es el R² predictivo: mide cómo de bien acierta cada ensayo cuando se ajusta sin él. Pulsa una respuesta para ver el detalle.<
++ >Before looking for the optimum it is worth knowing whether the model predicts. The key figure is the predicted R²: it measures how well it gets each run right when fitted without it. Click a response to see the details.<
+- >Modelo<
++ >Reliability<
+- >Transformación<
++ >Transformation<
+- >Ninguna<
++ >None<
+- >Raíz cuadrada<
++ >Square root<
+- >Inversa<
++ >Inverse<
+- >Copiar ecuación<
++ >Copy equation<
+- >Peso de cada término<
++ >Weight of each term<
+- >Análisis de la varianza<
++ >Analysis of variance<
+- >Residuos<
++ >Residuals<
+- >Deberían repartirse al azar en torno a cero y seguir la recta en el primer panel. Los ensayos que se salen de los límites aparecen con su número.<
++ >They should scatter at random around zero and follow the line in the first panel. Runs that fall outside the limits are shown with their number.<
+- >Comparar modelos y ver el punto estacionario<
++ >Compare models and see the stationary point<
+- >Ensayos que más ayudarían a mejorar el modelo<
++ >Runs that would help the model the most<
+- >Si puedes hacer unos pocos ensayos más, estos son los que más información añaden a los que ya tienes. Hazlos como un bloque aparte, con dos o tres puntos centrales.<
++ >If you can do a few more runs, these are the ones that add the most information to the ones you already have. Do them as a separate block, with two or three centre points.<
+- >Superficies de respuesta<
++ >Response surfaces<
+- >Se dibujan con el modelo ajustado. Cada mapa muestra dos factores y deja los demás fijos en el valor que elijas aquí.<
++ >They are drawn with the fitted model. Each map shows two factors and holds the others fixed at the value you choose here.<
+- >Ir al centro<
++ >Go to the centre<
+- >Ir al óptimo<
++ >Go to the optimum<
+- >Rayar la zona que los ensayos no cubren<
++ >Hatch the area the runs do not cover<
+- >Mapas de contorno<
++ >Contour plots<
+- >Superficies en 3D<
++ >3D surfaces<
+- >Arrastra para girarlas. Se exportan con el giro que dejes.<
++ >Drag to rotate them. They are exported with the rotation you leave.<
+- >Efecto de cada factor<
++ >Effect of each factor<
+- >La banda es el intervalo de confianza al 95 % de la media. La línea discontinua marca el valor fijado arriba.<
++ >The band is the 95% confidence interval of the mean. The dashed line marks the value fixed above.<
+- >Cada respuesta se convierte en una deseabilidad entre 0 y 1 y se busca la condición que maximiza la de todas a la vez (Derringer y Suich, 1980). Así una respuesta con números grandes no pesa más que otra.<
++ >Each response is turned into a desirability between 0 and 1, and the tool looks for the condition that maximizes all of them at once (Derringer and Suich, 1980). That way a response with large numbers does not weigh more than another.<
+- >Qué buscas en cada respuesta<
++ >What you want from each response<
+- >Por debajo de «inaceptable» la deseabilidad es 0; a partir de «ideal», 1. De partida son el peor valor que has medido y el mejor que cabe esperar según el modelo.<
++ >Below “unacceptable” the desirability is 0; from “ideal” on, it is 1. They start as the worst value you have measured and the best the model leads you to expect.<
+- >Límites y preferencias de los factores<
++ >Limits and preferences of the factors<
+- >Buscar solo en la zona que cubren los ensayos<
++ >Search only in the area the runs cover<
+- >¿Con qué precisión se conoce el óptimo?<
++ >How precisely is the optimum known?<
+- >Deseabilidad y margen de trabajo<
++ >Desirability and working margin<
+- >Pérdida admitida<
++ >Loss allowed<
+- >Compromisos entre respuestas<
++ >Trade-offs between responses<
+- >En el frente de Pareto no se puede mejorar una respuesta sin empeorar otra. Pulsa un punto para llevar sus condiciones a los mapas.<
++ >On the Pareto front you cannot improve one response without making another worse. Click a point to take its conditions to the maps.<
+- >Óptimo de cada respuesta por separado<
++ >Optimum of each response separately<
+- >Validación experimental<
++ >Experimental validation<
+- >Repite la extracción en las condiciones elegidas, al menos tres veces y con extractos independientes. Si la media cae dentro del intervalo de predicción, el modelo queda confirmado en ese punto.<
++ >Repeat the extraction under the chosen conditions, at least three times and with independent extracts. If the mean falls inside the prediction interval, the model is confirmed at that point.<
+- >Para el artículo<
++ >For the article<
+- >Elige el formato una vez y se aplica a todas las figuras, tablas y textos.<
++ >Choose the format once and it applies to every figure, table and text.<
+- >Inglés<
++ >English<
+- >Español<
++ >Spanish<
+- >Ancho de las figuras<
++ >Width of the figures<
+- >Resolución<
++ >Resolution<
+- ><b>Informe en Word</b>Métodos, resultados, tablas editables y figuras con su pie<
++ ><b>Word report</b>Methods, results, editable tables and figures with their captions<
+- ><b>Tablas en Excel</b>Datos, coeficientes, ANOVA, predicciones, óptimo y Pareto<
++ ><b>Excel tables</b>Data, coefficients, ANOVA, predictions, optimum and Pareto<
+- ><b>Todas las figuras</b>En PNG y SVG, dentro de un zip<
++ ><b>All the figures</b>In PNG and SVG, inside a zip<
+- ><b>Código en R</b>Repite el análisis sin instalar paquetes<
++ ><b>R code</b>Repeat the analysis without installing packages<
+- ><b>Código en Python</b>Lo mismo, con statsmodels y scipy<
++ ><b>Python code</b>The same, with statsmodels and scipy<
+- >Lo que suele pedir un revisor<
++ >What a reviewer usually asks for<
+- >Lo resaltado solo lo sabes tú. Complétalo antes de usar el texto.<
++ >What is highlighted only you know. Fill it in before you use the text.<
+- >Es un borrador con los números de este análisis. La interpretación química es tuya.<
++ >It is a draft with the numbers of this analysis. The chemical interpretation is yours.<
+- >Cómo funciona<
++ >How it works<
+- >Nace de un cuaderno de Python del laboratorio para diseños Box-Behnken, un tipo de estudio que el grupo publicó en <a href="https://doi.org/10.1155/bca/2009069">Díaz-Puertas et al. (2025)</a>. Ajusta polinomios de segundo grado por mínimos cuadrados con los factores codificados y comprueba el resultado con lo que pide la metodología de superficie de respuesta.<
++ >It grew out of a Python notebook from the laboratory for Box-Behnken designs, a kind of study the group published in <a href="https://doi.org/10.1155/bca/2009069">Díaz-Puertas et al. (2025)</a>. It fits second-degree polynomials by least squares with the coded factors and checks the result against what response surface methodology asks for.<
+- >Qué calcula<
++ >What it computes<
+- ><b>Fiabilidad.</b> Prueba de falta de ajuste, R² predictivo, residuos e intervalos de confianza y de predicción. Los intervalos salen del modelo; las réplicas analíticas solo miden el error de la medida y se promedian.<
++ ><b>Reliability.</b> Lack-of-fit test, predicted R², residuals and confidence and prediction intervals. The intervals come from the model; the analytical replicates only measure the error of the measurement and are averaged.<
+- ><b>Superficies.</b> Los mapas y las superficies en 3D se dibujan con el modelo ajustado, con los demás factores fijos en el valor que elijas. Se raya la zona en la que el modelo extrapola.<
++ ><b>Surfaces.</b> The maps and the 3D surfaces are drawn with the fitted model, with the remaining factors held at the value you choose. The area where the model extrapolates is hatched.<
+- ><b>Óptimo.</b> Cada respuesta pasa a una escala de 0 a 1, la deseabilidad, y se combinan con la media geométrica ponderada por su importancia. Para saber con qué precisión se conoce el óptimo, se repite la búsqueda con 400 modelos simulados. El frente de Pareto se calcula sobre toda la región.<
++ ><b>Optimum.</b> Each response is put on a 0 to 1 scale, the desirability, and they are combined with the geometric mean weighted by their importance. To find out how precisely the optimum is known, the search is repeated with 400 simulated models. The Pareto front is computed over the whole region.<
+- >El motor de cálculo se ha contrastado con R 4.3.3 en siete modelos: coeficientes, errores estándar, ANOVA, falta de ajuste, PRESS, residuos, distancias de Cook, Shapiro-Wilk, Box-Cox e intervalos coinciden con seis cifras. Con los datos del ejemplo se obtienen los coeficientes y los R² publicados, con diferencias por debajo del 0,3 %. El código en R y Python que se descarga permite repetir la comprobación con tus propios datos.<
++ >The calculation engine has been checked against R 4.3.3 on seven models: coefficients, standard errors, ANOVA, lack of fit, PRESS, residuals, Cook's distances, Shapiro-Wilk, Box-Cox and intervals agree to six figures. With the example data it reproduces the published coefficients and R² values, with differences below 0.3%. The R and Python code you can download lets you repeat the check with your own data.<
+- >Límites<
++ >Limits<
+- >Los factores deben ser numéricos: si comparas disolventes distintos, analiza cada uno por separado. Las mezclas de disolventes que siempre suman 100 % necesitan un diseño de mezclas, que no está incluido; usa solo el porcentaje de uno de ellos. Un modelo cuadrático describe una zona concreta y no sirve fuera de ella.<
++ >The factors must be numeric: if you are comparing different solvents, analyse each one separately. Solvent mixtures that always add up to 100% need a mixture design, which is not included; use the percentage of one of them only. A quadratic model describes one particular region and is no use outside it.<
+- >Datos del ejemplo<
++ >Example data<
+- >Tabla 3 de Nour V, Cicanci A, Corbu AR, Rumeus I, Ceclu L. Ultrasound-Assisted Extraction of Phenolics from Pear Pomace: Method Optimization, Phenolic Profile, and Antioxidant Capacity. <i>Molecules</i>. 2026;31(11):1938. <a href="https://doi.org/10.3390/molecules31111938">doi.org/10.3390/molecules31111938</a>. Licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Las dos réplicas de cada condición se han puesto como bloques, que es como se reproducen los valores publicados; el orden de los ensayos es el de la tabla. <a href="pera-ejemplo.csv" download>Descargar el CSV</a>.<
++ >Table 3 of Nour V, Cicanci A, Corbu AR, Rumeus I, Ceclu L. Ultrasound-Assisted Extraction of Phenolics from Pear Pomace: Method Optimization, Phenolic Profile, and Antioxidant Capacity. <i>Molecules</i>. 2026;31(11):1938. <a href="https://doi.org/10.3390/molecules31111938">doi.org/10.3390/molecules31111938</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The two replicates of each condition are entered as blocks, which is how the published values are reproduced; the run order is the one in the table. <a href="../pera-ejemplo.csv" download>Download the CSV</a>.<
+- >Bibliografía del método<
++ >Method references<
+- >Cómo citar<
++ >How to cite<
+- >Si te resulta útil en una publicación, cítala así:<
++ >If you find it useful in a publication, please cite it as:<
+- >Álvarez-Martínez FJ. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a><
++ >Álvarez-Martínez FJ. Extraction optimizer [web application]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/en/">https://f-j-a-m.github.io/optimizador-extraccion/en/</a><
+- >Copiar la cita<
++ >Copy citation<
+- "name": "Optimizador de extracciones"
++ "name": "Extraction optimizer"
+- "description": "Diseña los ensayos, ajusta modelos de superficie de respuesta y encuentra las mejores condiciones de extracción para varias respuestas a la vez. Exporta figuras, tablas y texto para el artículo. Gratis, sin registro y sin que los datos salgan del navegador."
++ "description": "Design the runs, fit response surface models and find the best extraction conditions for several responses at once. Export figures, tables and text for the article. Free, no sign-up, and your data never leave the browser."
+- "inLanguage": "es"
++ "inLanguage": "en"
+- 'Central compuesto centrado en las caras'
++ 'Face-centred central composite'
+- }» tiene siempre el mismo valor, así que no se puede estudiar su efecto.`
++ }” always has the same value, so its effect cannot be studied.`
+- `Faltan valores de «$
++ `Values of “$
+- }» en muchos ensayos; esas filas no se usan.`
++ }” are missing in many runs; those rows are not used.`
+- 'Ninguna columna está marcada como factor. Elige «Factor» en las que cambiaste a propósito.'
++ 'No column is marked as a factor. Choose “Factor” for the ones you changed on purpose.'
+- }» cambian siempre a la vez y sus efectos no se pueden separar. Deja solo uno como factor.`
++ }” always change together and their effects cannot be separated. Leave only one as a factor.`
+- `El modelo es significativo (p $
++ `The model is significant (p $
+- `El modelo no es significativo (p $
++ `The model is not significant (p $
+- }): las diferencias entre ensayos podrían deberse al azar.`
++ }): the differences between runs could be due to chance.`
+- `El R² predictivo es $
++ `The predicted R² is $
+- }. Predice peor que quedarse con la media de todos los ensayos, así que su óptimo no es de fiar.`
++ }. It predicts worse than simply taking the mean of all the runs, so its optimum cannot be trusted.`
+- }, bajo. Toma las predicciones como orientativas.`
++ }, low. Take the predictions as a rough guide.`
+- `El R² predictivo ($
++ `The predicted R² ($
+- }) queda más de 0,2 por debajo del ajustado ($
++ }) is more than 0.2 below the adjusted one ($
+- }): puede haber términos de más o algún ensayo muy influyente.`
++ }): there may be unnecessary terms or a very influential run.`
+- `Predice bien: R² predictivo de $
++ `It predicts well: predicted R² of $
+- }, cercano al ajustado ($
++ }, close to the adjusted one ($
+- 'No hay condiciones repetidas, así que no se puede comprobar la falta de ajuste. Añade puntos centrales.'
++ 'There are no repeated conditions, so lack of fit cannot be checked. Add centre points.'
+- 'El modelo usa todos los niveles disponibles y no queda falta de ajuste que evaluar.'
++ 'The model uses every level available and there is no lack of fit left to assess.'
+- `Hay falta de ajuste (p $
++ `There is lack of fit (p $
+- }): el modelo se desvía de los datos más de lo que varían las repeticiones.`
++ }): the model departs from the data more than the repeats vary.`
+- ` Las repeticiones apenas varían ($
++ ` The repeats barely vary ($
+- } %), lo que hace muy exigente la prueba. Comprueba que sean extracciones independientes y no lecturas del mismo extracto.`
++ }%), which makes the test very demanding. Check that they are independent extractions and not readings of the same extract.`
+- `No hay falta de ajuste (p $
++ `There is no lack of fit (p $
+- `La señal supera de sobra al ruido (precisión adecuada de $
++ `The signal is well above the noise (adequate precision of $
+- }; se pide más de 4).`
++ }; more than 4 is required).`
+- `La señal apenas supera al ruido (precisión adecuada de $
++ `The signal is barely above the noise (adequate precision of $
+- `Los residuos son compatibles con una distribución normal (Shapiro-Wilk, p $
++ `The residuals are compatible with a normal distribution (Shapiro-Wilk, p $
+- `Los residuos se apartan de la normalidad (Shapiro-Wilk, p $
++ `The residuals depart from normality (Shapiro-Wilk, p $
+- }). Prueba una transformación.`
++ }). Try a transformation.`
+- 'Los ensayos '
++ 'Runs '
+- ' se salen'
++ ' fall outside'
+- 'El ensayo '
++ 'Run '
+- ' se sale'
++ ' falls outside'
+- } de lo esperado. Revisa la anotación antes de decidir si se queda.`
++ } what was expected. Check the record before deciding whether it stays.`
+- } grados de libertad para estimar el error, muy pocos.`
++ } degrees of freedom to estimate the error, very few.`
+- 'Fiable'
++ 'Predicts'
+- 'Con reservas'
++ 'With reservations'
+- 'No predice'
++ 'Does not predict'
+- }" aria-label="Nombre de la columna $
++ }" aria-label="Name of column $
+- }" placeholder="unidad" aria-label="Unidad de $
++ }" placeholder="unit" aria-label="Unit of $
+- }" data-k="role" aria-label="Uso de $
++ }" data-k="role" aria-label="Use of $
+- } aria-label="Usar el ensayo de la fila $
++ } aria-label="Use the run in row $
+- 'Hoja de ensayos'
++ 'Run sheet'
+- } ensayos con $
++ } runs with $
+- ` Diseño $
++ ` Design $
+- ` con $
++ ` with $
+- ` en $
++ ` in $
+- } resultados por anotar.`
++ } results still to be entered.`
+- 'Indica qué columnas son factores y cuáles son respuestas.'
++ 'Say which columns are factors and which are responses.'
+- `Las $
++ `The $
+- } lecturas de «$
++ } readings of “$
+- }» se promedian. No cuentan como ensayos independientes, porque son repeticiones de la medida y no de la extracción.`
++ }” are averaged. They do not count as independent runs, because they are repeats of the measurement and not of the extraction.`
+- 'Haz los ensayos en el orden de la hoja, que ya está aleatorizado. Así una deriva del equipo o de la muestra no se confunde con el efecto de un factor.'
++ 'Do the runs in the order of the sheet, which is already randomized. That way a drift of the equipment or of the sample is not confused with the effect of a factor.'
+- 'Anota los resultados según los tengas. Los modelos aparecerán aquí abajo cuando haya suficientes.'
++ 'Enter the results as you get them. The models will appear down here once there are enough.'
+- 'Todavía no hay datos suficientes para ajustar un modelo. Hacen falta más ensayos que términos.'
++ 'There are still not enough data to fit a model. More runs than terms are needed.'
+- }» no se ha podido analizar: $
++ }” could not be analysed: $
+- 'todos sus valores son iguales'
++ 'all its values are the same'
+- 'le faltan datos'
++ 'it has missing data'
+- `Con este diseño solo se puede estimar un modelo $
++ `With this design only a $
+- 'lineal'
++ 'linear model'
+- 'con interacciones, sin curvatura'
++ 'model with interactions but no curvature'
+- }. Sirve para ver qué factores importan; para localizar un óptimo hacen falta tres niveles o más.`
++ } can be estimated. It is useful for seeing which factors matter; to locate an optimum you need three levels or more.`
+- >Valoración<
++ >Verdict<
+- >p del modelo<
++ >p of the model<
+- >p falta de ajuste<
++ >p lack of fit<
+- 'Quitando los términos que no aportan, los modelos predicen mejor'
++ 'Dropping the terms that add nothing, the models predict better'
+- `Quitando los términos que no aportan, el modelo de $
++ `Dropping the terms that add nothing, the model for $
+- } predice mejor`
++ } predicts better`
+- }de $
++ }of $
+- 'los modelos reducidos'
++ 'the reduced models'
+- 'el reducido'
++ 'the reduced one'
+- `Se han quitado $
++ `$
+- } de $
++ } of $
+- } términos, de uno en uno, empezando por el menos significativo (p &gt; 0,10). Un factor se conserva si aparece en una interacción o en un cuadrado. Los valores p tras la selección son algo optimistas.`
++ } terms were removed, one at a time, starting with the least significant (p &gt; 0.10). A factor is kept if it appears in an interaction or in a square. The p values after the selection are somewhat optimistic.`
+- 'Pulsa un término para quitarlo o recuperarlo.'
++ 'Click a term to remove it or bring it back.'
+- 'Incluye todos los términos que el diseño permite estimar. Es lo habitual en los artículos.'
++ 'It includes every term the design allows to be estimated. This is the usual choice in articles.'
+- ` Box-Cox sugiere una transformación: $
++ ` Box-Cox suggests a transformation: $
+- 'raíz cuadrada'
++ 'square root'
+- } (λ entre $
++ } (λ between $
+- ' disabled title="Lo necesita otro término del modelo"'
++ ' disabled title="Another term of the model needs it"'
+- 'Lineal'
++ 'Linear'
+- 'Con interacciones'
++ 'With interactions'
+- 'Cuadrático'
++ 'Quadratic'
+- >Términos<
++ >Terms<
+- >Mejor cuanto mayor sea el R² predictivo y menor el AICc.<
++ >The higher the predicted R² and the lower the AICc, the better.<
+- 'La superficie no tiene un punto estacionario definido: es una cresta o una pendiente.'
++ 'The surface has no definite stationary point: it is a ridge or a slope.'
+- `El punto estacionario es $
++ `The stationary point is $
+- 'un máximo'
++ 'a maximum'
+- 'un mínimo'
++ 'a minimum'
+- 'un punto de silla'
++ 'a saddle point'
+- } y está $
++ } and it is $
+- 'dentro de la región estudiada'
++ 'inside the region studied'
+- 'fuera de la región estudiada'
++ 'outside the region studied'
+- ' Con una silla, el mejor valor está siempre en el borde de la región.'
++ ' With a saddle, the best value is always on the edge of the region.'
+- >Predicción en este punto<
++ >Prediction at this point<
+- >Intervalo de predicción, 95 %<
++ >Prediction interval, 95%<
+- 'El punto elegido está fuera de la zona que cubren los ensayos. '
++ 'The point you chose is outside the area the runs cover. '
+- 'En la zona rayada el modelo extrapola: la predicción es más incierta que en cualquiera de los ensayos hechos.'
++ 'In the hatched area the model extrapolates: the prediction is more uncertain than at any of the runs you did.'
+- 'Límite inferior'
++ 'Lower limit'
+- 'Límite superior'
++ 'Upper limit'
+- }" data-k="goal" aria-label="Objetivo de $
++ }" data-k="goal" aria-label="Goal of $
+- }" data-k="imp" aria-label="Importancia de $
++ }" data-k="imp" aria-label="Importance of $
+- >Desde<
++ >From<
+- >Hasta<
++ >To<
+- >Se ajusta de<
++ >It is adjusted from<
+- 'Mínimo'
++ 'Minimum'
+- 'Máximo'
++ 'Maximum'
+- 'Paso de ajuste'
++ 'Adjustment step'
+- >Elige al menos una respuesta que optimizar.<
++ >Choose at least one response to optimize.<
+- >Predicción<
++ >Prediction<
+- 'Los modelos de '
++ 'The models for '
+- ' no predicen'
++ ' do not predict'
+- 'El modelo de '
++ 'The model for '
+- ' no predice'
++ ' does not predict'
+- }. Este óptimo es una hipótesis, no un resultado: antes de publicarlo hacen falta más ensayos o una validación experimental.`
++ }. This optimum is a hypothesis, not a result: before publishing it you need more runs or an experimental validation.`
+- 'Ninguna condición cumple todos los mínimos a la vez. Se muestra la que menos se aleja; relaja algún límite.'
++ 'No condition meets all the minimums at once. The closest one is shown; relax one of the limits.'
+- 'El óptimo cae en una zona que los ensayos no cubren, donde el modelo extrapola. Es típico de las esquinas en un Box-Behnken.'
++ 'The optimum falls in an area the runs do not cover, where the model extrapolates. This is typical of the corners in a Box-Behnken design.'
+- >Buscar solo en la zona cubierta<
++ >Search only in the covered area<
+- } en su $
++ } at its $
+- `El óptimo queda con $
++ `The optimum comes out with $
+- }. Puede que el mejor valor esté más allá del intervalo estudiado; si es viable, amplíalo por ese lado.`
++ }. The best value may lie beyond the interval studied; if it is feasible, widen it on that side.`
+- `Moviendo un solo factor desde el óptimo, ninguna respuesta empeora más de un $
++ `Moving a single factor away from the optimum, no response gets worse by more than $
+- } esté entre $
++ } is between $
+- }. En los mapas, la línea naranja marca ese margen.`
++ }. On the maps, the orange line marks that margin.`
+- `Se han simulado 400 versiones de los modelos compatibles con tus datos. Las barras muestran dónde cae el óptimo en el 90 % de ellas.`
++ `400 versions of the models compatible with your data have been simulated. The bars show where the optimum falls in 90% of them.`
+- >El valor óptimo de $
++ >The optimal value of $
+- } no queda determinado:<
++ } is not determined:<
+- > el intervalo ocupa casi todo el rango estudiado.`
++ > the interval takes up almost the whole range studied.`
+- ' El óptimo está bien localizado.'
++ ' The optimum is well located.'
+- >Resultados, separados por espacios<
++ >Results, separated by spaces<
+- >Media ± DE<
++ >Mean ± SD<
+- >Intervalo para la media<
++ >Interval for the mean<
+- }" placeholder="p. ej. 12,1 11,8 12,4" aria-label="Resultados de $
++ }" placeholder="e.g. 12.1 11.8 12.4" aria-label="Results of $
+- }Fuera del intervalo<
++ }Outside the interval<
+- `Faltan las unidades de $
++ `The units of $
+- }. Escríbelas en la tabla de datos y saldrán en figuras y tablas.`
++ } are missing. Write them in the data table and they will appear in figures and tables.`
+- 'El orden de los ensayos es aleatorio.'
++ 'The run order is random.'
+- 'No consta si los ensayos se hicieron en orden aleatorio. Indícalo en el texto.'
++ 'There is no record of whether the runs were done in random order. State it in the text.'
+- 'Hay condiciones repetidas para estimar el error experimental.'
++ 'There are repeated conditions to estimate the experimental error.'
+- 'Hay pocas condiciones repetidas: el error experimental se estima mal. Lo habitual son al menos tres puntos centrales.'
++ 'There are few repeated conditions: the experimental error is poorly estimated. At least three centre points is the usual choice.'
+- `El R² predictivo no es positivo en $
++ `The predicted R² is not positive for $
+- }. Un revisor puede rechazar las conclusiones basadas en ese modelo.`
++ }. A reviewer may reject the conclusions based on that model.`
+- `El R² predictivo es bajo en $
++ `The predicted R² is low for $
+- 'Los modelos tienen capacidad de predicción.'
++ 'The models have predictive ability.'
+- `La falta de ajuste es significativa en $
++ `The lack of fit is significant for $
+- }. Hay que decirlo y discutirlo.`
++ }. It has to be stated and discussed.`
+- 'La falta de ajuste no es significativa.'
++ 'The lack of fit is not significant.'
+- 'No se puede comprobar la falta de ajuste en todos los modelos.'
++ 'Lack of fit cannot be checked in every model.'
+- 'El óptimo está fuera de la zona que cubren los ensayos.'
++ 'The optimum is outside the area the runs cover.'
+- 'El óptimo está en el borde del intervalo estudiado.'
++ 'The optimum is on the edge of the interval studied.'
+- 'El óptimo está dentro de la zona estudiada.'
++ 'The optimum is inside the area studied.'
+- 'Falta la validación experimental del óptimo. Es lo primero que se pide.'
++ 'The experimental validation of the optimum is missing. It is the first thing asked for.'
+- 'Alguna respuesta queda fuera del intervalo de predicción en la validación.'
++ 'One of the responses falls outside the prediction interval in the validation.'
+- 'La validación tiene menos de tres repeticiones.'
++ 'The validation has fewer than three repeats.'
+- 'El óptimo está validado experimentalmente.'
++ 'The optimum is experimentally validated.'
+- >Copiar para Word<
++ >Copy for Word<
+- 'Tres niveles por factor y ningún ensayo con todos los factores en su extremo. El más usado en extracción.'
++ 'Three levels per factor and no run with every factor at its extreme. The most used one in extraction.'
+- 'Tres niveles por factor. Cubre también las esquinas, así que predice mejor en los extremos.'
++ 'Three levels per factor. It also covers the corners, so it predicts better at the extremes.'
+- 'Cinco niveles por factor. Predice con la misma precisión en todas las direcciones; tus límites son los puntos más alejados.'
++ 'Five levels per factor. It predicts with the same precision in every direction; your limits are the farthest points.'
+- 'Pocos ensayos y distinto número de niveles por factor. Útil si uno de ellos es difícil de cambiar.'
++ 'Few runs and a different number of levels per factor. Useful if one of them is hard to change.'
+- 'Todas las combinaciones de tres niveles. Muy completo, pero caro.'
++ 'Every combination of three levels. Very thorough, but expensive.'
+- 'Dos niveles y centro. Para saber qué factores importan y si interaccionan.'
++ 'Two levels and a centre. To find out which factors matter and whether they interact.'
+- 'Una parte del factorial. Criba muchos factores con pocos ensayos.'
++ 'Part of the factorial. It screens many factors with few runs.'
+- 'Doce ensayos para cribar hasta siete factores. Solo efectos principales.'
++ 'Twelve runs to screen up to seven factors. Main effects only.'
+- >Mínimo<
++ >Minimum<
+- >Máximo<
++ >Maximum<
+- } del factor $
++ } of factor $
+- }" aria-label="Nombre de la respuesta $
++ }" aria-label="Name of response $
+- }" aria-label="Unidad de la respuesta $
++ }" aria-label="Unit of response $
+- 'Recomendado para empezar con tantos factores'
++ 'Recommended to start with this many factors'
+- } grados de libertad para estimar el error.$
++ } degrees of freedom to estimate the error.$
+- ' Son pocos: dos puntos centrales más ayudan bastante.'
++ ' That is few: two more centre points help quite a lot.'
+- >Revisa los límites de «$
++ >Check the limits of “$
+- }»: hacen falta dos números y el mínimo debe ser menor que el máximo.<
++ }”: two numbers are needed and the minimum must be smaller than the maximum.<
+- >Cada factor y cada respuesta necesita un nombre distinto.<
++ >Every factor and every response needs a different name.<
+- >Con $
++ >With $
+- } factores conviene hacer primero un diseño de cribado, quedarse con los tres o cuatro que más influyen y optimizar después solo esos.<
++ } factors it is worth running a screening design first, keeping the three or four most influential ones and optimizing only those afterwards.<
+- 'Es un Excel antiguo (.xls). Ábrelo en Excel, guárdalo como .xlsx y vuelve a cargarlo.'
++ 'It is an old Excel file (.xls). Open it in Excel, save it as .xlsx and load it again.'
+- 'Es un PDF. Hace falta la tabla en Excel o CSV.'
++ 'It is a PDF. The table is needed as Excel or CSV.'
+- `No encuentro una tabla de ensayos en «$
++ `I cannot find a table of runs in “$
+- }». Tiene que haber una fila por ensayo y una columna por factor y por respuesta, con los nombres en la primera fila.`
++ }”. There must be one row per run and one column per factor and per response, with the names in the first row.`
+- `No se ha podido leer «$
++ `“$
+- }». Comprueba que sea un .xlsx, un .csv o un proyecto guardado desde esta página.`
++ }” could not be read. Check that it is an .xlsx, a .csv or a project saved from this page.`
+- 'No se ha podido cargar el ejemplo. Si has guardado la página en tu ordenador, descarga también «pera-ejemplo.csv» y arrástralo aquí.'
++ 'The example could not be loaded. If you saved the page on your computer, download “pera-ejemplo.csv” as well and drag it here.'
+- 'Orujo de pera (Nour et al., 2026)'
++ 'Pear pomace (Nour et al., 2026)'
+- }" aria-label="Descargar «$
++ }" aria-label="Download “$
+- }» en $
++ }” as $
+- 'Lo que has pegado no parece una tabla de ensayos. Incluye la fila con los nombres de las columnas.'
++ 'What you pasted does not look like a table of runs. Include the row with the column names.'
+- ' Hazlos en este orden: está sorteado para que el paso del tiempo no se confunda con los factores.'
++ ' Do them in this order: it was drawn at random so that the passing of time is not confused with the factors.'
+- 'Las transformaciones necesitan que todos los valores sean mayores que cero.'
++ 'The transformations need every value to be greater than zero.'
+- 'No se ha podido crear el archivo.'
++ 'The file could not be created.'
+- 'Preparando el informe con sus figuras…'
++ 'Preparing the report with its figures…'
+- 'Preparando las figuras…'
++ 'Preparing the figures…'
+- >Intervalo de predicción: $
++ >Prediction interval: $
+- 'Optimizador de extracciones'
++ 'Extraction optimizer'
+- '  note = {Aplicación web},'
++ '  note = {Web application},'
+- ' [aplicación web]. '
++ ' [web application]. '
+- 'No se ha podido copiar'
++ 'Could not copy'

@@ -1,0 +1,551 @@
+origen: aireviewer/index.html
+destino: aireviewer/en/index.html
+
+# Cabecera, enlaces y formato de los números
+- <html lang="es">
++ <html lang="en">
+- <link rel="canonical" href="https://f-j-a-m.github.io/aireviewer/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/aireviewer/en/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/aireviewer/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/aireviewer/en/">
+-  "url": "https://f-j-a-m.github.io/aireviewer/",
++  "url": "https://f-j-a-m.github.io/aireviewer/en/",
+- <a href="en/" hreflang="en" lang="en">English</a>
++ <a href="../" hreflang="es" lang="es">Español</a>
+- fetch('cistus-ejemplo.csv')
++ fetch('../cistus-ejemplo.csv')
+- <a href="cistus-ejemplo.csv" download
++ <a href="../cistus-ejemplo.csv" download
+~ hreflang="es" lang="es">Español
+~ Álvarez-Martínez
+
+# Los textos de las figuras y del párrafo de métodos ya estaban en los dos idiomas: aquí se empieza en inglés
+- lang:'es'
++ lang:'en'
+- <button data-v="es" aria-pressed="true">Español</button><button data-v="en" aria-pressed="false">Inglés</button>
++ <button data-v="es" aria-pressed="false">Spanish</button><button data-v="en" aria-pressed="true">English</button>
+- ,es=(v,d=0)=>Number(v).toLocaleString('es-ES',
++ ,es=(v,d=0)=>Number(v).toLocaleString('en-GB',
+
+# Textos
+- 'aireviewer-articulos-por-tema.xlsx'
++ 'aireviewer-articles-by-topic.xlsx'
+
+# Lo que se queda como está: listas de palabras vacías en inglés, nombres de columna que se reconocen en varios idiomas y código
+~ Math.sin(
+~ /title|abstract|título|resumen/i
+~ (de|la|el|que|los|und|der|die|des|les|et|do|da)
+~ a about above after again against ain all am an and any are aren aren\'t as at be because been before being below between both but by can couldn couldn\'t d did didn didn\'t do does doesn doesn\'t doing don don\'t down during each few for from further had hadn hadn\'t has hasn hasn\'t have haven haven\'t having he he\'d he\'ll her here hers herself he\'s him himself his how i i\'d if i\'ll i\'m in into is isn isn\'t it it\'d it\'ll it\'s its itself i\'ve just ll m ma me mightn mightn\'t more most mustn mustn\'t my myself needn needn\'t no nor not now o of off on once only or other our ours ourselves out over own re s same shan shan\'t she she\'d she\'ll she\'s should shouldn shouldn\'t should\'ve so some such t than that that\'ll the their theirs them themselves then there these they they\'d they\'ll they\'re they\'ve this those through to too under until up ve very was wasn wasn\'t we we\'d we\'ll we\'re were weren weren\'t we\'ve what when where which while who whom why will with won won\'t wouldn wouldn\'t y you you\'d you\'ll your you\'re yours yourself yourselves you\'ve
+~ 0o 0s 3a 3b 3d 6b 6o a\'s a1 a2 a3 a4 ab able abst abstract ac accordance according accordingly across act actually ad added addition additional additionally addressed adj ae af affected affecting affects afterwards ag ah aim aims ain\'t aj al allow allows almost alone along already also although always among amongst amoungst amount analysed analyses analysis announce another anybody anyhow anymore anyone anything anyway anyways anywhere ao ap apart apparently appear appreciate approach appropriate approximately ar arent arise around article articles aside ask asking assess assessed assesses assessing assessment assessments associated au auth author authors av available aw away awfully ax ay az b b1 b2 b3 ba back background based baseline bc bd became become becomes becoming beforehand begin beginning beginnings begins behind believe beside besides best better beyond bi bill biol bj bk bl bn bottom bp br brief briefly bs bt bu bx c c\'mon c\'s c1 c2 c3 ca call came can\'t cannot cant cause causes cc cd ce certain certainly cf cg ch changes chorot ci cit cj cl clearly cm cn co cohort collection com come comes comparable compare compared comparison comparisons con concerning conclusion conclusions consequently consider considering contain containing contains context control correlate correlated correlates correlations corresponding could couldnt course cp cq cr criteria cry cs ct cu current currently cv cx cy cz d2 da data date dc dd de definitely describe described design despite detail df di different discussion dj dk dl done downwards dp dr ds dt du due dx dy e e2 e3 ea ec ed edu ee ef effect eg ei eight eighty either ej el eleven else elsevi elsewhere em empty en end ending enough entirely eo ep eq er es especially est estimate estimated estimates estimation estimations et et-al etc eu ev even ever every everybody everyone everything everywhere evidence ex exactly examination examine examined examines examining example except experimented ey f f2 fa far fc ff fi fifteen fifth fify fill find finding findings fire first five fix fj fl fn fo follow followback followed following follows former formerly forth forty found four fr front fs ft fu full funding fundings furthermore fy g ga gave ge general get gets getting gi give given gives giving gj gl go goes going gone got gotten gr greetings group groups gs guide gy h h2 h3 happens hardly hasnt he\'d he\'ll he\'s hed hello help hence here\'s hereafter hereby herein heres hereupon hes hh hi hid hither hj ho home hopefully how\'s howbeit however hr hs http hu human humans hundred hy i\'d i\'ll i\'m i\'ve i2 i3 i4 i6 i7 i8 ia ib ibid ic id identifiable identification identified identifies ie ig ignored ih ii ij il im immediate immediately implication implications importance important importence in inasmuch inc indeed index indicate indicated indicates information inner insofar instead interest intervention interventions interview interviewed interviewing interviews introduction invention investigate investigated investigates investigating investigation investigations investigators inward io ip iq ir issue issues it\'d it\'ll itd iv ix iy iz j jj jr js jt ju k ke keep keeps kept kg kj km know known knows ko l l2 la largely last lately later latter latterly lb lc le least les less lest let let\'s lets lf like liked likely limitation limitations line little lj ln lo logistic look looking looks los lr ls lt ltd m2 made main mainly make makes mammal mammalian many material materials may maybe mean means meantime meanwhile measure measurements measures merely meta method methods mg might mill million mine miss ml mn mo models moreover mostly move mr mrs ms mt mu much mug must n n2 na name namely national nationally nay nc nd ne near nearly necessarily necessary need needs neither never nevertheless new next ng ni nine ninety nj nl nn nobody non none nonetheless noone normally nos noted nothing novel nowhere nr ns nt ny oa ob objective objectives observation observational observations observed observer obtain obtained obviously oc od odds often og oh oi oj ok okay ol old om omitted on one ones onto oo op opinion opinions oq ord os ot others otherwise ou ought outcome outcomes outside overall overestimate overview ow owing ox oz p p1 p2 p3 page pagecount pages par part participant participants particular particularly pas past patient patients pc pd pe people peoples per perhaps person persons pf ph pi pj pk pl placed please plus pm pn po poisson poorly possible possibly potentially pp pq pr predominantly present presumably previously primarily probably procedure procedures promptly proud provides ps pt pu purpose purposes put py q qj qu que quickly quite qv r r2 ra ran random rather ratio rational rationals rc rd readily really reanalysing reasonably recent recently ref refs regarding regardless regards registration regression related relatively relevance report reported reporting reports research research-articl respectively result resulted resulting results reveal revealed revealing reveals review rf rh ri right rj rl rm rn ro rq rr rs rt ru run rv ry s2 sa said sample sampled samples saw say saying says sc scientific sd se search sec second secondly section see seeing seem seemed seeming seems seen selection selections self selves sensible sent serious seriously setting settings seven several sf shall she\'d she\'ll shed shes show showed shown showns shows si side significance significant significantly similar similarly since sincere six sixty sj sl slightly sm sn somebody somehow someone somethan something sometime sometimes somewhat somewhere soon sorry sp specifically specified specify specifying sq sr ss st still stop strongly studied studies study sub subject subjected subjective subjects subsample substantially successfully sufficiently suggest summaries summarization summarize summarized summary sup sure survey sy system sz t\'s t1 t2 t3 take taken taking tb tc td te tell ten tends test tested testing tf th thank thanks thanx that\'s that\'ve thats thence there\'ll there\'s there\'ve thereafter thereby thered therefore therein thereof therere theres thereto thereupon they\'d they\'ll they\'re they\'ve theyd theyre thickv thin think third thorough thoroughly thou though thoughh thousand three throug throughout thru thus ti til tip tj tl tm tn together took top total toward towards tp tq tr trial trials tried tries truly try trying ts tt tv tweetable twelve twenty twice two tx u u201d ue ui uj uk um un underestimation unfortunately unless unlike unlikely unobserved unobserver unto uo upon ups ur us usage usages use used useful usefully usefulness user users uses using usually ut v va value various vd versus via viz vj vo vol vols volumtype vq vs vt vu w wa want wants wasnt way we\'d we\'ll we\'re we\'ve wed welcome well well-b went werent what\'ll what\'s whatever whats when\'s whence whenever where\'s whereafter whereas whereby wherein wheres whereupon wherever whether whim whither who\'ll who\'s whod whoever whole whomever whos whose why\'s wi widely willing wish within without wo wonder wont words world would wouldnt www x x1 x2 x3 xf xi xj xk xl xn xo xs xt xv xx y2 year years yes yet yj yl youd youre yr ys yt z zero zi zz
+~ elsevier springer mdpi wiley blackwell taylor francis frontiers verlag gmbh licensee copyright rights reserved published publisher publishing exclusive licence license abstr include includes included including greater great promising paper papers high higher highest low lower lowest increase increases increased increasing decrease decreases decreased decreasing demonstrate demonstrated demonstrates exhibit exhibited exhibits evaluate evaluated evaluating evaluation determine determined provide provided providing present presented presents represent represents total respectively separately performed main novel basel llc
+~ Borrás-Rocher
+~ Barrajón-Catalán
+- S.k+' temas'
++ S.k+' topics'
+- +k+' temas'
++ +k+' topics'
+- 'Columna '+(i+1)
++ 'Column '+(i+1)
+- Esta página, como programa, está archivada en Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cita el artículo; el DOI del programa solo hace falta si quieres señalar la versión que usaste.
++ This page, as a program, is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cite the article; the DOI of the program is only needed if you want to point to the version you used.
+
+- content="Convierte una exportación de Scopus, Web of Science o PubMed en un mapa de temas: qué se investiga, cómo ha evolucionado y qué artículos leer primero. Gratis, sin registro y sin que los datos salgan del navegador."
++ content="Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser."
+- content="Herramienta de minería de textos para revisiones bibliográficas. Se carga una exportación de Scopus, Web of Science o PubMed con títulos y resúmenes, y la página agrupa los artículos por temas con aprendizaje no supervisado, muestra las palabras de cada tema, un mapa de artículos, la evolución por años, los términos en alza y una tabla exportable a Excel. También llamada análisis bibliométrico, topic modeling, clustering de abstracts o revisión sistemática asistida por inteligencia artificial."
++ content="Text-mining tool for literature reviews. Load a Scopus, Web of Science or PubMed export with titles and abstracts, and the page groups the articles into topics with unsupervised learning, showing the words of each topic, a map of articles, the trend over the years, rising terms and a table that exports to Excel. Also known as bibliometric analysis, topic modeling, abstract clustering or AI-assisted systematic review."
+- content="AIReviewer · Mapa temático de la literatura científica"
++ content="AIReviewer · Topic map of the scientific literature"
+- content="es_ES"
++ content="en_US"
+- >AIReviewer · Mapa temático de la literatura científica<
++ >AIReviewer · Topic map of the scientific literature<
+- aria-label="Número de temas"
++ aria-label="Number of topics"
+- aria-label="Un tema menos"
++ aria-label="One topic fewer"
+- aria-label="Un tema más"
++ aria-label="One topic more"
+- aria-label="Secciones"
++ aria-label="Sections"
+- aria-label="Tipo de mapa"
++ aria-label="Map type"
+- aria-label="Medida"
++ aria-label="Measure"
+- aria-label="Idioma de las figuras"
++ aria-label="Language of the figures"
+- aria-label="Cerrar"
++ aria-label="Close"
+- >Carga los artículos que devuelve tu búsqueda y verás de qué temas hablan, cómo han cambiado con los años y cuáles conviene leer primero.<
++ >Load the articles your search returns and you will see what topics they cover, how they have changed over the years and which ones to read first.<
+- >El análisis se hace en tu ordenador: ni los archivos ni los resultados salen del navegador, y nada queda guardado al cerrar la página.<
++ >The analysis runs on your computer: neither the files nor the results leave the browser, and nothing is stored when you close the page.<
+- >Arrastra aquí tus archivos<
++ >Drop your files here<
+- >Scopus, Web of Science, PubMed, Excel, RIS o BibTeX.<br>Puedes soltar varios: los repetidos se quitan solos.<
++ >Scopus, Web of Science, PubMed, Excel, RIS or BibTeX.<br>You can drop several: duplicates are removed automatically.<
+- >Elegir archivos<
++ >Choose files<
+- >Probar con un ejemplo real<
++ >Try it with a real example<
+- >Descargar el archivo de ejemplo<
++ >Download the example file<
+- >Cómo exportar los artículos desde cada base de datos<
++ >How to export the articles from each database<
+- >Selecciona los resultados, pulsa «Export» y elige CSV. Marca también «Abstract», que no viene marcado por defecto.<
++ >Select the results, click “Export” and choose CSV. Also tick “Abstract”, which is not ticked by default.<
+- >«Export», formato «Plain text file» o «Excel», y en el contenido del registro escoge una opción que incluya el resumen.<
++ >“Export”, format “Plain text file” or “Excel”, and for the record content choose an option that includes the abstract.<
+- >«Save», con «All results» y formato «PubMed». El CSV de PubMed no trae los resúmenes, así que no sirve.<
++ >“Save”, with “All results” and format “PubMed”. The PubMed CSV does not include abstracts, so it will not work.<
+- >Cualquier tabla CSV o Excel con una columna de título y otra de resumen. Con una de año verás además la evolución.<
++ >Any CSV or Excel table with a title column and an abstract column. With a year column you also get the trend over time.<
+- >Los textos deben estar en inglés: las palabras vacías y las raíces se calculan para ese idioma. Funciona a partir de unos 30 artículos; con más de 100 los temas son bastante más fiables.<
++ >The texts must be in English: the stop words and the stemmer are built for that language. It works from about 30 articles on; above 100 the topics are considerably more reliable.<
+- >Añadir archivos<
++ >Add files<
+- >Empezar de cero<
++ >Start over<
+- >Ajustes del análisis<
++ >Analysis settings<
+- >Palabras que aparecen en más del 60 % de los artículos. Se dejan fuera porque no ayudan a separar temas; pulsa una para recuperarla.<
++ >Words that appear in more than 60% of the articles. They are left out because they do not help separate topics; click one to bring it back.<
+- >Otras palabras que quieras ignorar, separadas por comas<
++ >Other words to ignore, separated by commas<
+- >Sinónimos, uno por línea: término = variantes<
++ >Synonyms, one per line: term = variants<
+- >Tratar como un solo término las expresiones frecuentes de dos palabras, como «essential oil»<
++ >Treat frequent two-word expressions, such as “essential oil”, as a single term<
+- >Dejar fuera los artículos sin resumen<
++ >Leave out articles without an abstract<
+- >Volver a analizar<
++ >Run the analysis again<
+- >Los nombres que hayas puesto a los temas se perderán.<
++ >Any names you gave to the topics will be lost.<
+- ><a href="#temas">Temas</a><a href="#mapa">Mapa</a><a href="#evol">Evolución</a><a href="#pal">Palabras</a><a href="#cuantos">Fiabilidad</a><a href="#art">Artículos</a><
++ ><a href="#temas">Topics</a><a href="#mapa">Map</a><a href="#evol">Trend</a><a href="#pal">Words</a><a href="#cuantos">Reliability</a><a href="#art">Articles</a><
+- >Descargar Excel<
++ >Download Excel<
+- >Temas<
++ >Topics<
+- >Los nombres salen de las palabras más características. Cámbialos por los tuyos: se usarán en las figuras y en el Excel. Las barras indican en qué porcentaje de artículos del tema aparece cada término.<
++ >The names come from the most characteristic words. Replace them with your own: they will be used in the figures and in the Excel file. The bars show in what percentage of the articles of the topic each term appears.<
+- >Mapa de artículos<
++ >Map of articles<
+- >Cada punto es un artículo y los que hablan de lo mismo quedan cerca. Pulsa un punto para leer su resumen, o un tema para destacarlo.<
++ >Each point is an article, and those about the same thing end up close together. Click a point to read its abstract, or a topic to highlight it.<
+- >Por afinidad<
++ >By similarity<
+- >Componentes principales<
++ >Principal components<
+- >Evolución<
++ >Trend<
+- >Desde<
++ >From<
+- >Hasta<
++ >To<
+- >Agrupar<
++ >Group<
+- >Año a año<
++ >Year by year<
+- >Cada 2 años<
++ >Every 2 years<
+- >Cada 3 años<
++ >Every 3 years<
+- >Cada 5 años<
++ >Every 5 years<
+- >% de artículos<
++ >% of articles<
+- >Número<
++ >Count<
+- >Reparto de los temas<
++ >Share of the topics<
+- >Cada tema por separado<
++ >Each topic separately<
+- >Ver los datos en una tabla<
++ >See the data as a table<
+- >Palabras<
++ >Words<
+- >Ver las palabras de<
++ >See the words of<
+- >Las más destacadas<
++ >The most distinctive<
+- >Nube de palabras<
++ >Word cloud<
+- >¿Cuántos temas, y hasta qué punto fiarse?<
++ >How many topics, and how far to trust them?<
+- >Separación<
++ >Separation<
+- >Índice de silueta medio. Cuanto más alto, mejor se distingue cada tema de los demás.<
++ >Mean silhouette index. The higher it is, the better each topic is distinguished from the rest.<
+- >Estabilidad<
++ >Stability<
+- >Coincidencia entre cuatro análisis independientes. Con 1 sale siempre lo mismo; con 0, algo distinto cada vez.<
++ >Agreement between four independent analyses. With 1 the result is always the same; with 0, something different every time.<
+- >Método del codo<
++ >Elbow method<
+- >Dispersión dentro de los temas. Siempre baja al añadir temas; interesa el punto en que deja de bajar deprisa.<
++ >Dispersion within the topics. It always falls as topics are added; what matters is the point where it stops falling quickly.<
+- >Encaje de cada artículo en su tema<
++ >How well each article fits its topic<
+- >Una línea por artículo. Los que quedan a la izquierda del cero se parecen más a otro tema que al suyo; en la tabla están marcados como «dudoso».<
++ >One line per article. Those to the left of zero are more similar to another topic than to their own; in the table they are marked as “uncertain”.<
+- >Artículos<
++ >Articles<
+- >Ordenados por lo representativos que son de su tema. Pulsa un título para leer el resumen.<
++ >Sorted by how representative they are of their topic. Click a title to read the abstract.<
+- >Buscar en títulos, resúmenes, autores y revistas<
++ >Search in titles, abstracts, authors and journals<
+- >Tema<
++ >Topic<
+- >Ver más artículos<
++ >See more articles<
+- >Llévatelo a tu revisión<
++ >Take it to your review<
+- >Descarga las figuras desde cada una y la tabla completa en Excel. El párrafo de métodos ya incluye los parámetros de este análisis.<
++ >Download the figures from each one and the full table as Excel. The methods paragraph already includes the parameters of this analysis.<
+- >Texto de las figuras<
++ >Text of the figures<
+- >Párrafo para «Materials and methods»<
++ >Paragraph for “Materials and methods”<
+- >Copiar<
++ >Copy<
+- >Revísalo antes de usarlo: faltan la base de datos, la ecuación de búsqueda y la fecha, que solo conoces tú.<
++ >Check it before you use it: the database, the search query and the date are missing, and only you know them.<
+- >Si te resulta útil, cítalo<
++ >If you find it useful, please cite it<
+- >Copiar la cita<
++ >Copy citation<
+- >Cómo funciona y en qué cambia respecto al artículo<
++ >How it works and how it differs from the article<
+- >Se mantiene la idea original: limpiar títulos y resúmenes, reducir cada palabra a su raíz (Porter2), ponderarlas con TF-IDF y agrupar los artículos con k-means, eligiendo el número de temas con la silueta y el codo.<
++ >The original idea is kept: clean titles and abstracts, reduce each word to its stem (Porter2), weight them with TF-IDF and group the articles with k-means, choosing the number of topics with the silhouette and the elbow.<
+- ><b>Cambios en el texto.</b> Se eliminan los avisos de derechos de las editoriales, se conservan términos como IL-6, IC50 o H2O2, se reconocen expresiones de dos palabras y se muestran palabras completas en lugar de raíces.<
++ ><b>Changes in the text.</b> Publisher copyright notices are removed, terms such as IL-6, IC50 or H2O2 are preserved, two-word expressions are recognized and whole words are shown instead of stems.<
+- ><b>Cambios en el agrupamiento.</b> Antes de agrupar se aplica un análisis semántico latente de hasta 50 dimensiones. Cada solución se calcula en cuatro tandas independientes para medir cuánto depende del azar, algo que un único análisis no permite ver.<
++ ><b>Changes in the clustering.</b> Before grouping, a latent semantic analysis of up to 50 dimensions is applied. Each solution is computed in four independent batches to measure how much it depends on chance, which a single analysis cannot show.<
+- ><b>Límites.</b> Los temas son una ayuda para orientarse, no una clasificación definitiva: un artículo solo puede estar en uno y las fronteras entre temas cercanos son difusas. La herramienta no valora la calidad de los estudios ni sustituye su lectura.<
++ ><b>Limits.</b> The topics are an aid to finding your way, not a definitive classification: an article can only belong to one, and the boundaries between neighbouring topics are fuzzy. The tool does not judge the quality of the studies and does not replace reading them.<
+- >Sobre los datos de ejemplo<
++ >About the example data<
+- >116 artículos que mencionan <i>Cistus</i>, obtenidos de PubMed en diciembre de 2026, de un grupo de revistas de acceso abierto y todos con licencia Creative Commons Atribución (CC BY). Es una muestra para probar la herramienta, no una búsqueda exhaustiva ni el corpus del artículo. Autores, revista, DOI y licencia de cada uno figuran en el propio archivo; las citas son las de Crossref en esa fecha.<
++ >116 articles mentioning <i>Cistus</i>, obtained from PubMed in December 2026, from a set of open access journals and all under a Creative Commons Attribution license (CC BY). It is a sample for trying the tool, not an exhaustive search nor the corpus of the article. The authors, journal, DOI and license of each one are in the file itself; the citation counts are those of Crossref on that date.<
+- ><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
+- "description": "Convierte una exportación de Scopus, Web of Science o PubMed en un mapa de temas: qué se investiga, cómo ha evolucionado y qué artículos leer primero. Gratis, sin registro y sin que los datos salgan del navegador."
++ "description": "Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser."
+- "inLanguage": "es"
++ "inLanguage": "en"
+- 'Limpiando y dividiendo los textos'
++ 'Cleaning and splitting the texts'
+- 'Calculando el espacio semántico'
++ 'Computing the semantic space'
+- 'Agrupando en '
++ 'Grouping into '
+- '(sin título)'
++ '(untitled)'
+- 'es un Excel antiguo (.xls). Ábrelo en Excel, guárdalo como .xlsx o CSV y vuelve a cargarlo.'
++ 'is an old Excel file (.xls). Open it in Excel, save it as .xlsx or CSV and load it again.'
+- 'es un PDF. Aquí hay que cargar la lista de artículos exportada de la base de datos, no los artículos.'
++ 'is a PDF. What you load here is the list of articles exported from the database, not the articles themselves.'
+- 'no se ha podido abrir como Excel. Prueba a guardarlo como CSV.'
++ 'could not be opened as Excel. Try saving it as CSV.'
+- 'no contiene ninguna tabla.'
++ 'contains no table.'
+- > no contiene ninguna tabla.`
++ > contains no table.`
+- 'no se ha podido leer.'
++ 'could not be read.'
+- 'artículo listo'
++ 'article ready'
+- 'artículos listos'
++ 'articles ready'
+- 'No hay artículos cargados'
++ 'No articles loaded'
+- 'repetido eliminado'
++ 'duplicate removed'
+- 'repetidos eliminados'
++ 'duplicates removed'
+- 'sin resumen'
++ 'no abstract'
+- ', excluidos'
++ ', excluded'
+- ', se usa solo el título'
++ ', the title alone is used'
+- 'sin año'
++ 'no year'
+- 'No reconozco las columnas de algún archivo. Indica cuál es la del título y cuál la del resumen.'
++ 'I do not recognize the columns of one of the files. Say which one is the title and which one is the abstract.'
+- 'Más de la mitad de los artículos no trae resumen. Con solo los títulos los temas salen mucho más imprecisos: comprueba que marcaste «Abstract» al exportar.'
++ 'More than half of the articles have no abstract. With titles alone the topics come out much less precise: check that you ticked “Abstract” when exporting.'
+- 'Una parte apreciable de los textos no parece estar en inglés. El análisis tenderá a agrupar por idioma en lugar de por tema.'
++ 'A sizeable part of the texts does not seem to be in English. The analysis will tend to group by language instead of by topic.'
+- 'notes'
++ 'notes'
+- >Hacen falta al menos 30 artículos para encontrar temas, y aquí hay $
++ >At least 30 articles are needed to find topics, and there are $
+- }. Amplía la búsqueda o añade otro archivo.<
++ }. Widen the search or add another file.<
+- 'Título'
++ 'Title'
+- 'Resumen'
++ 'Abstract'
+- 'Año'
++ 'Year'
+- >Columnas del archivo<
++ >Columns of the file<
+- >Quitar<
++ >Remove<
+- >No está<
++ >Not present<
+- 'Preparando los textos'
++ 'Preparing the texts'
+- 'Ordenando el mapa: '
++ 'Laying out the map: '
+- 'Tras limpiar los textos quedan muy pocas palabras en común para encontrar temas. Comprueba que las columnas de título y resumen son las correctas.'
++ 'After cleaning the texts, too few words are left in common to find topics. Check that the title and abstract columns are the right ones.'
+- 'El análisis se ha interrumpido por un error inesperado. Vuelve a intentarlo o prueba con menos artículos.'
++ 'The analysis stopped because of an unexpected error. Try again, or try with fewer articles.'
+- >El navegador no ha podido completar el análisis. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari.<
++ >The browser could not complete the analysis. Try a recent version of Chrome, Edge, Firefox or Safari.<
+- 'Ordenando el mapa…'
++ 'Laying out the map…'
+- }" title="Está en $
++ }" title="It appears in $
+- } artículos"><
++ } articles"><
+- > recuperar<
++ > bring back<
+- } volver a quitar<
++ } remove again<
+- >Ninguna en este corpus.<
++ >None in this corpus.<
+- 'Sin tema'
++ 'No topic'
+- 'alta'
++ 'high'
+- 'media'
++ 'medium'
+- 'baja'
++ 'low'
+- 'artículo'
++ 'article'
+- 'artículos'
++ 'articles'
+- } en $
++ } in $
+- } temas`
++ } topics`
+- `del $
++ `from $
+- } % al $
++ }% to $
+- `El más estudiado es «$
++ `The most studied one is “$
+- }», con el $
++ }”, with $
+- } % de los artículos.`
++ }% of the articles.`
+- ` También es el que más ha crecido desde $
++ ` It is also the one that has grown the most since $
+- ` El que más ha crecido desde $
++ ` The one that has grown the most since $
+- } es «$
++ } is “$
+- }», que pasa $
++ }”, which goes $
+- 'Años que abarca'
++ 'Years covered'
+- 'Términos analizados'
++ 'Terms analysed'
+- 'Separación entre temas (silueta)'
++ 'Separation between topics (silhouette)'
+- 'Estabilidad '
++ 'Stability '
+- 'Sin texto suficiente para asignar tema'
++ 'Not enough text to assign a topic'
+- 'Número recomendado'
++ 'Recommended number'
+- >Volver a $
++ >Back to $
+- }, el recomendado<
++ }, the recommended one<
+- title="Del $
++ title="From $
+- } % desde $
++ }% since $
+- >En alza<
++ >Rising<
+- >En retroceso<
++ >Declining<
+- >→ Sin cambio claro<
++ >→ No clear change<
+- }" aria-label="Nombre del tema $
++ }" aria-label="Name of topic $
+- title="Parte del tema que se conserva al repetir el análisis: $
++ title="Share of the topic that stays the same when the analysis is repeated: $
+- 'Tema sólido'
++ 'Solid topic'
+- 'Tema intermedio'
++ 'Intermediate topic'
+- 'Tema difuso'
++ 'Fuzzy topic'
+- >Para empezar a leer<
++ >Where to start reading<
+- >Ver todos<
++ >See all<
+- >Ver en el mapa<
++ >See on the map<
+- 'Mapa de artículos coloreados por tema'
++ 'Map of articles coloured by topic'
+- 'Mapa t-SNE. Los vecinos cercanos son fiables; las distancias grandes entre grupos y los ejes no significan nada.'
++ 't-SNE map. Close neighbours are reliable; large distances between groups and the axes themselves mean nothing.'
+- ' Con tantos artículos se ordenan 3.000 y el resto se coloca junto a sus más parecidos.'
++ ' With this many articles, 3,000 are laid out and the rest are placed next to their closest matches.'
+- 'Vista provisional por componentes principales, mientras se ordena el mapa.'
++ 'Provisional view by principal components, while the map is laid out.'
+- 'Las dos direcciones en que más varían los textos, como en el artículo original. Es normal que los temas se solapen: dos ejes recogen solo una parte pequeña de las diferencias.'
++ 'The two directions in which the texts vary the most, as in the original article. Topics overlapping is normal: two axes capture only a small part of the differences.'
+- 'Reparto de los temas por año'
++ 'Topic share by year'
+- 'Evolución de cada tema'
++ 'Trend of each topic'
+- 'Cada columna reparte los artículos de ese periodo entre los temas, con el mismo número y color que arriba; debajo, cuántos artículos hay. Si hay pocos artículos por año, agrupa varios: los porcentajes de años sueltos bailan mucho.'
++ 'Each column splits the articles of that period between the topics, with the same number and colour as above; below, how many articles there are. If there are few articles per year, group several: the percentages of single years jump around a lot.'
+- 'Para ver la evolución hacen falta artículos de más de un año, con la columna de año identificada.'
++ 'To see the trend you need articles from more than one year, with the year column identified.'
+- >Periodo<
++ >Period<
+- >Tema $
++ >Topic $
+- >Total<
++ >Total<
+- 'En este tema'
++ 'In this topic'
+- 'En el resto'
++ 'In the rest'
+- 'Palabras más destacadas'
++ 'Top words'
+- 'Nube de palabras'
++ 'Word cloud'
+- 'Ninguno con una diferencia clara'
++ 'None with a clear difference'
+- 'Antes de '
++ 'Before '
+- '% de artículos con el término, de 0 a '
++ '% of articles with the term, from 0 to '
+- 'En alza'
++ 'Rising'
+- 'En retroceso'
++ 'Declining'
+- 'Términos en alza y en retroceso'
++ 'Rising and declining terms'
+- >Todos los artículos<
++ >All articles<
+- 'Las barras muestran en qué porcentaje de los artículos aparece cada término. Los que están en casi todos no cuentan, porque no aportan información.'
++ 'The bars show in what percentage of the articles each term appears. The ones in almost all of them do not count, because they carry no information.'
+- 'Las barras muestran en qué porcentaje de los artículos del tema aparece cada término, y la marca vertical, en el resto. Cuanta más distancia, más propio es del tema.'
++ 'The bars show in what percentage of the articles of the topic each term appears, and the vertical mark, in the rest. The greater the distance, the more specific it is to the topic.'
+- `Qué ha cambiado desde $
++ `What has changed since $
+- `Compara $
++ `Compares $
+- } artículos de $
++ } articles from $
+- } con $
++ } with $
+- } anteriores. Solo salen términos con |z| ≥ 1,96 y sin corregir por comparaciones múltiples: tómalos como pistas, no como resultados.`
++ } earlier ones. Only terms with |z| ≥ 1.96 are shown, with no correction for multiple comparisons: take them as hints, not as results.`
+- 'Número de temas'
++ 'Number of topics'
+- 'Silueta media según el número de temas'
++ 'Mean silhouette by number of topics'
+- 'Estabilidad según el número de temas'
++ 'Stability by number of topics'
+- 'Dispersión interna según el número de temas'
++ 'Within-topic dispersion by number of topics'
+- `No hay un número correcto: pocos temas dan una visión general y muchos, más detalle. La herramienta recomienda $
++ `There is no correct number: few topics give an overview and many give more detail. The tool recommends $
+- } porque, entre 3 y 8, es el mejor equilibrio entre separación y estabilidad. Pulsa un punto para cambiarlo. `
++ } because, between 3 and 8, it is the best balance between separation and stability. Click a point to change it. `
+- `Con $
++ `With $
+- } temas el resultado apenas depende del azar.`
++ } topics the result barely depends on chance.`
+- } temas la estabilidad es media: el esquema general se mantiene al repetir el análisis, pero algunos artículos cambian de tema.`
++ } topics the stability is medium: the general picture holds when the analysis is repeated, but some articles change topic.`
+- } temas la estabilidad es baja: al repetir el análisis, parte de los grupos sale distinta. Fíate sobre todo de los temas marcados como sólidos.`
++ } topics the stability is low: when the analysis is repeated, part of the groups comes out differently. Rely above all on the topics marked as solid.`
+- 'Media'
++ 'Mean'
+- 'Diagrama de silueta'
++ 'Silhouette plot'
+- >Todos los temas<
++ >All topics<
+- >Sin tema asignado<
++ >No topic assigned<
+- 'Tema'
++ 'Topic'
+- 'Citas'
++ 'Citations'
+- 'Representativo'
++ 'Representative'
+- >dudoso<
++ >uncertain<
+- `, se muestran $
++ `, showing $
+- 'Ningún artículo coincide con la búsqueda.'
++ 'No article matches the search.'
+- 'No tenía texto suficiente para asignarle un tema.'
++ 'It did not have enough text to assign it a topic.'
+- >dudoso: se parece también a otro tema<
++ >uncertain: it is also similar to another topic<
+- >Este registro no incluye el resumen.<
++ >This record does not include the abstract.<
+- >Abrir el artículo<
++ >Open the article<
+- >Los más parecidos<
++ >Most similar<
+- aria-label="Descargar la figura en PNG"
++ aria-label="Download the figure as PNG"
+- aria-label="Descargar la figura en SVG"
++ aria-label="Download the figure as SVG"
+- 'Nombre del tema'
++ 'Topic name'
+- 'Representativo (0-100)'
++ 'Representative (0-100)'
+- 'Encaje (silueta)'
++ 'Fit (silhouette)'
+- 'Nombre'
++ 'Name'
+- 'Artículos'
++ 'Articles'
+- '% del total'
++ '% of total'
+- 'Solidez (0-1)'
++ 'Solidity (0-1)'
+- 'Términos característicos'
++ 'Characteristic terms'
+- 'Temas'
++ 'Topics'
+- 'Temas por año'
++ 'Topics per year'
+- 'Total'
++ 'Total'
+- >No se ha podido cargar el ejemplo. Si has guardado la página en tu ordenador, descarga también «cistus-ejemplo.csv» y arrástralo aquí.<
++ >The example could not be loaded. If you saved the page on your computer, download “cistus-ejemplo.csv” as well and drag it here.<
+- 'Copiado'
++ 'Copied'
+- 'No se ha podido copiar'
++ 'Could not copy'
+- } temas<
++ } topics<
+- >Del $
++ >From $
+- } % de los artículos<
++ }% of the articles<
+- >Encaje medio $
++ >Mean fit $
+- 'artículo dudoso'
++ 'uncertain article'
+- 'artículos dudosos'
++ 'uncertain articles'

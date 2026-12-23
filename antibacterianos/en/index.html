@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antibacterial activity of natural products · Database</title>
+<meta name="description" content="Open database of minimum inhibitory concentrations of plant extracts and antibacterial natural products, with their producing organism, spectrum and mechanism of action. Every record links to the original study. It can be filtered, plotted and downloaded as CSV.">
+<meta name="claude:search" content="Database of the antibacterial activity of natural products and plant extracts: minimum inhibitory concentration (MIC) in mg/mL against Gram-positive and Gram-negative bacteria, producing organism, spectrum of activity and mechanism of action (cell wall, membrane, protein synthesis, nucleic acids). Data compiled from published peer-reviewed reviews, each row linked to its primary study by DOI. It includes Cistus species, Punica granatum and 68 natural products from actinomycetes, fungi, insects and plants. Downloadable as CSV. Also known as MIC database, antibacterial natural products database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a32'/%3E%3Cg fill='none' stroke='%2376bb9c' stroke-width='1.9'%3E%3Ccircle cx='11' cy='12' r='4.4'/%3E%3Ccircle cx='21' cy='20' r='5.6'/%3E%3C/g%3E%3Ccircle cx='11' cy='12' r='1.7' fill='%23ffa04d'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://f-j-a-m.github.io/antibacterianos/en/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/antibacterianos/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/antibacterianos/en/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/antibacterianos/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f-j-a-m.github.io/antibacterianos/en/">
+<meta property="og:title" content="Antibacterial activity of natural products · Database">
+<meta property="og:description" content="174 minimum inhibitory concentrations and 68 antibacterial natural products with their mechanism of action. Every record links to the original study. It can be filtered, plotted and downloaded as CSV.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-antibacterianos.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Antibacterial activity of natural products · Database">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Dataset",
+   "@id": "https://f-j-a-m.github.io/antibacterianos/en/#dataset",
+   "name": "Antibacterial activity of natural products",
+   "description": "Minimum inhibitory concentrations of plant extracts against pathogenic bacteria, and antibacterial natural products with their producing organism, spectrum and mechanism of action. Compiled from published peer-reviewed reviews; every record keeps the link to its primary study.",
+   "url": "https://f-j-a-m.github.io/antibacterianos/en/",
+   "inLanguage": "en",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "isAccessibleForFree": true,
+   "keywords": ["antibacterial activity", "minimum inhibitory concentration", "natural products", "polyphenols", "Cistus", "antibiotic resistance", "mechanism of action"],
+   "creator": {"@id": "https://f-j-a-m.github.io/#person"},
+   "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/en/antibacterial-activity.csv"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/en/natural-products.csv"}
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Antibacterial activity database",
+   "url": "https://f-j-a-m.github.io/antibacterianos/en/",
+   "description": "Filter, plot and download published data on the antibacterial activity of natural products. Free, no sign-up, and the data never leave the browser.",
+   "inLanguage": "en",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "license": "https://opensource.org/license/mit",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+   "about": {"@id": "https://f-j-a-m.github.io/antibacterianos/en/#dataset"},
+   "author": {
+    "@type": "Person",
+    "@id": "https://f-j-a-m.github.io/#person",
+    "name": "Francisco Javier Álvarez-Martínez",
+    "url": "https://f-j-a-m.github.io/en/",
+    "identifier": "https://orcid.org/0000-0002-5275-1282",
+    "affiliation": {"@type": "Organization", "name": "Institute of Research, Development and Innovation in Healthcare Biotechnology of Elche (IDiBE), Miguel Hernández University"}
+   }
+  }
+ ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eff3ef,#0c1714);--ink:light-dark(#14302a,#e6efe9);--deep:#123a32;--card:light-dark(#fff,#14241f);--line:light-dark(#d3ddd6,#2b423b);--mut:light-dark(#566a63,#9db3a9);--soft:light-dark(#e6ede7,#1d322b);--acc:light-dark(#9a4a14,#f0a366);--btn:light-dark(#123a32,#d6ebe0);--btnT:light-dark(#fff,#0c1714);--peak:#ffa04d;--ok:light-dark(#0a6b2b,#5fcf86);--warn:light-dark(#8a5a00,#ffc65c);--bad:light-dark(#b3261e,#ff8a80);
+ /* series validadas con el comprobador de paleta sobre #fff y #14241f */
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#d9601f,#e76624);--s0:light-dark(#207a59,#76bb9c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,system-ui,sans-serif;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.05;margin:0 0 8px}
+h3{font-size:22px;font-weight:600;line-height:1.2;margin:0}
+p{margin:0}a{color:var(--acc)}
+[hidden]{display:none!important}
+.band{padding-block:clamp(26px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px)}
+.sec{margin-top:clamp(48px,6vw,80px)}
+.sub{color:var(--mut);max-width:72ch;margin-bottom:18px}
+.hint{font-size:14px;color:var(--mut);line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+label.l,.l{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select,textarea,button{font:16px/1.4 Barlow,system-ui,sans-serif;color:inherit}
+input[type=text],input[type=search],input[type=number],select{width:100%;padding:8px 10px;min-height:42px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px;margin:0}
+button,.btn{min-height:42px;padding:8px 16px;border-radius:7px;border:1px solid var(--btn);background:var(--btn);color:var(--btnT);cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover{filter:brightness(1.12)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover{background:var(--soft);filter:none}
+button.sm{min-height:34px;padding:4px 11px;font-size:14.5px}
+button.link{min-height:0;padding:0;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:500;text-align:left;display:inline;font-size:inherit;line-height:inherit}
+button:disabled{opacity:.45;cursor:default;filter:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card);max-width:100%}
+.seg button{border:0;border-radius:0;background:none;color:var(--ink);min-height:40px;padding:6px 13px;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnT)}
+.seg button:focus-visible{outline-offset:-3px}
+.check{display:flex;gap:9px;align-items:center;font-size:15.5px;line-height:1.45;cursor:pointer}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--acc);flex:none}
+summary{cursor:pointer;font-weight:600;padding-block:4px}
+details>summary::marker{color:var(--acc)}
+
+#hero{background:var(--deep);color:#eef6f1;--acc:#ffc08a;--mut:#b5cfc3;--line:#2f5c50;--ink:#eef6f1;--card:#184a40;--soft:#1f5549;--btn:#ffa04d;--btnT:#1b1206;position:relative;overflow:clip}
+#deco{position:absolute;inset:0 0 0 auto;width:min(760px,66vw);height:100%;opacity:.9;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#0006 32%,#000 62%)}
+#deco svg{width:100%;height:100%}
+@media(max-width:900px){#deco{width:100%;opacity:.26}}
+#hero .wrap{position:relative}
+#hero .lang{position:absolute;top:0;right:0;font-size:15px}
+#hero h1{font-size:clamp(42px,6.6vw,82px);line-height:.94;margin:0 0 18px;max-width:15ch;letter-spacing:-.01em}
+#hero .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:50ch;color:#dcebe3}
+#hero .priv{margin-top:20px;font-size:14.5px;color:var(--mut);max-width:80ch}
+.nums{display:grid;gap:12px;margin-top:clamp(26px,3.2vw,40px);grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.nums div{background:#184a40f2;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.nums b{display:block;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:36px;line-height:1;font-weight:700}
+.nums span{font-size:14.5px;color:#dcebe3}
+
+#tool{position:sticky;top:0;z-index:20;background:var(--card);border-block:1px solid var(--line);padding-block:8px}
+#tool .wrap{display:flex;gap:6px 20px;align-items:center;justify-content:space-between}
+#tool nav{display:flex;gap:0 20px;overflow-x:auto;scrollbar-width:none;font-size:16px;font-weight:500}
+#tool nav a{color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:3px solid transparent;white-space:nowrap;flex:none}
+#tool nav a:hover,#tool nav a.on{border-color:var(--acc)}
+#tool .end{display:flex;gap:8px;flex:none}
+
+.note{border-left:4px solid var(--peak);background:var(--card);border-radius:0 8px 8px 0;padding:11px 15px;margin-top:12px}
+.scroll{overflow-x:auto;max-width:100%}
+.tall{max-height:min(66vh,580px);overflow-y:auto;border:1px solid var(--line);border-radius:8px}
+.tall thead th{position:sticky;top:0;background:var(--card);z-index:1;box-shadow:inset 0 -1px var(--line)}
+.tall tbody tr:last-child td{border-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+.sp{font-style:italic}
+.gram{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600;font-size:14px}
+.gram i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card)}
+.gp i{background:var(--s1)}.gn i{background:var(--s2)}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13.5px;color:var(--mut);white-space:nowrap}
+.mine{background:var(--peak);color:#1b1206;border-color:var(--peak);font-weight:600}
+th.srt{cursor:pointer;user-select:none}
+th.srt:hover{color:var(--ink)}
+th.srt::after{content:'';display:inline-block;width:8px;margin-left:5px;opacity:.5}
+th.srt[data-dir=asc]::after{content:'▲';opacity:1}
+th.srt[data-dir=desc]::after{content:'▼';opacity:1}
+.filters{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end;margin-bottom:16px}
+.filters .wide{grid-column:1/-1}
+@media(min-width:720px){.filters .wide{grid-column:span 2}}
+.cnt{font-size:15px;color:var(--mut);margin-bottom:10px}
+.cnt b{color:var(--ink);font-weight:600}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin-bottom:10px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:11px;height:11px;border-radius:50%;flex:none}
+#tip{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.4;pointer-events:none;box-shadow:0 6px 22px #0003;max-width:290px}
+.axl{font-size:13px;fill:var(--mut)}
+.grd{stroke:var(--line);stroke-width:1}
+.dot{stroke:var(--card);stroke-width:2}
+footer{font-size:14.5px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.pills button{min-height:32px;padding:3px 11px;font-size:14.5px;background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+.pills button[aria-pressed=true]{background:var(--btn);color:var(--btnT);border-color:var(--btn)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:0;white-space:pre-wrap;word-break:break-word}
+@media print{#tool,#deco,.filters,.pills,button{display:none!important}}
+</style>
+</head>
+<body>
+<section id="hero" class="band">
+ <div id="deco" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#2f6b5c" stroke-width="1.4"><circle cx="300" cy="90" r="46"/><circle cx="300" cy="90" r="30"/><circle cx="240" cy="180" r="62"/><circle cx="240" cy="180" r="40"/><circle cx="350" cy="215" r="34"/><circle cx="180" cy="70" r="26"/></g><g fill="#76bb9c" opacity=".5"><circle cx="300" cy="90" r="4"/><circle cx="240" cy="180" r="4"/><circle cx="350" cy="215" r="4"/><circle cx="180" cy="70" r="4"/></g><g fill="#ffa04d" opacity=".75"><circle cx="286" cy="104" r="2.6"/><circle cx="256" cy="166" r="2.6"/><circle cx="228" cy="196" r="2.6"/><circle cx="338" cy="203" r="2.6"/></g></svg></div>
+ <div class="wrap">
+  <p class="lang"><a href="https://f-j-a-m.github.io/en/">← Home</a> · <a href="../" hreflang="es" lang="es">Español</a></p>
+  <h1>Antibacterial activity of natural products</h1>
+  <p class="lead">Minimum inhibitory concentrations of plant extracts and antibacterial natural products with their mechanism of action, collected from published articles. Every record keeps the link to the study that measured it.</p>
+  <div class="nums">
+   <div><b id="nMed">—</b><span>activity measurements</span></div>
+   <div><b id="nBac">—</b><span>bacterial species</span></div>
+   <div><b id="nOrg">—</b><span>plants studied</span></div>
+   <div><b id="nPro">—</b><span>natural products</span></div>
+   <div><b id="nRef">—</b><span>primary studies</span></div>
+  </div>
+  <p class="priv">The data are inside this page: they are filtered and plotted in your browser, with no server and no sign-up. You can save the file and keep using it offline.</p>
+ </div>
+</section>
+
+<div id="tool">
+ <div class="wrap">
+  <nav id="nav" aria-label="Sections">
+   <a href="#medidas">Measurements</a>
+   <a href="#figuras">Figures</a>
+   <a href="#productos">Products</a>
+   <a href="#descargas">Downloads</a>
+   <a href="#citar">Cite</a>
+  </nav>
+  <div class="end"><button class="ghost sm" id="tema" type="button" aria-label="Switch between light and dark">Theme</button></div>
+ </div>
+</div>
+
+<section class="band"><div class="wrap">
+
+<div id="medidas" style="scroll-margin-top:72px">
+<h2>Activity measurements</h2>
+<p class="sub">Each row is a published minimum inhibitory concentration: an extract, a bacterium and a value. Click a header to sort, and the source to go to the article.</p>
+
+<div class="card">
+ <div class="filters">
+  <div class="wide"><label class="l" for="q">Search</label><input type="search" id="q" placeholder="plant, bacterium, solvent…" autocomplete="off"></div>
+  <div><label class="l" for="fOrg">Plant</label><select id="fOrg"></select></div>
+  <div><label class="l" for="fBac">Bacterium</label><select id="fBac"></select></div>
+  <div><label class="l" for="fPrep">Preparation</label><select id="fPrep"></select></div>
+  <div><label class="l" for="fParte">Part used</label><select id="fParte"></select></div>
+  <div>
+   <span class="l" id="lGram">Gram stain</span>
+   <div class="seg" role="group" aria-labelledby="lGram">
+    <button type="button" data-gram="" aria-pressed="true">All</button>
+    <button type="button" data-gram="+" aria-pressed="false">Gram +</button>
+    <button type="button" data-gram="-" aria-pressed="false">Gram −</button>
+   </div>
+  </div>
+  <div>
+   <span class="l" id="lMed">Measurement</span>
+   <div class="seg" role="group" aria-labelledby="lMed">
+    <button type="button" data-med="" aria-pressed="true">All</button>
+    <button type="button" data-med="MIC" aria-pressed="false">MIC</button>
+    <button type="button" data-med="MIC50" aria-pressed="false">MIC<sub>50</sub></button>
+   </div>
+  </div>
+  <div class="wide">
+   <label class="l" for="fMax">Maximum value: <b id="fMaxV">no limit</b></label>
+   <input type="range" id="fMax" min="0" max="100" step="1" value="100">
+  </div>
+  <div class="wide row" style="justify-content:space-between">
+   <label class="check"><input type="checkbox" id="fMio"> Only data measured in my own studies</label>
+   <button class="ghost sm" type="button" id="reset">Clear the filters</button>
+  </div>
+ </div>
+ <p class="cnt" id="cnt" role="status">—</p>
+ <div class="scroll tall"><table id="tbl">
+  <thead><tr>
+   <th class="srt" data-k="org" scope="col">Plant</th>
+   <th class="srt" data-k="parte" scope="col">Part</th>
+   <th class="srt" data-k="prep" scope="col">Preparation</th>
+   <th class="srt" data-k="bac" scope="col">Bacterium</th>
+   <th scope="col">Gram</th>
+   <th class="srt n" data-k="val" scope="col">Value (mg/mL)</th>
+   <th class="srt" data-k="medida" scope="col">Measurement</th>
+   <th scope="col">Source</th>
+  </tr></thead>
+  <tbody></tbody>
+ </table></div>
+ <p class="hint" id="mas" style="margin-top:12px"></p>
+</div>
+
+<div class="note" style="margin-top:18px"><p><b>Values from different studies are not directly comparable.</b> The method (microdilution or diffusion), the inoculum, the solvent, the plant part and the way the extract was prepared all differ. Use them to see orders of magnitude and to find the original work, not to build a ranking.</p></div>
+</div>
+
+<div id="figuras" class="sec" style="scroll-margin-top:72px">
+<h2>Figures</h2>
+<p class="sub">They are drawn with the rows left after filtering, so they change as the filters change. You can download them as SVG for a paper.</p>
+
+<div class="card">
+ <h3>Spread of the values by bacterium</h3>
+ <p class="hint" style="margin:6px 0 14px">Each point is one measurement. The scale is logarithmic because the values run from thousandths to tens of mg/mL. The vertical line marks the median of each bacterium.</p>
+ <div class="leg"><span><i style="background:var(--s1)"></i>Gram positive</span><span><i style="background:var(--s2)"></i>Gram negative</span></div>
+ <div class="chart" id="cStrip"></div>
+ <p class="row" style="margin-top:12px"><button class="ghost sm" type="button" data-svg="cStrip" data-name="mic-by-bacterium">Download as SVG</button></p>
+</div>
+
+<div class="two" style="margin-top:16px">
+ <div class="card">
+  <h3>Measurements per plant</h3>
+  <p class="hint" style="margin:6px 0 14px">How many measurements there are for each species in the current selection.</p>
+  <div class="chart" id="cOrg"></div>
+  <p class="row" style="margin-top:12px"><button class="ghost sm" type="button" data-svg="cOrg" data-name="measurements-by-plant">Download as SVG</button></p>
+ </div>
+ <div class="card">
+  <h3>Measurements per preparation</h3>
+  <p class="hint" style="margin:6px 0 14px">What the extract was made with. The solvent determines which compounds are recovered and therefore the activity.</p>
+  <div class="chart" id="cPrep"></div>
+  <p class="row" style="margin-top:12px"><button class="ghost sm" type="button" data-svg="cPrep" data-name="measurements-by-preparation">Download as SVG</button></p>
+ </div>
+</div>
+</div>
+
+<div id="productos" class="sec" style="scroll-margin-top:72px">
+<h2>Natural products and mechanisms</h2>
+<p class="sub">Antibacterials of natural origin, with the organism that produces them, their spectrum and the target they act on. The texts come from the published table.</p>
+
+<div class="card">
+ <div class="filters">
+  <div class="wide"><label class="l" for="q2">Search</label><input type="search" id="q2" placeholder="product, organism, mechanism…" autocomplete="off"></div>
+  <div><label class="l" for="fTipo">Type of producer</label><select id="fTipo"></select></div>
+  <div><label class="l" for="fUso">Use</label><select id="fUso"></select></div>
+  <div class="wide">
+   <span class="l" id="lDiana">Target</span>
+   <div class="pills" role="group" aria-labelledby="lDiana" id="pDiana"></div>
+  </div>
+ </div>
+ <p class="cnt" id="cnt2" role="status">—</p>
+ <div class="scroll tall"><table id="tbl2">
+  <thead><tr>
+   <th class="srt" data-k="prod" scope="col">Product</th>
+   <th class="srt" data-k="org" scope="col">Produced by</th>
+   <th class="srt" data-k="tipo" scope="col">Type</th>
+   <th scope="col">Spectrum</th>
+   <th scope="col">Mechanism</th>
+   <th class="srt" data-k="uso" scope="col">Use</th>
+   <th scope="col">Source</th>
+  </tr></thead>
+  <tbody></tbody>
+ </table></div>
+</div>
+</div>
+
+<div id="descargas" class="sec" style="scroll-margin-top:72px">
+<h2>Downloads</h2>
+<p class="sub">As comma-separated CSV, with a point as the decimal mark. The references come as BibTeX, ready for a reference manager.</p>
+<div class="two">
+ <div class="card">
+  <h3>Data</h3>
+  <p class="hint" style="margin:6px 0 14px">The filtered table or the full table, with the reference of each row.</p>
+  <p class="row">
+   <button type="button" id="dCsv1">Filtered measurements</button>
+   <button class="ghost" type="button" id="dCsv1All">All measurements</button>
+   <button class="ghost" type="button" id="dCsv2">Natural products</button>
+  </p>
+  <p class="hint" style="margin-top:12px">Both full tables are also available as fixed files, to link to or read from a program: <a href="antibacterial-activity.csv">antibacterial-activity.csv</a> and <a href="natural-products.csv">natural-products.csv</a>.</p>
+ </div>
+ <div class="card">
+  <h3>References</h3>
+  <p class="hint" style="margin:6px 0 14px">The primary studies the data come from, with their DOI where available.</p>
+  <p class="row">
+   <button type="button" id="dBib">BibTeX of the sources</button>
+   <button class="ghost" type="button" id="dRis">RIS of the sources</button>
+  </p>
+ </div>
+</div>
+</div>
+
+<div id="citar" class="sec" style="scroll-margin-top:72px">
+<h2>Where the data come from</h2>
+<p class="sub">Nothing is invented or estimated: every row was transcribed from a published table and keeps the link to whoever measured it.</p>
+<div class="card">
+ <h3>Sources of the compilation</h3>
+ <div class="scroll" style="margin-top:12px"><table id="tblF">
+  <thead><tr><th scope="col">Compiled from</th><th scope="col">What it contributes</th><th class="n" scope="col">Rows</th><th scope="col">License</th></tr></thead>
+  <tbody></tbody>
+ </table></div>
+ <p class="hint" style="margin-top:14px">The three sources were published open access under a Creative Commons Attribution license (CC BY 4.0), which allows their tables to be reused with credit to the original. The data compiled here are offered under that same license; the code of the page, under the MIT license.</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+ <h3>How to cite this database</h3>
+ <p style="margin:10px 0 14px" id="citaT">—</p>
+ <p class="row"><button type="button" id="citaCopy">Copy citation</button><button class="ghost" type="button" id="citarB">BibTeX</button><button class="ghost" type="button" id="citarR">RIS</button></p>
+ <p class="hint" style="margin-top:12px">Also cite the primary study of the particular record you use: that is who made the measurement.</p>
+</div>
+
+<div class="card" style="margin-top:16px">
+ <h3>What it is not</h3>
+ <ul class="hint" style="margin:10px 0 0;padding-left:20px;line-height:1.6">
+  <li>It is not a systematic review: it collects the tables of three specific articles, not the whole literature.</li>
+  <li>It does not standardize the methods. Two values for the same bacterium may come from different protocols.</li>
+  <li>Extracts are not pure compounds: the activity depends on the composition, which changes with harvesting, drying and extraction.</li>
+  <li>Measurements marked as MIC<sub>50</sub> are the concentration that inhibits 50% of the isolates tested, not that of a single isolate.</li>
+ </ul>
+</div>
+<footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>; data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. This page is a single file you can save, inspect and modify.</footer>
+</div>
+
+</div></section>
+<div id="tip" hidden></div>
+<script type="application/json" id="datos">
+{"refs":[{"n":31,"doi":null,"autor":"Rebaya","anio":"2016","titulo":"Antibacterial and antifungal activities of ethanol extracts of halimium halimifolium, cistus salviifolius and cistus monspeliensis","revista":"Int. J. Pharm. Clin. Res."},{"n":32,"doi":null,"autor":"Bayoub","anio":"2010","titulo":"Antibacterial activities of the crude ethanol extracts of medicinal plants against listeria monocytogenes and some other pathogenic strains","revista":"Afr. J. Biotechnol."},{"n":33,"doi":"10.1155/2019/1803102","autor":"Zeouk","anio":"2019","titulo":"Antistaphylococcal activity and phytochemical analysis of crude extracts of five medicinal plants used in the center of morocco against dermatitis","revista":"Int. J. Microbiol."},{"n":34,"doi":"10.1038/s41598-020-80003-y","autor":"Micol","anio":"2021","titulo":"The antimicrobial capacity of cistus salviifolius and punica granatum plant extracts against clinical pathogens is related to their polyphenolic composition","revista":"Sci. Rep."},{"n":35,"doi":"10.1016/j.phymed.2021.153626","autor":"Micol","anio":"2021","titulo":"Antibacterial plant compounds, extracts and essential oils: An updated review on their effects and putative mechanisms of action","revista":"Phytomedicine"},{"n":36,"doi":"10.1016/j.fct.2013.01.006","autor":"Micol","anio":"2013","titulo":"Correlation between the antibacterial activity and the composition of extracts derived from various spanish cistus species","revista":"Food Chem. Toxicol"},{"n":37,"doi":"10.2174/2215083806999200622142149","autor":"Khadir","anio":"2021","titulo":"Chemical screening and biological activities of extracts from cistus munbyi pomel","revista":"Curr. Tradit. Med."},{"n":38,"doi":"10.3389/fmed.2020.00006","autor":"Feng","anio":"2020","titulo":"Evaluation of natural and botanical medicines for activity against growing and non-growing forms of b. Burgdorferi","revista":"Front. Med."},{"n":39,"doi":null,"autor":"Mastino","anio":"2018","titulo":"Analysis and potential antimicrobial activity of phenolic compounds in the extracts of cistus creticus subspecies from sardinia","revista":"Nat. Prod. J."},{"n":40,"doi":"10.1371/journal.pone.0207574","autor":"Gupta","anio":"2018","titulo":"Mediterranean herb extracts inhibit microbial growth of representative oral microorganisms and biofilm formation of streptococcus mutans","revista":""},{"n":41,"doi":null,"autor":"Kunduhoglu","anio":"2011","titulo":"Antimicrobial screening of some medicinal plants collected from eskisehir, turkey","revista":"Fresenius Environ. Bull."},{"n":42,"doi":"10.1016/j.jep.2005.08.062","autor":"Bouamama","anio":"2006","titulo":"Antimicrobial activities of the leaf extracts of two moroccan cistus l. Species","revista":"J. Ethnopharmacol."},{"n":43,"doi":"10.1080/13880200701215406","autor":"Sassi","anio":"2008","titulo":"Investigation of some medicinal plants from tunisia for antimicrobial activities","revista":"Pharm. Biol."},{"n":44,"doi":"10.5530/pj.2018.3.83","autor":"Bereksi","anio":"2018","titulo":"Evaluation of antibacterial activity of some medicinal plants extracts commonly used in algerian traditional medicine against some pathogenic bacteria","revista":"Pharmacogn. J."},{"n":45,"doi":"10.1016/S0378-8741(98)00219-0","autor":"Shibata","anio":"1999","titulo":"Screening of turkish anti-ulcerogenic folk remedies for anti-helicobacter pylori activity","revista":"J. Ethnopharmacol."},{"n":0,"doi":"10.1038/s41598-020-80003-y","autor":"Álvarez-Martínez","anio":"2021","titulo":"The antimicrobial capacity of Cistus salviifolius and Punica granatum plant extracts against clinical pathogens is related to their polyphenolic composition","revista":"Scientific Reports"},{"n":95,"doi":"10.1111/mmi.13837","autor":"Mak","anio":"2017","titulo":"Actinorhodin is a redox-active antibiotic with a complex mode of action against gram-positive cells","revista":"Mol. Microbiol."},{"n":96,"doi":"10.1038/s41467-018-05821-1","autor":"Lin","anio":"2018","titulo":"Total synthesis and antimicrobial evaluation of natural albomycins against clinical pathogens","revista":"Nat. Commun."},{"n":97,"doi":"10.1016/j.ijmm.2007.03.002","autor":"Pramanik","anio":"2007","titulo":"Albomycin is an effective antibiotic, as exemplified with Yersinia enterocolitica and Streptococcus pneumoniae","revista":"Int. J. Med. Microbiol."},{"n":98,"doi":"10.1038/srep31757","autor":"Singh","anio":"2016","titulo":"Solid-state nmr characterization of amphomycin effects on peptidoglycan and wall teichoic acid biosyntheses in Staphylococcus aureus","revista":"Sci. Rep."},{"n":99,"doi":"10.1016/j.diagmicrobio.2017.03.006","autor":"Kang","anio":"2017","titulo":"Invitro apramycin activity against multidrug-resistant Acinetobacter baumannii and Pseudomonas aeruginosa","revista":"Diagn. Microbiol. Infect. Dis."},{"n":100,"doi":"10.1016/j.bmcl.2013.08.026","autor":"Liu","anio":"2013","titulo":"Efforts toward broadening the spectrum of arylomycin antibiotic activity","revista":"Bioorg. Med. Chem. Lett."},{"n":59,"doi":"10.1038/nature13445","autor":"King","anio":"2014","titulo":"Aspergillomarasmine a overcomes metallo-beta-lactamase antibiotic resistance","revista":"Nature"},{"n":101,"doi":"10.1007/s00203-017-1376-z","autor":"Zhong","anio":"2017","titulo":"Identification of two regulatory genes involved in carbomycin biosynthesis in streptomyces thermotolerans","revista":"Arch. Microbiol."},{"n":41,"doi":"10.1371/journal.pone.0003217","autor":"Wang","anio":"2008","titulo":"Snake cathelicidin from Bungarus fasciatus is a potent peptide antibiotics","revista":""},{"n":42,"doi":"10.1371/journal.pone.0080199","autor":"Samy","anio":"2014","titulo":"Wound healing activity and mechanisms of action of an antibacterial protein from the venom of the eastern diamondback rattlesnake (Crotalus adamanteus)","revista":""},{"n":102,"doi":"10.1128/AAC.00686-17","autor":"Zheng","anio":"2017","titulo":"Synergistic efficacy of aedes aegypti antimicrobial peptide cecropin a2 and tetracycline against Pseudomonas aeruginosa","revista":"Antimicrob. Agents"},{"n":103,"doi":"10.1016/S0025-6196(12)61731-5","autor":"Gustaferro","anio":"1991","titulo":"Cephalosporin antimicrobial agents and related compounds","revista":"Mayo Clin. Proc."},{"n":104,"doi":"10.1007/s12010-013-0502-x","autor":"Brites","anio":"2013","titulo":"Kinetic study on cephamycin c degradation","revista":"Appl. Biochem. Biotechnol."},{"n":105,"doi":"10.1016/j.femsre.2004.04.001","autor":"Schwarz","anio":"2004","titulo":"Molecular basis of bacterial resistance to chloramphenicol and florfenicol","revista":"FEMS Microbiol. Rev."},{"n":106,"doi":"10.1111/j.1574-6976.2003.tb00628.x","autor":"Allen","anio":"2003","titulo":"Mechanism of action of oritavancin and related glycopeptide antibiotics","revista":"FEMS Microbiol. Rev."},{"n":107,"doi":"10.1016/j.neulet.2017.08.013","autor":"Hakami","anio":"2017","titulo":"Beta-lactamase inhibitor, clavulanic acid, attenuates ethanol intake and increases glial glutamate transporters expression in alcohol preferring rats","revista":"Neurosci. Lett."},{"n":108,"doi":"10.1016/S1074-5521(03)00051-6","autor":"Gust","anio":"2003","titulo":"Clorobiocin biosynthesis in streptomyces","revista":"Chem. Biol."},{"n":109,"doi":"10.1128/AAC.37.1.46","autor":"Samuels","anio":"1993","titulo":"Coumermycin a1 inhibits growth and induces relaxation of supercoiled plasmids in borrelia burgdorferi, the lyme disease agent","revista":"Antimicrob. Agents Chemother."},{"n":110,"doi":"10.1128/am.18.5.869-873.1969","autor":"Fedorko","anio":"1969","titulo":"In vitro activity of coumermycin a","revista":"Appl. Microbiol."},{"n":111,"doi":"10.1016/S0213-005X(17)30029-0","autor":"Cercenado","anio":"2017","titulo":"Espectro antimicrobiano de dalbavancina. Mecanismo de acción y actividad in vitro frente a microorganismos gram positivos","revista":"Enferm. Infecc. Y Microbiol. Clín."},{"n":112,"doi":"10.1093/jac/dkx349","autor":"Heidary","anio":"2018","titulo":"Daptomycin","revista":"J. Antimicrob. Chemother."},{"n":81,"doi":"10.1292/jvms.16-0198","autor":"Bai","anio":"2016","titulo":"Antimicrobial activity of tea catechin against canine oral bacteria and the functional mechanisms","revista":"J. Vet. Med. Sci."},{"n":113,"doi":"10.1155/2017/5615647","autor":"Chu","anio":"2017","titulo":"Green tea extracts epigallocatechin-3-gallate for different treatments","revista":"BioMed Res. Int."},{"n":114,"doi":"10.1111/lam.12378","autor":"Li","anio":"2015","titulo":"New erythromycin derivatives enhance beta-lactam antibiotics against methicillin-resistant Staphylococcus aureus","revista":"Lett. Appl. Microbiol."},{"n":115,"doi":"10.1128/CMR.00068-15","autor":"Falagas","anio":"2016","titulo":"Fosfomycin","revista":"Clin. Microbiol. Rev."},{"n":116,"doi":"10.1080/10408347.2015.1084225","autor":"Curbete","anio":"2016","titulo":"A critical review of the properties of fusidic acid and analytical methods for its determination","revista":"Crit. Rev. Anal. Chem."},{"n":117,"doi":"10.1177/0897190014546836","autor":"Wargo","anio":"2014","titulo":"Aminoglycoside-induced nephrotoxicity","revista":"J. Pharm. Pr."},{"n":118,"doi":"10.1128/mBio.00802-18","autor":"Wenzel","anio":"2018","titulo":"The multifaceted antibacterial mechanisms of the pioneering peptide antibiotics tyrocidine and gramicidin s","revista":"mBio"},{"n":119,"doi":"10.1074/jbc.M115.642645","autor":"Wei","anio":"2015","titulo":"Identification and characterization of the first cathelicidin from sea snakes with potent antimicrobial and anti-inflammatory activity and special mechanism","revista":"J. Biol. Chem."},{"n":120,"doi":"10.1111/j.1432-1033.1980.tb06044.x","autor":"Guerrero","anio":"1980","titulo":"Hygromycin a, a novel inhibitor of ribosomal peptidyltransferase","revista":"Eur. J. Biochem."},{"n":121,"doi":"10.1016/j.ijantimicag.2017.05.020","autor":"Arsic","anio":"2018","titulo":"16-membered macrolide antibiotics: A review","revista":"Int. J. Antimicrob. Agents"},{"n":122,"doi":"10.1186/s12866-016-0696-5","autor":"Hoerr","anio":"2016","titulo":"Characterization and prediction of the mechanism of action of antibiotics through nmr metabolomics","revista":""},{"n":123,"doi":"10.7164/antibiotics.46.1175","autor":"Beretta","anio":"1993","titulo":"Novel producer of the antibiotic kirromycin belonging to the genus actinoplanes","revista":"J. Antibiot."},{"n":124,"doi":"10.1073/pnas.71.12.4910","autor":"Wolf","anio":"1974","titulo":"Kirromycin, an inhibitor of protein biosynthesis that acts on elongation factor tu","revista":"Proc. Natl. Acad. Sci. USA"},{"n":125,"doi":"10.1007/s00253-003-1545-7","autor":"Spizek","anio":"2004","titulo":"Lincomycin, clindamycin and their applications","revista":"Appl. Microbiol. Biotechnol."},{"n":126,"doi":"10.1093/jac/dkn269","autor":"Kurabachew","anio":"2008","titulo":"Lipiarmycin targets rna polymerase and has good activity against multidrug-resistant strains of mycobacterium tuberculosis","revista":"J. Antimicrob. Chemother."},{"n":39,"doi":"10.1007/s00253-019-09698-y","autor":"Memariani","anio":"2019","titulo":"Melittin: From honeybees to superbugs","revista":"Appl. Microbiol. Biotechnol."},{"n":60,"doi":"10.1371/annotation/7efd3085-dd48-4210-9b7a-9ddb1acaa608","autor":"Ymele-Leki","anio":"2012","titulo":"A high-throughput screen identifies a new natural product with broad-spectrum antibacterial activity","revista":""},{"n":127,"doi":"10.1021/cb4006744","autor":"Rebets","anio":"2014","titulo":"Moenomycin resistance mutations in Staphylococcus aureus reduce peptidoglycan chain length and cause aberrant cell division","revista":"ACS Chem. Biol."},{"n":79,"doi":"10.2174/0929867323666160106150821","autor":"Caselli","anio":"2016","titulo":"Morin: A promising natural drug","revista":"Curr. Med. Chem."},{"n":128,"doi":"10.1128/AAC.00542-08","autor":"Dai","anio":"2008","titulo":"Mucroporin, the first cationic host defense peptide from the venom of Lychas mucronatus","revista":"Antimicrob. Agents Chemother."},{"n":129,"doi":"10.1128/AAC.02083-15","autor":"Blanchard","anio":"2016","titulo":"Neomycin sulfate improves the antimicrobial activity of mupirocin-based antibacterial ointments","revista":"Antimicrob. Agents Chemother."},{"n":49,"doi":"10.1021/cb4004095","autor":"Maffioli","anio":"2013","titulo":"Orthoformimycin, a selective inhibitor of bacterial translation elongation from streptomyces containing an unusual orthoformate","revista":"ACS Chem. Biol."},{"n":130,"doi":"10.1016/j.envpol.2016.10.021","autor":"Leal","anio":"2017","titulo":"Antibacterial activity of oxytetracycline photoproducts in marine aquaculture’s water","revista":"Environ. Pollut."},{"n":131,"doi":"10.4065/74.3.290","autor":"Wright","anio":"1999","titulo":"The penicillins","revista":"Mayo Clin. Proc."},{"n":132,"doi":"10.1101/cshperspect.a027110","autor":"Paukner","anio":"2017","titulo":"Pleuromutilins: Potent drugs for resistant bugs-mode of action and resistance","revista":"Cold Spring Harb. Perspect. Med."},{"n":133,"doi":"10.1101/cshperspect.a025288","autor":"Trimble","anio":"2016","titulo":"Polymyxin: Alternative mechanisms of action and resistance","revista":"Cold Spring Harb. Perspect. Med."},{"n":134,"doi":"10.1093/jac/dku167","autor":"Cooper","anio":"2014","titulo":"Pristinamycin: Old drug, new tricks?","revista":"J. Antimicrob. Chemother."},{"n":80,"doi":"10.1002/ptr.5296","autor":"Marti","anio":"2015","titulo":"The promiscuous and synergic molecular interaction of polyphenols in bactericidal activity: An opportunity to improve the performance of antibiotics?","revista":"Phytother. Res."},{"n":84,"doi":"10.1089/fpd.2016.2226","autor":"Xu","anio":"2017","titulo":"Antimicrobial activity of punicalagin against Staphylococcus aureus and its effect on biofilm formation","revista":"Foodborne Pathog. Dis."},{"n":135,"doi":"10.4315/0362-028X.JFP-17-214","autor":"Wang","anio":"2018","titulo":"Bacteriostatic effect of quercetin as an antibiotic alternative in vivo and its antibacterial mechanism in vitro","revista":"J. Food. Prot."},{"n":136,"doi":null,"autor":"Gonzalez","anio":"2017","titulo":"Production of ramoplanin and ramoplanin analogs by actinomycetes","revista":"Front. Microbiol."},{"n":75,"doi":"10.1016/j.biopha.2017.09.084","autor":"Bostanghadiri","anio":"2017","titulo":"Comprehensive review on the antimicrobial potency of the plant polyphenol resveratrol","revista":"Biomed. Pharm."},{"n":137,"doi":"10.1021/cr030112j","autor":"Floss","anio":"2005","titulo":"Rifamycins mode of action, resistance, and biosynthesis","revista":"Chem. Rev."},{"n":138,"doi":"10.1107/S0907444909018344","autor":"Nahoum","anio":"2009","titulo":"Structure of ristocetin a in complex with a bacterial cell-wall mimetic","revista":"Acta Cryst. D Biol. Cryst."},{"n":37,"doi":"10.1016/j.peptides.2015.03.001","autor":"Bilikova","anio":"2015","titulo":"Structure and antimicrobial activity relationship of royalisin, an antimicrobial peptide from royal jelly of Apis mellifera","revista":"Peptides"},{"n":139,"doi":"10.1007/s00253-015-7060-9","autor":"Sweeney","anio":"2016","titulo":"Exploiting the genome sequence of streptomyces nodosus for enhanced antibiotic production","revista":"Appl. Microbiol. Biotechnol."},{"n":140,"doi":"10.1016/j.dci.2018.06.011","autor":"Yang","anio":"2018","titulo":"Antimicrobial activities of a proline-rich proprotein from Spodoptera litura","revista":"Dev. Comp. Immunol."},{"n":141,"doi":"10.1016/S0025-7125(16)31450-X","autor":"Holloway","anio":"1982","titulo":"Spectinomyein","revista":"Med. Clin. N. Am."},{"n":142,"doi":"10.1093/jac/42.5.572","autor":"Rubinstein","anio":"1998","titulo":"Spiramycin renaissance","revista":"J. Antimicrob. Chemother."},{"n":143,"doi":"10.12688/f1000research.12777.1","autor":"Webb","anio":"2017","titulo":"Illustrative examples of probable transfer of resistance determinants from food animals to humans: Streptothricins, glycopeptides, and colistin","revista":"F1000Research"},{"n":144,"doi":"10.1093/jac/dkx289","autor":"Johnson","anio":"2017","titulo":"Pharmacodynamics of teicoplanin against mrsa","revista":"J. Antimicrob. Chemother."},{"n":55,"doi":"10.1038/nature14098","autor":"Ling","anio":"2015","titulo":"A new antibiotic kills pathogens without detectable resistance","revista":"Nature"},{"n":145,"doi":"10.1515/hsz-2013-0292","autor":"Nguyen","anio":"2014","titulo":"Tetracycline antibiotics and resistance mechanisms","revista":"Biol. Chem."},{"n":146,"doi":"10.1128/AAC.00296-11","autor":"Endimiani","anio":"2011","titulo":"Carbapenems: Past, present, and future","revista":"Antimicrob. Agents Chemother."},{"n":147,"doi":"10.1002/anie.201205576","autor":"Nicolaou","anio":"2012","titulo":"How thiostrepton was made in the laboratory","revista":"Angew. Chem. Int. Ed. Engl."},{"n":148,"doi":"10.1517/14656566.2012.656090","autor":"Bothra","anio":"2012","titulo":"Tobramycin for the treatment of bacterial pneumonia in children","revista":"Expert Opin. Pharm."},{"n":149,"doi":"10.1038/s41429-019-0200-1","autor":"Yamamoto","anio":"2019","titulo":"Tunicamycin: Chemical synthesis and biosynthesis","revista":"J. Antibiot."},{"n":150,"doi":"10.1186/s12917-018-1645-3","autor":"Huang","anio":"2018","titulo":"Pharmacokinetic-pharmacodynamic modeling of tylosin against Streptococcus suis in pigs","revista":""},{"n":45,"doi":null,"autor":"Bruniera","anio":"2015","titulo":"The use of vancomycin with its therapeutic and adverse effects: A review","revista":"Eur. Rev. Med. Pharm. Sci."},{"n":44,"doi":"10.1016/j.toxicon.2010.10.008","autor":"Balderas","anio":"2011","titulo":"Vejovine, a new antibiotic from the scorpion venom of vaejovis mexicanus","revista":"Toxicon"},{"n":151,"doi":"10.1073/pnas.1517541113","autor":"Holm","anio":"2016","titulo":"Molecular mechanism of viomycin inhibition of peptide elongation in bacteria","revista":"Proc. Natl. Acad. Sci. USA"},{"n":152,"doi":"10.1007/s11274-016-2026-3","autor":"Bischoff","anio":"2016","titulo":"Fate of virginiamycin through the fuel ethanol production process","revista":"World J. Microbiol. Biotechnol."}],"act":[{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Escherichia coli","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Escherichia coli","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Listeria monocytogenes","cepa":"","gram":"+","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Listeria monocytogenes","cepa":"","gram":"+","val":1.562,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Listeria monocytogenes","cepa":"","gram":"+","val":0.515,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.562,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Salmonella Typhimurium","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Salmonella Typhimurium","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[1]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":4.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[2]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":8.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[2]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus epidermidis","cepa":"","gram":"+","val":8.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[2]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Staphylococcus aureus","cepa":"MRSA (clinical)","gram":"+","val":0.0512,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":true,"r":[3,4]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Staphylococcus aureus","cepa":"MSSA (clinical)","gram":"+","val":0.0807,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":true,"r":[3,4]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Escherichia coli","cepa":"","gram":"-","val":0.221,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.05,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":0.245,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus salviifolius L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.0045,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Bacillus cereus","cepa":"ATCC 11778","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Bacillus subtilis","cepa":"ATCC 6633","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Escherichia coli","cepa":"ATCC 25922","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Klebsiella pneumoniae","cepa":"ATCC 70603","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Klebsiella pneumoniae","cepa":"","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Pseudomonas aeruginosa","cepa":"ATCC 27835","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Staphylococcus aureus","cepa":"ATCC 25923","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"hexane","bac":"Salmonella Montevideo","cepa":"ATCC 3581","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Bacillus cereus","cepa":"ATCC 11778","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Bacillus subtilis","cepa":"ATCC 6633","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Escherichia coli","cepa":"ATCC 25922","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Klebsiella pneumoniae","cepa":"","gram":"-","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Klebsiella pneumoniae","cepa":"ATCC 70603","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Pseudomonas aeruginosa","cepa":"ATCC 27835","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Staphylococcus aureus","cepa":"ATCC 25923","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"chloroform","bac":"Salmonella Montevideo","cepa":"ATCC 3581","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Bacillus cereus","cepa":"ATCC 11778","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Bacillus subtilis","cepa":"ATCC 6633","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Escherichia coli","cepa":"ATCC 25922","gram":"-","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Klebsiella pneumoniae","cepa":"ATCC 70603","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Pseudomonas aeruginosa","cepa":"ATCC 27835","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Staphylococcus aureus","cepa":"ATCC 25923","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"acetone","bac":"Salmonella Montevideo","cepa":"ATCC 3581","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Bacillus cereus","cepa":"ATCC 11778","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Bacillus subtilis","cepa":"ATCC 6633","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Escherichia coli","cepa":"ATCC 25922","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Klebsiella pneumoniae","cepa":"ATCC 70603","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Pseudomonas aeruginosa","cepa":"ATCC 27835","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"ethanol","bac":"Salmonella Montevideo","cepa":"ATCC 3581","gram":"-","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Klebsiella pneumoniae","cepa":"","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Proteus mirabilis","cepa":"","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Proteus mirabilis","cepa":"ATCC 35659","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Staphylococcus aureus","cepa":"ATCC 25923","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus munbyi Pomel","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Staphylococcus aureus","cepa":"ATCC 29213","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[6]},{"org":"Cistus ×incanus L.","tipo":"plant","parte":"aerial parts","prep":"hydroalcoholic (45% ethanol)","bac":"Borrelia burgdorferi","cepa":"","gram":"-","val":null,"op":"=","u":"mg/mL","medida":"MIC","nota":"0.25-0.5%","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[7]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"butanol","bac":"Escherichia coli","cepa":"ATCC 8739","gram":"-","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"butanol","bac":"Staphylococcus aureus","cepa":"ATCC 6538","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"ethyl acetate","bac":"Escherichia coli","cepa":"ATCC 8739","gram":"-","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"ethyl acetate","bac":"Staphylococcus aureus","cepa":"ATCC 6538","gram":"+","val":2.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Enterococcus faecalis","cepa":"ATCC 29212","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Fusobacterium nucleatum","cepa":"ATCC 25586","gram":"-","val":0.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Parvimonas micra","cepa":"ATCC 23195","gram":"+","val":0.08,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Porphyromonas gingivalis","cepa":"W381","gram":"-","val":0.08,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Prevotella intermedia","cepa":"MSP 34","gram":"-","val":0.3,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Staphylococcus aureus","cepa":"ATCC 25923","gram":"+","val":0.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Streptococcus mutans","cepa":"DSM 20523","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Streptococcus oralis","cepa":"ATCC 35037","gram":"+","val":0.3,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"methanol","bac":"Streptococcus sobrinus","cepa":"DSM 20381","gram":"+","val":5.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[9]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Escherichia coli","cepa":"ATCC 8739","gram":"-","val":24.8,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"aerial parts","prep":"water","bac":"Staphylococcus aureus","cepa":"ATCC 6538","gram":"+","val":6.2,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[8]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":0.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Escherichia coli","cepa":"","gram":"-","val":0.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"acetone","bac":"Bacillus subtilis","cepa":"","gram":"+","val":0.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"acetone","bac":"Escherichia coli","cepa":"","gram":"-","val":1.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"flowers","prep":"acetone","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":0.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[10]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Escherichia coli","cepa":"","gram":"-","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Enterococcus hirae","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.78,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Escherichia coli","cepa":"","gram":"-","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Enterococcus hirae","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Escherichia coli","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Enterococcus hirae","cepa":"","gram":"+","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.78,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Enterococcus hirae","cepa":"","gram":"+","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus creticus L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Escherichia coli","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Listeria monocytogenes","cepa":"","gram":"+","val":1.562,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.562,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"flowers","prep":"ethanol","bac":"Salmonella Typhimurium","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"acetone","bac":"Enterococcus faecalis","cepa":"","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"acetone","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"acetone","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.156,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"acetone","bac":"Staphylococcus epidermidis","cepa":"","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"acetone","bac":"Staphylococcus saprophyticus","cepa":"","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Escherichia coli","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Enterococcus hirae","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"butanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Bacillus subtilis","cepa":"","gram":"+","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Escherichia coli","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Listeria monocytogenes","cepa":"","gram":"+","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.562,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethanol","bac":"Salmonella Typhimurium","cepa":"","gram":"-","val":12.5,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[0]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Escherichia coli","cepa":"","gram":"-","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Enterococcus hirae","cepa":"","gram":"+","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"ethyl acetate","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":1.56,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"hexane","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"hexane","bac":"Staphylococcus epidermidis","cepa":"","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"hexane","bac":"Staphylococcus saprophyticus","cepa":"","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Escherichia coli","cepa":"","gram":"-","val":25.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Enterococcus faecalis","cepa":"","gram":"+","val":1.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Enterococcus hirae","cepa":"","gram":"+","val":25.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":50.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":25.0,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus epidermidis","cepa":"","gram":"+","val":0.312,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"methanol","bac":"Staphylococcus saprophyticus","cepa":"","gram":"+","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[12]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Enterococcus hirae","cepa":"","gram":"+","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":6.25,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"leaves","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":3.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[11]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Enterobacter cloacae","cepa":"","gram":"-","val":1.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Escherichia coli","cepa":"","gram":"-","val":1.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Enterococcus faecalis","cepa":"","gram":"+","val":1.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Klebsiella pneumoniae","cepa":"","gram":"-","val":3.2,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Pseudomonas aeruginosa","cepa":"","gram":"-","val":1.6,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus monspeliensis L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic (80% methanol)","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.2,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[13]},{"org":"Cistus ladanifer L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Escherichia coli","cepa":"","gram":"-","val":0.113,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus ladanifer L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.144,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus ladanifer L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":0.248,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus ladanifer L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.151,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus albidus L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Escherichia coli","cepa":"","gram":"-","val":0.233,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus albidus L.","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.292,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus albidus L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":0.336,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus albidus L.","tipo":"plant","parte":"whole plant","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.06,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus clusii Dunal","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Escherichia coli","cepa":"","gram":"-","val":0.116,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus clusii Dunal","tipo":"plant","parte":"whole plant","prep":"hydroalcoholic","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.304,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus clusii Dunal","tipo":"plant","parte":"whole plant","prep":"water","bac":"Escherichia coli","cepa":"","gram":"-","val":0.501,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus clusii Dunal","tipo":"plant","parte":"whole plant","prep":"water","bac":"Staphylococcus aureus","cepa":"","gram":"+","val":0.091,"op":"=","u":"mg/mL","medida":"MIC50","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[5]},{"org":"Cistus laurifolius L.","tipo":"plant","parte":"flowers","prep":"butanol","bac":"Helicobacter pylori","cepa":"","gram":"-","val":0.00195,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[14]},{"org":"Cistus laurifolius L.","tipo":"plant","parte":"flowers","prep":"chloroform","bac":"Helicobacter pylori","cepa":"","gram":"-","val":0.125,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[14]},{"org":"Cistus laurifolius L.","tipo":"plant","parte":"flowers","prep":"methanol","bac":"Helicobacter pylori","cepa":"","gram":"-","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[14]},{"org":"Cistus laurifolius L.","tipo":"plant","parte":"flowers","prep":"water","bac":"Helicobacter pylori","cepa":"","gram":"-","val":0.625,"op":"=","u":"mg/mL","medida":"MIC","nota":"","comp":"10.3390/antibiotics12020327","compT":"Table 1","propio":false,"r":[14]},{"org":"Punica granatum L.","tipo":"plant","parte":"fruit peel","prep":"water","bac":"Staphylococcus aureus","cepa":"MRSA, 50 clinical isolates","gram":"+","val":0.07289,"op":"=","u":"mg/mL","medida":"MIC50","nota":"mean of 50 isolates","comp":"10.1038/s41598-020-80003-y","compT":"own data","propio":true,"r":[15]},{"org":"Punica granatum L.","tipo":"plant","parte":"fruit peel","prep":"water","bac":"Staphylococcus aureus","cepa":"MSSA, 50 clinical isolates","gram":"+","val":0.05167,"op":"=","u":"mg/mL","medida":"MIC50","nota":"mean of 50 isolates","comp":"10.1038/s41598-020-80003-y","compT":"own data","propio":true,"r":[15]}],"np":[{"prod":"Actinorhodin","org":"Streptomyces coelicolor","tipo":"actinomycete","esp":"Gram-positive, including multidrug-resistant S. aureus","mec":"ROS production inside bacterial cells","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[16],"diana":"oxidative stress"},{"prod":"Albomycin","org":"Streptomyces sp. ATCC 700974","tipo":"actinomycete","esp":"Gram-negative and Gram-positive, including MRSA","mec":"Seryl t-RNA synthetase inhibition","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[17,18],"diana":"protein synthesis"},{"prod":"Amphomycin","org":"Streptomyces canus","tipo":"actinomycete","esp":"Gram-positive, including MRSA, VRE and MDR S. pneumoniae","mec":"Inhibition of peptidoglycan and wall teichoic acid biosyntheses","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[19],"diana":"cell wall"},{"prod":"Apramycin","org":"Streptoalloteicus hindustanus","tipo":"actinomycete","esp":"Gram-negative, including MDR A. baumannii and P. areuginosa","mec":"Inhibition of protein synthesis","uso":"veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[20],"diana":"protein synthesis"},{"prod":"Arlomycins","org":"Streptomyces sp. Tü 6075","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of type I bacterial signal peptidase","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[21],"diana":"protein synthesis"},{"prod":"Aspergillomarasmine A *","org":"A. versicolor","tipo":"fungus","esp":"Sensitivizes carbapenem-resistant bacteria","mec":"Inhibition of bacterial metallo-β-lactamases","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[22],"diana":"cell wall"},{"prod":"Carbomycin","org":"Streptomyces halstedii","tipo":"actinomycete","esp":"Gram-positive and Mycoplasma","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[23],"diana":"protein synthesis"},{"prod":"Cathelicidin-BF","org":"Bungarus fasciatus","tipo":"reptile","esp":"Mainly Gram-negative, including MDR strains","mec":"Damage in microbial cytoplasmic membrane","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[24],"diana":"membrane"},{"prod":"CaTx-II","org":"C. adamanteus","tipo":"reptile","esp":"Gram-positive and Gram-negative","mec":"Membrane pore formation and cell wall disintegration","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[25],"diana":"cell wall and membrane"},{"prod":"Cecropin A","org":"Aedes aegypti","tipo":"insect","esp":"Gram-negative","mec":"Disruption of the cytoplasmic membrane","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[26],"diana":"membrane"},{"prod":"Cephalosporin","org":"Cephalosporium acremonium","tipo":"fungus","esp":"Gram-positive and Gram-negative","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[27],"diana":"cell wall"},{"prod":"Cephamycin C","org":"Streptomyces clavuligerus","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine and veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[28],"diana":"cell wall"},{"prod":"Chloramphenicol","org":"Streptomyces venezuelae","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"medicine and veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[29],"diana":"protein synthesis"},{"prod":"Chloroeremomycin","org":"Amycolatopsis orientalis","tipo":"actinomycete","esp":"Gram-positive, including VRE","mec":"Inhibition of bacterial cell wall formation","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[30],"diana":"cell wall"},{"prod":"Clavulanic acid *","org":"S. clavuligerus","tipo":"actinomycete","esp":"Sensitivizes β-lactam-resistant bacteria","mec":"β-lactamase inhibitor","uso":"medicine and veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[31],"diana":"cell wall"},{"prod":"Clorobiocin","org":"Strteptomyces roseochromogenes","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of DNA gyrase","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[32],"diana":"nucleic acids"},{"prod":"Coumermycin","org":"Streptomyces rishiriensis","tipo":"actinomycete","esp":"Mainly gram-positive","mec":"Inhibition of DNA gyrase","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[33,34],"diana":"nucleic acids"},{"prod":"Dalbavancin","org":"Nonomuraea sp.","tipo":"actinomycete","esp":"Gram-positive, including MRSA","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[35],"diana":"cell wall"},{"prod":"Daptomycin","org":"Streptomyces roseosporus","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of protein, DNA and RNA synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[36],"diana":"protein synthesis"},{"prod":"Epigallocatechin gallate","org":"Abundant in Camellia sinensis","tipo":"plant","esp":"Gram-positive and Gram-negative","mec":"Damage in microbial cytoplasmic membrane","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[37,38],"diana":"membrane"},{"prod":"Erythromycin","org":"Saccharopolyspora erythraea","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[39],"diana":"protein synthesis"},{"prod":"Fosfomycin","org":"Streptomyces wedmorensis","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[40],"diana":"cell wall"},{"prod":"Fusidic acid","org":"Fusidium coccineus","tipo":"fungus","esp":"Gram-positive, including MRSA","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[41],"diana":"protein synthesis"},{"prod":"Gentamicin","org":"Micromonospora purpurea","tipo":"actinomycete","esp":"Gram-negative","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[42],"diana":"protein synthesis"},{"prod":"Gramicidin S","org":"B. subtilis","tipo":"Bacillales","esp":"Gram-positive and Gram-negative","mec":"Delocalizes peripheral membrane proteins involved in cell division and cell envelope synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[43],"diana":"membrane"},{"prod":"Hc-CATH","org":"Hydrophis cyanocinctus","tipo":"reptile","esp":"Gram-positive and Gram-negative","mec":"Damage in microbial cytoplasmic membrane","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[44],"diana":"membrane"},{"prod":"Hygromycin","org":"Streptomyces hygroscopicus","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of protein synthesis","uso":"veterinary and research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[45],"diana":"protein synthesis"},{"prod":"Josamycin","org":"Streptomyces narbonensis","tipo":"actinomycete","esp":"Gram-positive, certain Gram-negative and mycoplasma","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[46],"diana":"protein synthesis"},{"prod":"Kanamycin","org":"Streptomyces kanamyceticus","tipo":"actinomycete","esp":"Mainly Gram-negative and certain Gram-positive","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[47],"diana":"protein synthesis"},{"prod":"Kirromycin","org":"Streptomyces collinus","tipo":"actinomycete","esp":"Anaerobes, neisseriae and streptococci","mec":"Inhibition of protein synthesis","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[48,49],"diana":"protein synthesis"},{"prod":"Lincomycin","org":"Streptomyces lincolnensis","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[50],"diana":"protein synthesis"},{"prod":"Lipiaramycin","org":"Dactosporangium aurantiacum","tipo":"actinomycete","esp":"Gram-positive and Mycobacterium, including MDR strains","mec":"Inhibition of early transcription","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[51],"diana":"nucleic acids"},{"prod":"Melittin","org":"A. mellifera","tipo":"insect","esp":"Gram-positive and Gram-negative, including MDR strains","mec":"Damage in microbial cytoplasmic membrane","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[52],"diana":"membrane"},{"prod":"Mirandamycin","org":"Endophytic fungus isolated from the twig of Neomirandea angularis","tipo":"fungus","esp":"Gram-negative and Gram-positive, including MRSA","mec":"Inhibition of bacterial quinol oxidase/ROS production","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[53],"diana":"oxidative stress"},{"prod":"Moenomycin","org":"Streptomyces ghanaensis","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of bacterial cell wall synthesis","uso":"veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[54],"diana":"cell wall"},{"prod":"Morin","org":"Moraceae family","tipo":"plant","esp":"Gram-positive and Gram-negative","mec":"Inhibition of adhesion to host tissue and DNA helicase","uso":"food technology","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[55],"diana":"nucleic acids"},{"prod":"Mucroporin","org":"Lychas mucronatus","tipo":"arachnid","esp":"Gram-positive and Gram-negative, including MDR strains","mec":"Damage in microbial cytoplasmic membrane","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[56],"diana":"membrane"},{"prod":"Neomycin","org":"S. fradiae","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of ribonuclease P","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[57],"diana":"protein synthesis"},{"prod":"Orthoformimycin","org":"S. griseus","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[58],"diana":"protein synthesis"},{"prod":"Oxytetracycline","org":"Streptomyces rimosus","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"aquaculture","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[59],"diana":"protein synthesis"},{"prod":"Penicillins","org":"Penicillium crysogenum","tipo":"fungus","esp":"Gram-positive and Gram-negative","mec":"Inhibition of cell wall synthesis and activation of the endogenous autolytic system","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[60],"diana":"cell wall"},{"prod":"Pleuromutalin","org":"Clitopilus scyphoides","tipo":"fungus","esp":"Gram-positive, Gram-negative and Mycoplasma","mec":"Inhibition of translation","uso":"veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[61],"diana":"protein synthesis"},{"prod":"Polymyxin","org":"Paenibacillus polymyxa","tipo":"Bacillales","esp":"Mainly Gram-negative (including MDR) and certain Gram-positive","mec":"Disruption of the cytoplasmic membrane","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[62],"diana":"membrane"},{"prod":"Pristinamycin","org":"Streptomyces pristinaespiralis","tipo":"actinomycete","esp":"Gram-positive, including MRSA","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[63],"diana":"protein synthesis"},{"prod":"Punicalagin","org":"Abundant in Punica granatum","tipo":"plant","esp":"Gram-positive and Gram-negative","mec":"Damage in microbial cytoplasmic membrane","uso":"food technology","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[64,65],"diana":"membrane"},{"prod":"Quercetin","org":"Ubiquitous in plants","tipo":"plant","esp":"Gram-positive and Gram-negative","mec":"Damage in the structure of the bacterial cell wall and cell membrane","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[66],"diana":"cell wall and membrane"},{"prod":"Ramoplanin","org":"Actinoplanes sp. ATCC 33076","tipo":"actinomycete","esp":"Gram-positive, including MDR strains","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[67],"diana":"cell wall"},{"prod":"Resveratrol","org":"Abundant in grapes, berries and legumes","tipo":"plant","esp":"Gram-positive and Gram-negative, including MDR strains","mec":"Inhibition of motility, adhesion, quorum sensing, biofilm formation, flagellar gene expression and hemolytic activity","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[68],"diana":"virulence and biofilm"},{"prod":"Rifamycin","org":"Amycolatopsis mediterranei","tipo":"actinomycete","esp":"Gram-positive and certain Gram-negative","mec":"Inhibition of DNA-dependent RNA synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[69],"diana":"nucleic acids"},{"prod":"Ristocetin A","org":"A. orientalis","tipo":"actinomycete","esp":"Gram-positive, including MRSA","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[70],"diana":"cell wall"},{"prod":"Royalisin","org":"Apis melifera","tipo":"insect","esp":"Mainly gram-positive","mec":"Damage in the structure of the bacterial cell wall and cell membrane","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[71],"diana":"cell wall and membrane"},{"prod":"Skyllamycins","org":"Streptomyces sp. KY 11784","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of biofilm formation","uso":"in research for medical use","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[72],"diana":"virulence and biofilm"},{"prod":"SlLebocin1","org":"Spodoptera litura","tipo":"insect","esp":"Gram-positive and Gram-negative","mec":"Damage in microbial cytoplasmic membrane or cell division inhibition","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[73],"diana":"membrane"},{"prod":"Spectinomycin","org":"Streptomyces spectabilis","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[74],"diana":"protein synthesis"},{"prod":"Spiramycin","org":"Streptomyces ambofaciens","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[75],"diana":"protein synthesis"},{"prod":"Streptothricin","org":"Streptomyces (multiple species)","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"veterinary and plant production","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[76],"diana":"protein synthesis"},{"prod":"Teicoplanin","org":"Actinoplanes teichomyceticus","tipo":"actinomycete","esp":"Gram-positive, including MRSA","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[77],"diana":"cell wall"},{"prod":"Teixobactin","org":"Eleftheria terrae","tipo":"betaproteobacterium","esp":"Gram-positive, including MRSA","mec":"Causes digestion of the cell wall by autolysins","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[78],"diana":"cell wall"},{"prod":"Tetracycline","org":"Streptomyces rimosus","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[79],"diana":"protein synthesis"},{"prod":"Thienamycin","org":"Streptomyces cattleya","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of bacterial cell wall synthesis","uso":"derivatives used in medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[80],"diana":"cell wall"},{"prod":"Thiostrepton","org":"Streptomyces azureus","tipo":"actinomycete","esp":"Gram-positive and Gram-negative","mec":"Inhibition of protein synthesis","uso":"veterinary and research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[81],"diana":"protein synthesis"},{"prod":"Tobramycin","org":"Streptoalloteicus hindustanus","tipo":"actinomycete","esp":"Gram-negative","mec":"Inhibition of protein synthesis and membrane destabilization","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[82],"diana":"membrane"},{"prod":"Tunicamycin","org":"Streptomyces chartreusis","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of peptidoglycan and lipopolysaccharide synthesis","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[83],"diana":"cell wall"},{"prod":"Tylosin","org":"S. fradiae","tipo":"actinomycete","esp":"Gram-positive and Mycoplasma","mec":"Inhibition of protein synthesis","uso":"veterinary","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[84],"diana":"protein synthesis"},{"prod":"Vancomycin","org":"S. orientalis","tipo":"actinomycete","esp":"Gram-positive, including MRSA","mec":"Inhibition of bacterial cell wall synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[85],"diana":"cell wall"},{"prod":"Vejovine","org":"V. mexicanus","tipo":"arachnid","esp":"Gram-negative, including MDR","mec":"Damage in microbial cytoplasmic membrane","uso":"research","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[86],"diana":"membrane"},{"prod":"Viomycin","org":"Streptomyces sp. 11861","tipo":"actinomycete","esp":"MDR Mycobacterium","mec":"Inhibition of protein synthesis","uso":"medicine","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[87],"diana":"protein synthesis"},{"prod":"Virginiamycin","org":"Streptomyces virginiae","tipo":"actinomycete","esp":"Gram-positive","mec":"Inhibition of protein synthesis","uso":"agriculture and industry","comp":"10.3390/biomedicines8100405","compT":"Table 1","propio":false,"r":[88],"diana":"protein synthesis"}],"fuentes":{"10.3390/antibiotics12020327":{"t":"Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of Cistus Plants as Proof of Concept","rev":"Antibiotics","anio":"2023","tab":"Table 1"},"10.3390/biomedicines8100405":{"t":"Tackling Antibiotic Resistance with Compounds of Natural Origin: A Comprehensive Review","rev":"Biomedicines","anio":"2020","tab":"Table 1"},"10.1038/s41598-020-80003-y":{"t":"The antimicrobial capacity of Cistus salviifolius and Punica granatum plant extracts against clinical pathogens is related to their polyphenolic composition","rev":"Scientific Reports","anio":"2021","tab":"own data"}}}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=JSON.parse($('datos').textContent);
+const ACT=D.act,NP=D.np,REFS=D.refs,FTE=D.fuentes;
+const DOI='10.5281/zenodo.25580263'; // DOI de todas las versiones en Zenodo, sin https://doi.org/
+const WEB='https://f-j-a-m.github.io/antibacterianos/en/',ANIO='2026',VER='1.0';
+const num=v=>v==null?'—':v.toLocaleString('en-US',{maximumFractionDigits:v<0.01?4:v<1?3:v<10?2:1});
+const PLURAL=(n,a,b)=>n===1?a:b;
+
+/* ---------- utilidades de referencia ---------- */
+function refTxt(r){
+ const p=[];
+ if(r.autor)p.push(r.autor+' et al.');
+ if(r.anio)p.push(r.anio);
+ let s=p.join(', ');
+ if(r.titulo)s+=(s?'. ':'')+r.titulo;
+ if(r.revista)s+='. '+r.revista;
+ return s;
+}
+function refHtml(ids){
+ return ids.map(i=>{
+  const r=REFS[i],t=esc(refTxt(r));
+  return r.doi?`<a href="https://doi.org/${esc(r.doi)}" title="${t}" rel="noopener">${esc(r.autor||'ref')} ${esc(r.anio||'')}</a>`
+              :`<span title="${t}">${esc(r.autor||'ref')} ${esc(r.anio||'')}</span>`;
+ }).join(', ');
+}
+
+/* ---------- estado ---------- */
+const S={q:'',org:'',bac:'',prep:'',parte:'',gram:'',med:'',max:100,mio:false,k:'val',dir:'asc'};
+const S2={q:'',tipo:'',uso:'',diana:new Set(),k:'prod',dir:'asc'};
+const VALS=ACT.filter(a=>a.val!=null).map(a=>a.val).sort((a,b)=>a-b);
+const MAXV=VALS[VALS.length-1];
+
+function opts(sel,vals,todo){
+ sel.innerHTML=`<option value="">${todo}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
+}
+const uniq=(arr,k)=>[...new Set(arr.map(x=>x[k]))].sort((a,b)=>a.localeCompare(b,'en'));
+
+/* ---------- filtrado ---------- */
+function filtra(){
+ const q=S.q.trim().toLowerCase();
+ return ACT.filter(a=>{
+  if(S.org&&a.org!==S.org)return false;
+  if(S.bac&&a.bac!==S.bac)return false;
+  if(S.prep&&a.prep!==S.prep)return false;
+  if(S.parte&&a.parte!==S.parte)return false;
+  if(S.gram&&a.gram!==S.gram)return false;
+  if(S.med&&a.medida!==S.med)return false;
+  if(S.mio&&!a.propio)return false;
+  if(S.max<100&&a.val!=null&&a.val>limite())return false;
+  if(q){
+   const t=[a.org,a.parte,a.prep,a.bac,a.cepa,a.medida,a.nota].join(' ').toLowerCase()+' '+a.r.map(i=>refTxt(REFS[i])).join(' ').toLowerCase();
+   if(!t.includes(q))return false;
+  }
+  return true;
+ });
+}
+// el deslizador recorre la escala logarítmica de los valores
+function limite(){
+ if(S.max>=100)return Infinity;
+ const lo=Math.log10(VALS[0]),hi=Math.log10(MAXV);
+ return Math.pow(10,lo+(hi-lo)*S.max/100);
+}
+function filtra2(){
+ const q=S2.q.trim().toLowerCase();
+ return NP.filter(p=>{
+  if(S2.tipo&&p.tipo!==S2.tipo)return false;
+  if(S2.uso&&p.uso!==S2.uso)return false;
+  if(S2.diana.size&&!S2.diana.has(p.diana))return false;
+  if(q){
+   const t=[p.prod,p.org,p.tipo,p.esp,p.mec,p.uso,p.diana].join(' ').toLowerCase()+' '+p.r.map(i=>refTxt(REFS[i])).join(' ').toLowerCase();
+   if(!t.includes(q))return false;
+  }
+  return true;
+ });
+}
+function ordena(rows,st){
+ const k=st.k,s=st.dir==='asc'?1:-1;
+ return rows.slice().sort((a,b)=>{
+  let x=a[k],y=b[k];
+  if(k==='val'){if(x==null)return 1;if(y==null)return -1;return (x-y)*s}
+  return String(x).localeCompare(String(y),'en')*s;
+ });
+}
+
+/* ---------- tablas ---------- */
+function pintaTabla(){
+ const rows=ordena(filtra(),S),tb=$('tbl').tBodies[0];
+ tb.innerHTML=rows.length?rows.map(a=>{
+  const g=a.gram==='+'?'<span class="gram gp"><i></i>+</span>':'<span class="gram gn"><i></i>−</span>';
+  const v=a.val==null?esc(a.nota||'—'):(a.op==='='?'':esc(a.op)+' ')+num(a.val);
+  return `<tr><td class="sp">${esc(a.org)}</td><td>${esc(a.parte)}</td><td>${esc(a.prep)}</td>`+
+   `<td><span class="sp">${esc(a.bac)}</span>${a.cepa?`<br><span class="hint">${esc(a.cepa)}</span>`:''}</td>`+
+   `<td>${g}</td><td class="n">${v}</td>`+
+   `<td>${a.medida==='MIC50'?'MIC<sub>50</sub>':'MIC'}${a.propio?' <span class="tag mine">own</span>':''}</td>`+
+   `<td>${refHtml(a.r)}</td></tr>`;
+ }).join(''):'<tr><td colspan="8">No record matches these filters.</td></tr>';
+ const n=rows.length,vv=rows.filter(a=>a.val!=null).map(a=>a.val).sort((x,y)=>x-y);
+ let txt=`<b>${n}</b> ${PLURAL(n,'measurement','measurements')} of ${ACT.length}`;
+ if(vv.length>1)txt+=` · median <b>${num(mediana(vv))} mg/mL</b> · from ${num(vv[0])} a ${num(vv[vv.length-1])} mg/mL`;
+ $('cnt').innerHTML=txt;
+ $('mas').textContent=n?`Bacterial species in the selection: ${new Set(rows.map(a=>a.bac)).size}. Primary studies: ${new Set(rows.flatMap(a=>a.r)).size}.`:'';
+ dibuja(rows);
+}
+const mediana=v=>v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2;
+
+function pintaTabla2(){
+ const rows=ordena(filtra2(),S2),tb=$('tbl2').tBodies[0];
+ tb.innerHTML=rows.length?rows.map(p=>
+  `<tr><td><b>${esc(p.prod)}</b></td><td class="sp">${esc(p.org)}</td><td>${esc(p.tipo)}</td>`+
+  `<td>${esc(p.esp)}</td><td>${esc(p.mec)}<br><span class="tag">${esc(p.diana)}</span></td>`+
+  `<td>${esc(p.uso)}</td><td>${refHtml(p.r)}</td></tr>`).join(''):'<tr><td colspan="7">No product matches these filters.</td></tr>';
+ $('cnt2').innerHTML=`<b>${rows.length}</b> ${PLURAL(rows.length,'product','products')} of ${NP.length}`;
+}
+
+/* ---------- figuras ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+function el(n,at,txt){const e=document.createElementNS(SVGNS,n);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+function marco(w,h,titulo){
+ const s=el('svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':titulo});
+ s.appendChild(el('title',{},titulo));
+ return s;
+}
+function tip(ev,html){
+ const t=$('tip');
+ if(!html){t.hidden=true;return}
+ t.innerHTML=html;t.hidden=false;
+ const r=t.getBoundingClientRect(),m=12;
+ let x=ev.clientX+m,y=ev.clientY+m;
+ if(x+r.width>innerWidth-8)x=ev.clientX-r.width-m;
+ if(y+r.height>innerHeight-8)y=ev.clientY-r.height-m;
+ t.style.left=Math.max(8,x)+'px';t.style.top=Math.max(8,y)+'px';
+}
+// desplazamiento vertical estable: depende del índice, no del azar, para que no salte al repintar
+const jit=i=>((i*2654435761)%1000)/1000-0.5;
+
+function strip(rows){
+ const c=$('cStrip');c.textContent='';
+ const dat=rows.filter(a=>a.val!=null);
+ if(dat.length<2){c.innerHTML='<p class="hint">At least two measurements with a numeric value are needed.</p>';return}
+ const por=new Map();
+ for(const a of dat){if(!por.has(a.bac))por.set(a.bac,[]);por.get(a.bac).push(a)}
+ const bac=[...por.entries()].map(([b,v])=>({b,v,m:mediana(v.map(x=>x.val).sort((x,y)=>x-y))}))
+   .sort((x,y)=>x.m-y.m||y.v.length-x.v.length);
+ const L=Math.max(190,Math.min(260,8*Math.max(...bac.map(x=>x.b.length)))),R=16,T=30,B=42,RH=Math.max(24,Math.min(32,660/bac.length));
+ const W=900,H=T+B+RH*bac.length;
+ const lo=Math.log10(Math.min(...dat.map(a=>a.val))),hi=Math.log10(Math.max(...dat.map(a=>a.val)));
+ const pad=(hi-lo)*0.06||0.3,x0=lo-pad,x1=hi+pad;
+ const X=v=>L+(Math.log10(v)-x0)/(x1-x0)*(W-L-R);
+ const s=marco(W,H,'Spread of the minimum inhibitory concentrations by bacterium');
+ // rejilla logarítmica
+ for(let e=Math.floor(x0);e<=Math.ceil(x1);e++){
+  const v=Math.pow(10,e);if(X(v)<L-1||X(v)>W-R+1)continue;
+  s.appendChild(el('line',{x1:X(v),x2:X(v),y1:T-8,y2:H-B+4,class:'grd'}));
+  s.appendChild(el('text',{x:X(v),y:H-B+20,class:'axl','text-anchor':'middle'},num(v)));
+  for(let k=2;k<10;k++){const u=v*k;if(X(u)>L&&X(u)<W-R)s.appendChild(el('line',{x1:X(u),x2:X(u),y1:H-B+4,y2:H-B,class:'grd'}))}
+ }
+ s.appendChild(el('text',{x:(L+W-R)/2,y:H-6,class:'axl','text-anchor':'middle'},'Minimum inhibitory concentration (mg/mL, logarithmic scale)'));
+ bac.forEach((g,i)=>{
+  const y=T+RH*i+RH/2;
+  if(i%2)s.appendChild(el('rect',{x:L,y:y-RH/2,width:W-L-R,height:RH,fill:'currentColor',opacity:.035}));
+  s.appendChild(el('text',{x:L-10,y:y+4,class:'axl','text-anchor':'end','font-style':'italic'},g.b.length>32?g.b.slice(0,31)+'…':g.b));
+  // la mediana solo tiene sentido con tres medidas o más
+  if(g.v.length>=3)s.appendChild(el('line',{x1:X(g.m),x2:X(g.m),y1:y-RH*0.42,y2:y+RH*0.42,stroke:'currentColor','stroke-width':2,opacity:.38}));
+  g.v.forEach((a,j)=>{
+   const cx=X(a.val),cy=y+jit(i*97+j*31)*RH*0.44;
+   const d=el('circle',{cx,cy,r:4.2,fill:a.gram==='+'?'var(--s1)':'var(--s2)',class:'dot'});
+   const h=`<b>${esc(a.bac)}</b>${a.cepa?' · '+esc(a.cepa):''}<br>${esc(a.org)} · ${esc(a.parte)} · ${esc(a.prep)}<br>`+
+     `${a.medida==='MIC50'?'MIC₅₀':'MIC'} <b>${num(a.val)} mg/mL</b>`;
+   d.addEventListener('pointerenter',e=>tip(e,h));
+   d.addEventListener('pointermove',e=>tip(e,h));
+   d.addEventListener('pointerleave',()=>tip(null));
+   s.appendChild(d);
+  });
+ });
+ c.appendChild(s);
+ const cap=document.createElement('figcaption');
+ cap.textContent=`${dat.length} measurements in ${bac.length} ${PLURAL(bac.length,'bacterial species','bacterial species')}. The grey mark shows the median of the bacteria with three or more measurements.`;
+ c.appendChild(cap);
+}
+
+function barras(cont,rows,campo,titulo,cursiva){
+ const c=$(cont);c.textContent='';
+ const m=new Map();
+ for(const a of rows){m.set(a[campo],(m.get(a[campo])||0)+1)}
+ const d=[...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'en'));
+ if(!d.length){c.innerHTML='<p class="hint">No data with these filters.</p>';return}
+ const L=Math.max(120,Math.min(210,7.4*Math.max(...d.map(x=>x[0].length)))),R=44,T=6,BH=27,W=560,H=T+BH*d.length+6;
+ const max=d[0][1],X=v=>L+v/max*(W-L-R);
+ const s=marco(W,H,titulo);
+ d.forEach(([k,v],i)=>{
+  const y=T+BH*i;
+  s.appendChild(el('text',Object.assign({x:L-9,y:y+BH/2+4,class:'axl','text-anchor':'end'},cursiva?{'font-style':'italic'}:{}),k.length>30?k.slice(0,29)+'…':k));
+  const w=Math.max(2,X(v)-L);
+  const p=el('path',{d:`M${L} ${y+4.5}h${Math.max(0,w-4)}a4 4 0 0 1 4 4v${BH-17}a4 4 0 0 1-4 4H${L}z`,fill:'var(--s0)'});
+  const h=`<b>${esc(k)}</b><br>${v} ${PLURAL(v,'measurement','measurements')}`;
+  p.addEventListener('pointerenter',e=>tip(e,h));p.addEventListener('pointermove',e=>tip(e,h));p.addEventListener('pointerleave',()=>tip(null));
+  s.appendChild(p);
+  s.appendChild(el('text',{x:L+w+7,y:y+BH/2+4,class:'axl'},v));
+ });
+ c.appendChild(s);
+}
+function dibuja(rows){
+ strip(rows);
+ barras('cOrg',rows,'org','Number of measurements per plant species',true);
+ barras('cPrep',rows,'prep','Number of measurements per preparation',false);
+}
+
+/* ---------- descargas ---------- */
+function baja(nombre,texto,tipo){
+ const b=new Blob(['\ufeff'+texto],{type:tipo||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+const cq=v=>{const s=String(v==null?'':v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const csv=(cab,filas)=>[cab,...filas].map(f=>f.map(cq).join(',')).join('\r\n')+'\r\n';
+function csvAct(rows){
+ return csv(['Plant','Part used','Preparation','Bacterium','Strain','Gram','Value','Operator','Unit','Measurement','Note','Reference','DOI of the reference','Compiled from'],
+  rows.map(a=>[a.org,a.parte,a.prep,a.bac,a.cepa,a.gram,a.val==null?'':String(a.val),a.op,a.u,a.medida,a.nota,
+   a.r.map(i=>refTxt(REFS[i])).join(' | '),a.r.map(i=>REFS[i].doi||'').filter(Boolean).join(' | '),a.comp]));
+}
+function csvNp(rows){
+ return csv(['Product','Produced by','Type','Spectrum','Mechanism','Target','Use','Reference','DOI of the reference','Compiled from'],
+  rows.map(p=>[p.prod,p.org,p.tipo,p.esp,p.mec,p.diana,p.uso,
+   p.r.map(i=>refTxt(REFS[i])).join(' | '),p.r.map(i=>REFS[i].doi||'').filter(Boolean).join(' | '),p.comp]));
+}
+function clave(r,i){
+ const a=(r.autor||'Ref').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z]/g,'')||'Ref';
+ return a+(r.anio||'')+'-'+i;
+}
+function bibFuentes(){
+ return REFS.map((r,i)=>['@article{'+clave(r,i)+',',
+  '  author = {'+(r.autor?r.autor+' and others':'Anon')+'},',
+  '  title = {{'+(r.titulo||'No title')+'}},',
+  r.revista?'  journal = {'+r.revista+'},':'',
+  r.anio?'  year = {'+r.anio+'},':'',
+  r.doi?'  doi = {'+r.doi+'},':'',
+  r.doi?'  url = {https://doi.org/'+r.doi+'}':'  note = {No DOI}',
+  '}',''].filter(Boolean).join('\n')).join('\n');
+}
+function risFuentes(){
+ return REFS.map(r=>['TY  - JOUR',
+  'AU  - '+(r.autor||'Anon'),
+  'TI  - '+(r.titulo||'No title'),
+  r.revista?'JO  - '+r.revista:'',
+  r.anio?'PY  - '+r.anio:'',
+  r.doi?'DO  - '+r.doi:'',
+  r.doi?'UR  - https://doi.org/'+r.doi:'',
+  'ER  - ',''].filter(Boolean).join('\r\n')).join('');
+}
+function bajaSvg(id,nombre){
+ const s=$(id).querySelector('svg');if(!s)return;
+ const cl=s.cloneNode(true),cs=getComputedStyle(document.body);
+ // las variables CSS no viajan dentro del SVG: se sustituyen por su valor actual
+ const vars=['--s1','--s2','--s0','--line','--mut','--ink','--card'],map={};
+ vars.forEach(v=>map[v]=cs.getPropertyValue(v).trim());
+ cl.querySelectorAll('*').forEach(e=>{
+  for(const at of ['fill','stroke'])
+   {const v=e.getAttribute(at);if(v&&v.startsWith('var('))e.setAttribute(at,map[v.slice(4,-1).trim()]||'currentColor')}
+  if(e.getAttribute('class')==='grd'){e.setAttribute('stroke',map['--line']);e.removeAttribute('class')}
+  if(e.getAttribute('class')==='axl'){e.setAttribute('fill',map['--mut']);e.setAttribute('font-size','13');e.setAttribute('font-family','Barlow, sans-serif');e.removeAttribute('class')}
+  if(e.getAttribute('class')==='dot'){e.setAttribute('stroke',map['--card']);e.setAttribute('stroke-width','2');e.removeAttribute('class')}
+  if(e.getAttribute('stroke')==='currentColor')e.setAttribute('stroke',map['--ink']);
+ });
+ cl.setAttribute('xmlns',SVGNS);
+ const vb=cl.getAttribute('viewBox').split(' ');
+ cl.setAttribute('width',vb[2]);cl.setAttribute('height',vb[3]);
+ cl.insertBefore(el('rect',{x:0,y:0,width:vb[2],height:vb[3],fill:map['--card']}),cl.firstChild.nextSibling);
+ baja(nombre+'.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(cl),'image/svg+xml;charset=utf-8');
+}
+
+/* ---------- cita ---------- */
+(function(){
+ const dir=DOI?'https://doi.org/'+DOI:WEB,t=$('citaT'),a=document.createElement('a');
+ a.href=dir;a.textContent=dir;a.style.color='inherit';
+ t.textContent=`Álvarez-Martínez FJ. Antibacterial activity of natural products: a database [data set]. Version ${VER}. ${ANIO}. `;
+ t.appendChild(a);
+ const bib=['@misc{AlvarezMartinez'+ANIO+'Antibacterianos,','  author = {Álvarez-Martínez, Francisco Javier},',
+  '  title = {{Antibacterial activity of natural products: a database}},','  year = {'+ANIO+'},',
+  '  version = {'+VER+'},','  note = {Data set and web application},']
+  .concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n');
+ const ris=['TY  - DATA','AU  - Álvarez-Martínez, Francisco Javier','TI  - Antibacterial activity of natural products: a database','PY  - '+ANIO]
+  .concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+ $('citaCopy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(t.textContent);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy citation',1600)}
+  catch{const r=document.createRange();r.selectNodeContents(t);getSelection().removeAllRanges();getSelection().addRange(r)}
+ });
+ $('citarB').addEventListener('click',()=>baja('antibacterial-database.bib',bib,'application/x-bibtex;charset=utf-8'));
+ $('citarR').addEventListener('click',()=>baja('antibacterial-database.ris',ris,'application/x-research-info-systems;charset=utf-8'));
+})();
+
+/* ---------- arranque y sucesos ---------- */
+opts($('fOrg'),uniq(ACT,'org'),'All');
+opts($('fBac'),uniq(ACT,'bac'),'All');
+opts($('fPrep'),uniq(ACT,'prep'),'All');
+opts($('fParte'),uniq(ACT,'parte'),'All');
+opts($('fTipo'),uniq(NP,'tipo'),'All');
+opts($('fUso'),uniq(NP,'uso'),'All');
+$('pDiana').innerHTML=uniq(NP,'diana').map(d=>`<button type="button" aria-pressed="false" data-d="${esc(d)}">${esc(d)}</button>`).join('');
+
+$('nMed').textContent=ACT.length;
+$('nBac').textContent=new Set(ACT.map(a=>a.bac)).size;
+$('nOrg').textContent=new Set(ACT.map(a=>a.org)).size;
+$('nPro').textContent=NP.length;
+$('nRef').textContent=REFS.length;
+
+$('tblF').tBodies[0].innerHTML=Object.entries(FTE).map(([doi,f])=>{
+ const n=ACT.filter(a=>a.comp===doi).length+NP.filter(p=>p.comp===doi).length;
+ return `<tr><td><a href="https://doi.org/${esc(doi)}" rel="noopener">${esc(f.t)}</a><br><span class="hint">${esc(f.rev)}, ${esc(f.anio)} · ${esc(doi)}</span></td>`+
+  `<td>${esc(f.tab)}</td><td class="n">${n}</td><td>CC BY 4.0</td></tr>`;
+}).join('');
+
+const liga=(id,prop,fn)=>{const e=$(id);e.addEventListener('input',()=>{S[prop]=e.value;fn()})};
+liga('q','q',pintaTabla);liga('fOrg','org',pintaTabla);liga('fBac','bac',pintaTabla);
+liga('fPrep','prep',pintaTabla);liga('fParte','parte',pintaTabla);
+$('fMio').addEventListener('change',e=>{S.mio=e.target.checked;pintaTabla()});
+$('fMax').addEventListener('input',e=>{
+ S.max=+e.target.value;
+ $('fMaxV').textContent=S.max>=100?'no limit':num(limite())+' mg/mL';
+ pintaTabla();
+});
+document.querySelectorAll('[data-gram]').forEach(b=>b.addEventListener('click',()=>{
+ S.gram=b.dataset.gram;
+ document.querySelectorAll('[data-gram]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ pintaTabla();
+}));
+document.querySelectorAll('[data-med]').forEach(b=>b.addEventListener('click',()=>{
+ S.med=b.dataset.med;
+ document.querySelectorAll('[data-med]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ pintaTabla();
+}));
+$('reset').addEventListener('click',()=>{
+ Object.assign(S,{q:'',org:'',bac:'',prep:'',parte:'',gram:'',med:'',max:100,mio:false});
+ for(const id of ['q','fOrg','fBac','fPrep','fParte'])$(id).value='';
+ $('fMax').value=100;$('fMaxV').textContent='no limit';$('fMio').checked=false;
+ document.querySelectorAll('[data-gram],[data-med]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.gram??x.dataset.med)==='')));
+ pintaTabla();
+});
+$('q2').addEventListener('input',e=>{S2.q=e.target.value;pintaTabla2()});
+$('fTipo').addEventListener('input',e=>{S2.tipo=e.target.value;pintaTabla2()});
+$('fUso').addEventListener('input',e=>{S2.uso=e.target.value;pintaTabla2()});
+$('pDiana').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const on=b.getAttribute('aria-pressed')==='true';
+ b.setAttribute('aria-pressed',String(!on));
+ on?S2.diana.delete(b.dataset.d):S2.diana.add(b.dataset.d);
+ pintaTabla2();
+});
+function sortable(tbl,st,pinta){
+ $(tbl).querySelectorAll('th.srt').forEach(th=>{
+  th.setAttribute('tabindex','0');th.setAttribute('role','button');
+  const go=()=>{
+   if(st.k===th.dataset.k)st.dir=st.dir==='asc'?'desc':'asc';else{st.k=th.dataset.k;st.dir='asc'}
+   $(tbl).querySelectorAll('th.srt').forEach(x=>x.removeAttribute('data-dir'));
+   th.setAttribute('data-dir',st.dir);
+   pinta();
+  };
+  th.addEventListener('click',go);
+  th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+ });
+}
+sortable('tbl',S,pintaTabla);sortable('tbl2',S2,pintaTabla2);
+$('tbl').querySelector('th[data-k=val]').setAttribute('data-dir','asc');
+$('tbl2').querySelector('th[data-k=prod]').setAttribute('data-dir','asc');
+
+$('dCsv1').addEventListener('click',()=>baja('antibacterial-activity-filtered.csv',csvAct(ordena(filtra(),S)),'text/csv;charset=utf-8'));
+$('dCsv1All').addEventListener('click',()=>baja('antibacterial-activity.csv',csvAct(ACT),'text/csv;charset=utf-8'));
+$('dCsv2').addEventListener('click',()=>baja('natural-products.csv',csvNp(ordena(filtra2(),S2)),'text/csv;charset=utf-8'));
+$('dBib').addEventListener('click',()=>baja('antibacterial-sources.bib',bibFuentes(),'application/x-bibtex;charset=utf-8'));
+$('dRis').addEventListener('click',()=>baja('antibacterial-sources.ris',risFuentes(),'application/x-research-info-systems;charset=utf-8'));
+document.querySelectorAll('[data-svg]').forEach(b=>b.addEventListener('click',()=>bajaSvg(b.dataset.svg,b.dataset.name)));
+
+$('tema').addEventListener('click',()=>{
+ const r=document.documentElement,hay=r.getAttribute('data-theme');
+ const oscuro=hay?hay==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ r.setAttribute('data-theme',oscuro?'light':'dark');
+ dibuja(filtra());
+});
+// el enlace de la barra marca la sección visible
+const secs=[...document.querySelectorAll('#medidas,#figuras,#productos,#descargas,#citar')];
+const lnk=new Map([...$('nav').querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]));
+if('IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){lnk.forEach(a=>a.classList.remove('on'));lnk.get(e.target.id)?.classList.add('on')}});
+ },{rootMargin:'-70px 0px -70% 0px'});
+ secs.forEach(s=>io.observe(s));
+}
+addEventListener('scroll',()=>{if($('tip').hidden===false)tip(null)},{passive:true});
+pintaTabla();pintaTabla2();
+}
+</script>
+</body>
+</html>

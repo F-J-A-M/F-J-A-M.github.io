@@ -26,17 +26,62 @@
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/antibacterianos/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/antibacterianos/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/antibacterianos/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/antibacterianos/en/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/antibacterianos/en/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/antibacterianos/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/antibacterianos/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/antibacterianos/en/"/>
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/aireviewer/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/aireviewer/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/aireviewer/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/aireviewer/en/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/aireviewer/en/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/aireviewer/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/aireviewer/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/aireviewer/en/"/>
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/optimizador-extraccion/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/optimizador-extraccion/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/optimizador-extraccion/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/optimizador-extraccion/en/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/optimizador-extraccion/en/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/optimizador-extraccion/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/optimizador-extraccion/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/optimizador-extraccion/en/"/>
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/analizador-mic/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/analizador-mic/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/analizador-mic/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/analizador-mic/en/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/analizador-mic/en/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/analizador-mic/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/analizador-mic/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/analizador-mic/en/"/>
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/calculadora-cuonps/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/calculadora-cuonps/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/calculadora-cuonps/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/calculadora-cuonps/en/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/calculadora-cuonps/en/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/calculadora-cuonps/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/calculadora-cuonps/en/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/calculadora-cuonps/en/"/>
  </url>
 </urlset>

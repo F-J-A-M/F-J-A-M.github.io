@@ -1,0 +1,630 @@
+origen: antibacterianos/index.html
+destino: antibacterianos/en/index.html
+
+# Cabecera, enlaces, formatos y nombres de archivo
+- <html lang="es">
++ <html lang="en">
+- <link rel="canonical" href="https://f-j-a-m.github.io/antibacterianos/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/antibacterianos/en/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/antibacterianos/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/antibacterianos/en/">
+- <a href="en/" hreflang="en" lang="en">English</a>
++ <a href="../" hreflang="es" lang="es">Español</a>
+-    "@id": "https://f-j-a-m.github.io/antibacterianos/#dataset",
++    "@id": "https://f-j-a-m.github.io/antibacterianos/en/#dataset",
+-    "url": "https://f-j-a-m.github.io/antibacterianos/",
++    "url": "https://f-j-a-m.github.io/antibacterianos/en/",
+-    "keywords": ["actividad antibacteriana", "concentración mínima inhibitoria", "productos naturales", "polifenoles", "Cistus", "resistencia a antibióticos", "mecanismo de acción"],
++    "keywords": ["antibacterial activity", "minimum inhibitory concentration", "natural products", "polyphenols", "Cistus", "antibiotic resistance", "mechanism of action"],
+-     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/actividad-antibacteriana.csv"},
++     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/en/antibacterial-activity.csv"},
+-     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/productos-naturales.csv"}
++     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/en/natural-products.csv"}
+-    "about": {"@id": "https://f-j-a-m.github.io/antibacterianos/#dataset"},
++    "about": {"@id": "https://f-j-a-m.github.io/antibacterianos/en/#dataset"},
+-    "url": "https://f-j-a-m.github.io/",
++    "url": "https://f-j-a-m.github.io/en/",
+- const WEB='https://f-j-a-m.github.io/antibacterianos/'
++ const WEB='https://f-j-a-m.github.io/antibacterianos/en/'
+- <a href="https://f-j-a-m.github.io/">← Inicio</a>
++ <a href="https://f-j-a-m.github.io/en/">← Home</a>
+~ hreflang="es" lang="es">Español
+~ Álvarez-Martínez
+~ Hernández
+# una referencia se publicó en español: el título se cita como está
+~ Espectro antimicrobiano de dalbavancina. Mecanismo de acción y actividad in vitro frente a microorganismos gram positivos
+# nombres de variables del código, que no se ven en la página
+~ JSON.parse($('datos').textContent)
+~ const por=new Map()
+~ for(const a of dat){if(!por.has(a.bac))por.set(a.bac,[]);por.get(a.bac).push(a)}
+~ [...por.entries()]
+~ id="datos"
+~ Enferm. Infecc. Y Microbiol. Clín.
+
+- <a href="#medidas">Medidas</a>
++ <a href="#medidas">Measurements</a>
+- <a href="#figuras">Figuras</a>
++ <a href="#figuras">Figures</a>
+- <a href="#productos">Productos</a>
++ <a href="#productos">Products</a>
+- <a href="#descargas">Descargas</a>
++ <a href="#descargas">Downloads</a>
+- <a href="#citar">Citar</a>
++ <a href="#citar">Cite</a>
+- id="tema" type="button" aria-label="Cambiar entre claro y oscuro">Tema</button>
++ id="tema" type="button" aria-label="Switch between light and dark">Theme</button>
+
+# Medida: la clave CMI pasa a MIC también en el código y en los atributos
+- data-med="CMI"
++ data-med="MIC"
+- data-med="CMI50"
++ data-med="MIC50"
+- medida==='CMI50'?'CMI<sub>50</sub>':'CMI'
++ medida==='MIC50'?'MIC<sub>50</sub>':'MIC'
+- medida==='CMI50'?'CMI₅₀':'CMI'
++ medida==='MIC50'?'MIC₅₀':'MIC'
+
+# Formato de números y de CSV: coma decimal y punto y coma -> punto decimal y coma
+- .localeCompare(b,'es')
++ .localeCompare(b,'en')
+- .localeCompare(b[0],'es')
++ .localeCompare(b[0],'en')
+- localeCompare(String(y),'es')
++ localeCompare(String(y),'en')
+- /[";\n]/
++ /[",\n]/
+- .map(f=>f.map(cq).join(';'))
++ .map(f=>f.map(cq).join(','))
+- a.val==null?'':String(a.val).replace('.',',')
++ a.val==null?'':String(a.val)
+
+# Nombres de los archivos que se descargan
+- baja('actividad-antibacteriana-filtrada.csv'
++ baja('antibacterial-activity-filtered.csv'
+- baja('actividad-antibacteriana.csv'
++ baja('antibacterial-activity.csv'
+- baja('productos-naturales.csv'
++ baja('natural-products.csv'
+- baja('fuentes-antibacterianos.bib'
++ baja('antibacterial-sources.bib'
+- baja('fuentes-antibacterianos.ris'
++ baja('antibacterial-sources.ris'
+- baja('antibacterianos.bib'
++ baja('antibacterial-database.bib'
+- baja('antibacterianos.ris'
++ baja('antibacterial-database.ris'
+- data-name="cmi-por-bacteria"
++ data-name="mic-by-bacterium"
+- data-name="medidas-por-planta"
++ data-name="measurements-by-plant"
+- data-name="medidas-por-preparacion"
++ data-name="measurements-by-preparation"
+
+# Datos
+- "esp":"grampositivas, incluido S. aureus multirresistente"
++ "esp":"Gram-positive, including multidrug-resistant S. aureus"
+- "esp":"gramnegativas y grampositivas, SARM incluido"
++ "esp":"Gram-negative and Gram-positive, including MRSA"
+- "esp":"grampositivas, incluidos SARM, enterococos resistentes a vancomicina y S. pneumoniae multirresistente"
++ "esp":"Gram-positive, including MRSA, VRE and MDR S. pneumoniae"
+- "esp":"gramnegativas, incluidas A. baumannii y P. aeruginosa multirresistentes"
++ "esp":"Gram-negative, including MDR A. baumannii and P. areuginosa"
+- "esp":"grampositivas y gramnegativas"
++ "esp":"Gram-positive and Gram-negative"
+- "esp":"sensibiliza a las bacterias resistentes a carbapenémicos"
++ "esp":"Sensitivizes carbapenem-resistant bacteria"
+- "esp":"grampositivas y Mycoplasma"
++ "esp":"Gram-positive and Mycoplasma"
+- "esp":"sobre todo gramnegativas, cepas multirresistentes incluidas"
++ "esp":"Mainly Gram-negative, including MDR strains"
+- "esp":"gramnegativas"
++ "esp":"Gram-negative"
+- "esp":"grampositivas, incluidos enterococos resistentes a vancomicina"
++ "esp":"Gram-positive, including VRE"
+- "esp":"sensibiliza a las bacterias resistentes a betalactámicos"
++ "esp":"Sensitivizes β-lactam-resistant bacteria"
+- "esp":"grampositivas"
++ "esp":"Gram-positive"
+- "esp":"sobre todo grampositivas"
++ "esp":"Mainly gram-positive"
+- "esp":"grampositivas, SARM incluido"
++ "esp":"Gram-positive, including MRSA"
+- "esp":"grampositivas, algunas gramnegativas y micoplasmas"
++ "esp":"Gram-positive, certain Gram-negative and mycoplasma"
+- "esp":"sobre todo gramnegativas y algunas grampositivas"
++ "esp":"Mainly Gram-negative and certain Gram-positive"
+- "esp":"anaerobios, neiserias y estreptococos"
++ "esp":"Anaerobes, neisseriae and streptococci"
+- "esp":"grampositivas y Mycobacterium, cepas multirresistentes incluidas"
++ "esp":"Gram-positive and Mycobacterium, including MDR strains"
+- "esp":"grampositivas y gramnegativas, cepas multirresistentes incluidas"
++ "esp":"Gram-positive and Gram-negative, including MDR strains"
+- "esp":"grampositivas, gramnegativas y Mycoplasma"
++ "esp":"Gram-positive, Gram-negative and Mycoplasma"
+- "esp":"sobre todo gramnegativas (multirresistentes incluidas) y algunas grampositivas"
++ "esp":"Mainly Gram-negative (including MDR) and certain Gram-positive"
+- "esp":"grampositivas, cepas multirresistentes incluidas"
++ "esp":"Gram-positive, including MDR strains"
+- "esp":"grampositivas y algunas gramnegativas"
++ "esp":"Gram-positive and certain Gram-negative"
+- "esp":"gramnegativas, cepas multirresistentes incluidas"
++ "esp":"Gram-negative, including MDR"
+- "esp":"Mycobacterium multirresistente"
++ "esp":"MDR Mycobacterium"
+- "mec":"producción de especies reactivas de oxígeno dentro de la bacteria"
++ "mec":"ROS production inside bacterial cells"
+- "mec":"inhibición de la seril-ARNt-sintetasa"
++ "mec":"Seryl t-RNA synthetase inhibition"
+- "mec":"inhibición de la síntesis de peptidoglicano y de ácidos teicoicos de pared"
++ "mec":"Inhibition of peptidoglycan and wall teichoic acid biosyntheses"
+- "mec":"inhibición de la síntesis de proteínas"
++ "mec":"Inhibition of protein synthesis"
+- "mec":"inhibición de la peptidasa señal bacteriana de tipo I"
++ "mec":"Inhibition of type I bacterial signal peptidase"
+- "mec":"inhibición de las metalo-betalactamasas"
++ "mec":"Inhibition of bacterial metallo-β-lactamases"
+- "mec":"daño en la membrana citoplasmática"
++ "mec":"Damage in microbial cytoplasmic membrane"
+- "mec":"formación de poros en la membrana y desintegración de la pared celular"
++ "mec":"Membrane pore formation and cell wall disintegration"
+- "mec":"desorganización de la membrana citoplasmática"
++ "mec":"Disruption of the cytoplasmic membrane"
+- "mec":"inhibición de la síntesis de la pared celular"
++ "mec":"Inhibition of bacterial cell wall synthesis"
+- "mec":"inhibición de la formación de la pared celular"
++ "mec":"Inhibition of bacterial cell wall formation"
+- "mec":"inhibición de las betalactamasas"
++ "mec":"β-lactamase inhibitor"
+- "mec":"inhibición de la ADN-girasa"
++ "mec":"Inhibition of DNA gyrase"
+- "mec":"inhibición de la síntesis de proteínas, ADN y ARN"
++ "mec":"Inhibition of protein, DNA and RNA synthesis"
+- "mec":"deslocaliza las proteínas periféricas de membrana implicadas en la división celular y en la síntesis de la envoltura"
++ "mec":"Delocalizes peripheral membrane proteins involved in cell division and cell envelope synthesis"
+- "mec":"inhibición de la transcripción temprana"
++ "mec":"Inhibition of early transcription"
+- "mec":"inhibición de la quinol-oxidasa y producción de especies reactivas de oxígeno"
++ "mec":"Inhibition of bacterial quinol oxidase/ROS production"
+- "mec":"inhibición de la adhesión al tejido del hospedador y de la ADN-helicasa"
++ "mec":"Inhibition of adhesion to host tissue and DNA helicase"
+- "mec":"inhibición de la ribonucleasa P"
++ "mec":"Inhibition of ribonuclease P"
+- "mec":"inhibición de la síntesis de la pared celular y activación del sistema autolítico endógeno"
++ "mec":"Inhibition of cell wall synthesis and activation of the endogenous autolytic system"
+- "mec":"inhibición de la traducción"
++ "mec":"Inhibition of translation"
+- "mec":"daño en la pared y en la membrana celular"
++ "mec":"Damage in the structure of the bacterial cell wall and cell membrane"
+- "mec":"inhibición de la movilidad, la adhesión, el quorum sensing, la biopelícula, la expresión de genes flagelares y la actividad hemolítica"
++ "mec":"Inhibition of motility, adhesion, quorum sensing, biofilm formation, flagellar gene expression and hemolytic activity"
+- "mec":"inhibición de la síntesis de ARN dependiente de ADN"
++ "mec":"Inhibition of DNA-dependent RNA synthesis"
+- "mec":"inhibición de la formación de biopelícula"
++ "mec":"Inhibition of biofilm formation"
+- "mec":"daño en la membrana citoplasmática o inhibición de la división celular"
++ "mec":"Damage in microbial cytoplasmic membrane or cell division inhibition"
+- "mec":"digestión de la pared celular por autolisinas"
++ "mec":"Causes digestion of the cell wall by autolysins"
+- "mec":"inhibición de la síntesis de proteínas y desestabilización de la membrana"
++ "mec":"Inhibition of protein synthesis and membrane destabilization"
+- "mec":"inhibición de la síntesis de peptidoglicano y lipopolisacárido"
++ "mec":"Inhibition of peptidoglycan and lipopolysaccharide synthesis"
+- "org":"abundante en Camellia sinensis"
++ "org":"Abundant in Camellia sinensis"
+- "org":"hongo endófito de una ramilla de Neomirandea angularis"
++ "org":"Endophytic fungus isolated from the twig of Neomirandea angularis"
+- "org":"abundante en Punica granatum"
++ "org":"Abundant in Punica granatum"
+- "org":"ubicuo en las plantas"
++ "org":"Ubiquitous in plants"
+- "org":"abundante en uvas, frutos del bosque y legumbres"
++ "org":"Abundant in grapes, berries and legumes"
+- "org":"Streptomyces (varias especies)"
++ "org":"Streptomyces (multiple species)"
+- "parte":"corteza del fruto"
++ "parte":"fruit peel"
+- "parte":"flores"
++ "parte":"flowers"
+- "parte":"hojas"
++ "parte":"leaves"
+- "parte":"parte aérea"
++ "parte":"aerial parts"
+- "parte":"planta entera"
++ "parte":"whole plant"
+- "prep":"acetato de etilo"
++ "prep":"ethyl acetate"
+- "prep":"acetona"
++ "prep":"acetone"
+- "prep":"agua"
++ "prep":"water"
+- "prep":"cloroformo"
++ "prep":"chloroform"
+- "prep":"etanol"
++ "prep":"ethanol"
+- "prep":"hexano"
++ "prep":"hexane"
+- "prep":"hidroalcohólico"
++ "prep":"hydroalcoholic"
+- "prep":"hidroalcohólico (45% etanol)"
++ "prep":"hydroalcoholic (45% ethanol)"
+- "prep":"hidroalcohólico (80% metanol)"
++ "prep":"hydroalcoholic (80% methanol)"
+- "prep":"metanol"
++ "prep":"methanol"
+- "cepa":"SARM (clínico)"
++ "cepa":"MRSA (clinical)"
+- "cepa":"SASM (clínico)"
++ "cepa":"MSSA (clinical)"
+- "cepa":"SARM, 50 aislados clínicos"
++ "cepa":"MRSA, 50 clinical isolates"
+- "cepa":"SASM, 50 aislados clínicos"
++ "cepa":"MSSA, 50 clinical isolates"
+- "nota":"media de 50 aislados"
++ "nota":"mean of 50 isolates"
+- "medida":"CMI50"
++ "medida":"MIC50"
+- "medida":"CMI"
++ "medida":"MIC"
+- "tipo":"planta"
++ "tipo":"plant"
+- "tipo":"actinomiceto"
++ "tipo":"actinomycete"
+- "tipo":"hongo"
++ "tipo":"fungus"
+- "tipo":"insecto"
++ "tipo":"insect"
+- "tipo":"reptil"
++ "tipo":"reptile"
+- "tipo":"arácnido"
++ "tipo":"arachnid"
+- "tipo":"betaproteobacteria"
++ "tipo":"betaproteobacterium"
+- "uso":"acuicultura"
++ "uso":"aquaculture"
+- "uso":"agricultura e industria"
++ "uso":"agriculture and industry"
+- "uso":"en investigación para uso médico"
++ "uso":"in research for medical use"
+- "uso":"investigación"
++ "uso":"research"
+- "uso":"medicina"
++ "uso":"medicine"
+- "uso":"medicina y veterinaria"
++ "uso":"medicine and veterinary"
+- "uso":"sus derivados, en medicina"
++ "uso":"derivatives used in medicine"
+- "uso":"tecnología de alimentos"
++ "uso":"food technology"
+- "uso":"veterinaria"
++ "uso":"veterinary"
+- "uso":"veterinaria e investigación"
++ "uso":"veterinary and research"
+- "uso":"veterinaria y producción vegetal"
++ "uso":"veterinary and plant production"
+- "diana":"estrés oxidativo"
++ "diana":"oxidative stress"
+- "diana":"membrana"
++ "diana":"membrane"
+- "diana":"pared celular"
++ "diana":"cell wall"
+- "diana":"pared y membrana"
++ "diana":"cell wall and membrane"
+- "diana":"síntesis de proteínas"
++ "diana":"protein synthesis"
+- "diana":"virulencia y biopelícula"
++ "diana":"virulence and biofilm"
+- "diana":"ácidos nucleicos"
++ "diana":"nucleic acids"
+- "compT":"Tabla 1"
++ "compT":"Table 1"
+- "compT":"datos propios"
++ "compT":"own data"
+- "tab":"Tabla 1"
++ "tab":"Table 1"
+- "tab":"datos propios"
++ "tab":"own data"
+
+- content="Base de datos abierta de concentraciones mínimas inhibitorias de extractos vegetales y de productos naturales antibacterianos, con su organismo productor, su espectro y su mecanismo de acción. Cada dato enlaza con el estudio original. Se filtra, se representa y se descarga en CSV."
++ content="Open database of minimum inhibitory concentrations of plant extracts and antibacterial natural products, with their producing organism, spectrum and mechanism of action. Every record links to the original study. It can be filtered, plotted and downloaded as CSV."
+- content="Base de datos de actividad antibacteriana de productos naturales y extractos de plantas: concentración mínima inhibitoria (CMI, MIC) en mg/mL frente a bacterias grampositivas y gramnegativas, organismo productor, espectro de actividad y mecanismo de acción (pared celular, membrana, síntesis de proteínas, ácidos nucleicos). Datos recopilados de revisiones publicadas con revisión por pares, cada fila enlazada a su estudio primario por DOI. Incluye especies de Cistus, Punica granatum y 68 productos naturales de actinomicetos, hongos, insectos y plantas. Descargable en CSV. También llamada base de datos de CMI, MIC database, antibacterial natural products database."
++ content="Database of the antibacterial activity of natural products and plant extracts: minimum inhibitory concentration (MIC) in mg/mL against Gram-positive and Gram-negative bacteria, producing organism, spectrum of activity and mechanism of action (cell wall, membrane, protein synthesis, nucleic acids). Data compiled from published peer-reviewed reviews, each row linked to its primary study by DOI. It includes Cistus species, Punica granatum and 68 natural products from actinomycetes, fungi, insects and plants. Downloadable as CSV. Also known as MIC database, antibacterial natural products database."
+- content="Actividad antibacteriana de productos naturales · Base de datos"
++ content="Antibacterial activity of natural products · Database"
+- content="174 concentraciones mínimas inhibitorias y 68 productos naturales antibacterianos con su mecanismo de acción. Cada dato enlaza con el estudio original. Se filtra, se representa y se descarga en CSV."
++ content="174 minimum inhibitory concentrations and 68 antibacterial natural products with their mechanism of action. Every record links to the original study. It can be filtered, plotted and downloaded as CSV."
+- content="es_ES"
++ content="en_US"
+- >Actividad antibacteriana de productos naturales · Base de datos<
++ >Antibacterial activity of natural products · Database<
+- aria-label="Secciones"
++ aria-label="Sections"
+- placeholder="planta, bacteria, disolvente…"
++ placeholder="plant, bacterium, solvent…"
+- placeholder="producto, organismo, mecanismo…"
++ placeholder="product, organism, mechanism…"
+- >Actividad antibacteriana de productos naturales<
++ >Antibacterial activity of natural products<
+- >Concentraciones mínimas inhibitorias de extractos de plantas y productos naturales antibacterianos con su mecanismo de acción, recogidos de artículos publicados. Cada dato conserva el enlace al estudio que lo midió.<
++ >Minimum inhibitory concentrations of plant extracts and antibacterial natural products with their mechanism of action, collected from published articles. Every record keeps the link to the study that measured it.<
+- >medidas de actividad<
++ >activity measurements<
+- >especies bacterianas<
++ >bacterial species<
+- >plantas estudiadas<
++ >plants studied<
+- >productos naturales<
++ >natural products<
+- >estudios primarios<
++ >primary studies<
+- >Los datos están dentro de esta página: se filtran y se dibujan en tu navegador, sin servidor y sin registro. Puedes guardar el archivo y seguir usándola sin conexión.<
++ >The data are inside this page: they are filtered and plotted in your browser, with no server and no sign-up. You can save the file and keep using it offline.<
+- >Medidas de actividad<
++ >Activity measurements<
+- >Cada fila es una concentración mínima inhibitoria publicada: un extracto, una bacteria y un valor. Pulsa una cabecera para ordenar y el número de la fuente para ir al artículo.<
++ >Each row is a published minimum inhibitory concentration: an extract, a bacterium and a value. Click a header to sort, and the source to go to the article.<
+- >Buscar<
++ >Search<
+- >Planta<
++ >Plant<
+- >Bacteria<
++ >Bacterium<
+- >Preparación<
++ >Preparation<
+- >Parte usada<
++ >Part used<
+- >Tinción de Gram<
++ >Gram stain<
+- >Todas<
++ >All<
+- >Gram +<
++ >Gram +<
+- >Gram −<
++ >Gram −<
+- >Medida<
++ >Measurement<
+- >CMI<
++ >MIC<
+- >CMI<sub>50</sub><
++ >MIC<sub>50</sub><
+- >Valor máximo: <b id="fMaxV">sin límite</b><
++ >Maximum value: <b id="fMaxV">no limit</b><
+- Solo los datos medidos en mis estudios<
++ Only data measured in my own studies<
+- >Quitar los filtros<
++ >Clear the filters<
+- >Parte<
++ >Part<
+- >Gram<
++ >Gram<
+- >Valor (mg/mL)<
++ >Value (mg/mL)<
+- >Fuente<
++ >Source<
+- ><b>Los valores de estudios distintos no son directamente comparables.</b> Cambian el método (microdilución o difusión), el inóculo, el disolvente, la parte de la planta y la forma de preparar el extracto. Úsalos para ver órdenes de magnitud y para localizar el trabajo original, no para construir un ranking.<
++ ><b>Values from different studies are not directly comparable.</b> The method (microdilution or diffusion), the inoculum, the solvent, the plant part and the way the extract was prepared all differ. Use them to see orders of magnitude and to find the original work, not to build a ranking.<
+- >Figuras<
++ >Figures<
+- >Se dibujan con las filas que has dejado tras filtrar, así que cambian al cambiar los filtros. Puedes descargarlas en SVG para el artículo.<
++ >They are drawn with the rows left after filtering, so they change as the filters change. You can download them as SVG for a paper.<
+- >Reparto de los valores por bacteria<
++ >Spread of the values by bacterium<
+- >Cada punto es una medida. La escala es logarítmica porque los valores van de milésimas a decenas de mg/mL. La línea vertical marca la mediana de cada bacteria.<
++ >Each point is one measurement. The scale is logarithmic because the values run from thousandths to tens of mg/mL. The vertical line marks the median of each bacterium.<
+- >Gram positiva<
++ >Gram positive<
+- >Gram negativa<
++ >Gram negative<
+- >Descargar en SVG<
++ >Download as SVG<
+- >Medidas por planta<
++ >Measurements per plant<
+- >Cuántas medidas hay de cada especie en la selección actual.<
++ >How many measurements there are for each species in the current selection.<
+- >Medidas por preparación<
++ >Measurements per preparation<
+- >Con qué se extrajo. El disolvente condiciona qué compuestos se recuperan y, por tanto, la actividad.<
++ >What the extract was made with. The solvent determines which compounds are recovered and therefore the activity.<
+- >Productos naturales y mecanismos<
++ >Natural products and mechanisms<
+- >Antibacterianos de origen natural, con el organismo que los produce, su espectro y la diana sobre la que actúan. Los textos están traducidos de la tabla publicada.<
++ >Antibacterials of natural origin, with the organism that produces them, their spectrum and the target they act on. The texts come from the published table.<
+- >Tipo de productor<
++ >Type of producer<
+- >Uso<
++ >Use<
+- >Diana<
++ >Target<
+- >Producto<
++ >Product<
+- >Lo produce<
++ >Produced by<
+- >Tipo<
++ >Type<
+- >Espectro<
++ >Spectrum<
+- >Mecanismo<
++ >Mechanism<
+- >Descargas<
++ >Downloads<
+- >En CSV con punto y coma, que es lo que espera Excel en español. Las referencias salen en BibTeX, listas para el gestor bibliográfico.<
++ >As comma-separated CSV, with a point as the decimal mark. The references come as BibTeX, ready for a reference manager.<
+- >Datos<
++ >Data<
+- >La tabla filtrada o la tabla completa, con la referencia de cada fila.<
++ >The filtered table or the full table, with the reference of each row.<
+- >Medidas filtradas<
++ >Filtered measurements<
+- >Medidas, todas<
++ >All measurements<
+- >Productos naturales<
++ >Natural products<
+- >Referencias<
++ >References<
+- >Los estudios primarios de los que salen los datos, con su DOI cuando consta.<
++ >The primary studies the data come from, with their DOI where available.<
+- >BibTeX de las fuentes<
++ >BibTeX of the sources<
+- >RIS de las fuentes<
++ >RIS of the sources<
+- >De dónde salen los datos<
++ >Where the data come from<
+- >Nada está inventado ni estimado: cada fila se transcribió de una tabla publicada y conserva el enlace a quien la midió.<
++ >Nothing is invented or estimated: every row was transcribed from a published table and keeps the link to whoever measured it.<
+- >Fuentes de la recopilación<
++ >Sources of the compilation<
+- >Recopilado de<
++ >Compiled from<
+- >Qué aporta<
++ >What it contributes<
+- >Filas<
++ >Rows<
+- >Licencia<
++ >License<
+- >Las tres fuentes se publicaron en acceso abierto con licencia Creative Commons de atribución (CC BY 4.0), que permite reutilizar sus tablas citando el original. Los datos recopilados aquí se ofrecen con esa misma licencia; el código de la página, con licencia MIT.<
++ >The three sources were published open access under a Creative Commons Attribution license (CC BY 4.0), which allows their tables to be reused with credit to the original. The data compiled here are offered under that same license; the code of the page, under the MIT license.<
+- >Cómo citar esta base de datos<
++ >How to cite this database<
+- >Copiar la cita<
++ >Copy citation<
+- >Cita además el estudio primario del dato concreto que uses: es quien hizo la medida.<
++ >Also cite the primary study of the particular record you use: that is who made the measurement.<
+- >Qué no es<
++ >What it is not<
+- >No es una revisión sistemática: recoge las tablas de tres artículos concretos, no toda la literatura.<
++ >It is not a systematic review: it collects the tables of three specific articles, not the whole literature.<
+- >No normaliza los métodos. Dos valores de la misma bacteria pueden venir de protocolos distintos.<
++ >It does not standardize the methods. Two values for the same bacterium may come from different protocols.<
+- >Los extractos no son compuestos puros: la actividad depende de la composición, que cambia con la recolección, el secado y la extracción.<
++ >Extracts are not pure compounds: the activity depends on the composition, which changes with harvesting, drying and extraction.<
+- >Las medidas marcadas como CMI<sub>50</sub> son la concentración que inhibe al 50 % de los aislados ensayados, no la de un solo aislado.<
++ >Measurements marked as MIC<sub>50</sub> are the concentration that inhibits 50% of the isolates tested, not that of a single isolate.<
+- ><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>; datos con <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license">CC BY 4.0</a>. Esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>; data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. This page is a single file you can save, inspect and modify.<
+- "name": "Actividad antibacteriana de productos naturales"
++ "name": "Antibacterial activity of natural products"
+- "description": "Concentraciones mínimas inhibitorias de extractos vegetales frente a bacterias patógenas, y productos naturales antibacterianos con su organismo productor, espectro y mecanismo de acción. Recopilado de revisiones publicadas con revisión por pares; cada registro conserva el enlace a su estudio primario."
++ "description": "Minimum inhibitory concentrations of plant extracts against pathogenic bacteria, and antibacterial natural products with their producing organism, spectrum and mechanism of action. Compiled from published peer-reviewed reviews; every record keeps the link to its primary study."
+- "inLanguage": "es"
++ "inLanguage": "en"
+- "name": "Base de datos de actividad antibacteriana"
++ "name": "Antibacterial activity database"
+- "description": "Filtra, representa y descarga datos publicados de actividad antibacteriana de productos naturales. Gratis, sin registro y sin que los datos salgan del navegador."
++ "description": "Filter, plot and download published data on the antibacterial activity of natural products. Free, no sign-up, and the data never leave the browser."
+- "name": "Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche (IDiBE), Universidad Miguel Hernández"
++ "name": "Institute of Research, Development and Innovation in Healthcare Biotechnology of Elche (IDiBE), Miguel Hernández University"
+- 'es-ES'
++ 'en-US'
+- >propio<
++ >own<
+- >Ningún dato cumple estos filtros.<
++ >No record matches these filters.<
+- 'medida'
++ 'measurement'
+- 'medidas'
++ 'measurements'
+- } de $
++ } of $
+- ` · mediana <
++ ` · median <
+- > · de $
++ > · from $
+- `Especies bacterianas en la selección: $
++ `Bacterial species in the selection: $
+- }. Estudios primarios: $
++ }. Primary studies: $
+- >Ningún producto cumple estos filtros.<
++ >No product matches these filters.<
+- 'producto'
++ 'product'
+- 'productos'
++ 'products'
+- >Hacen falta al menos dos medidas con valor numérico.<
++ >At least two measurements with a numeric value are needed.<
+- 'Reparto de las concentraciones mínimas inhibitorias por bacteria'
++ 'Spread of the minimum inhibitory concentrations by bacterium'
+- 'Concentración mínima inhibitoria (mg/mL, escala logarítmica)'
++ 'Minimum inhibitory concentration (mg/mL, logarithmic scale)'
+- } medidas en $
++ } measurements in $
+- 'especie bacteriana'
++ 'bacterial species'
+- 'especies bacterianas'
++ 'bacterial species'
+- }. La marca gris señala la mediana de las bacterias con tres medidas o más.`
++ }. The grey mark shows the median of the bacteria with three or more measurements.`
+- >Sin datos con estos filtros.<
++ >No data with these filters.<
+- 'Número de medidas por especie de planta'
++ 'Number of measurements per plant species'
+- 'Número de medidas por preparación'
++ 'Number of measurements per preparation'
+- 'Planta'
++ 'Plant'
+- 'Parte usada'
++ 'Part used'
+- 'Preparacion'
++ 'Preparation'
+- 'Bacteria'
++ 'Bacterium'
+- 'Cepa'
++ 'Strain'
+- 'Gram'
++ 'Gram'
+- 'Valor'
++ 'Value'
+- 'Operador'
++ 'Operator'
+- 'Unidad'
++ 'Unit'
+- 'Medida'
++ 'Measurement'
+- 'Nota'
++ 'Note'
+- 'Referencia'
++ 'Reference'
+- 'DOI de la referencia'
++ 'DOI of the reference'
+- 'Recopilado de'
++ 'Compiled from'
+- 'Producto'
++ 'Product'
+- 'Lo produce'
++ 'Produced by'
+- 'Tipo'
++ 'Type'
+- 'Espectro'
++ 'Spectrum'
+- 'Mecanismo'
++ 'Mechanism'
+- 'Diana'
++ 'Target'
+- 'Uso'
++ 'Use'
+- 'Ref'
++ 'Ref'
+- 'Anon'
++ 'Anon'
+- 'Sin titulo'
++ 'No title'
+- '  note = {Sin DOI}'
++ '  note = {No DOI}'
+- `Álvarez-Martínez FJ. Actividad antibacteriana de productos naturales: base de datos [conjunto de datos]. Versión $
++ `Álvarez-Martínez FJ. Antibacterial activity of natural products: a database [data set]. Version $
+- '  title = {{Actividad antibacteriana de productos naturales: base de datos}},'
++ '  title = {{Antibacterial activity of natural products: a database}},'
+- '  note = {Conjunto de datos y aplicación web},'
++ '  note = {Data set and web application},'
+- 'TI  - Actividad antibacteriana de productos naturales: base de datos'
++ 'TI  - Antibacterial activity of natural products: a database'
+- 'Copiada'
++ 'Copied'
+- 'Copiar la cita'
++ 'Copy citation'
+- 'Todas'
++ 'All'
+- 'Todos'
++ 'All'
+- 'sin límite'
++ 'no limit'
+- >Las dos tablas completas están además como archivo fijo, para enlazarlas o leerlas desde un programa: <a href="actividad-antibacteriana.csv">actividad-antibacteriana.csv</a> y <a href="productos-naturales.csv">productos-naturales.csv</a>.<
++ >Both full tables are also available as fixed files, to link to or read from a program: <a href="antibacterial-activity.csv">antibacterial-activity.csv</a> and <a href="natural-products.csv">natural-products.csv</a>.<

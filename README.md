@@ -7,13 +7,15 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Diez páginas, cada una en un único archivo con todo dentro:
+Once páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
 - `en/index.html` y `en/cv/index.html`, las versiones en inglés de las dos
   anteriores, servidas en <https://f-j-a-m.github.io/en/> y
   <https://f-j-a-m.github.io/en/cv/>.
+- `ricecycle/index.html`, la página del proyecto RiceCycle, solo en inglés, servida en
+  <https://f-j-a-m.github.io/ricecycle/>.
 - `aireviewer/index.html`, la herramienta AIReviewer, servida en
   <https://f-j-a-m.github.io/aireviewer/>. La acompaña `cistus-ejemplo.csv`, con
   los datos del botón de ejemplo.
@@ -33,7 +35,7 @@ Diez páginas, cada una en un único archivo con todo dentro:
 No hay dependencias, ni instalación, ni paso de compilación: editar el archivo y
 guardarlo es todo lo que hace falta para cambiar la página.
 
-La portada presenta las herramientas, primero las de uso más general y las que
+La portada presenta el proyecto en curso y las herramientas, primero las de uso más general y las que
 más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer y el Optimizador de extracciones están en este
 repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
 dominio:
@@ -88,6 +90,28 @@ con `hreflang` y un enlace «English» en la cabecera.
   el bloque `application/ld+json` de las portadas y los currículums.
 - Los datos estructurados de los artículos los genera cada currículum a partir de
   su propia lista: no hay que tocarlos.
+
+## RiceCycle
+
+`ricecycle/index.html` presenta el proyecto a posibles colaboradores y al público.
+Está solo en inglés y se escribe a mano: no pasa por `traduccion/`.
+
+**No debe contener resultados sin publicar.** Todo lo que cuenta es público
+(título, financiación, prensa) o conocimiento general, y las cifras de contexto
+llevan su fuente al final de la página. Los dibujos son conceptuales y lo dicen.
+
+- Los colores significan siempre lo mismo: azul, agua; verde, cultivo; dorado,
+  paja; rojo, compuestos bioactivos.
+- Las etapas del ciclo son los bloques `<div class="pan">`. `data-w` y `data-n`
+  son su posición en el dibujo ancho y en el de móvil.
+- Los textos de cada mes están en `MES`; los de cada tipo de colaborador, en `ROL`.
+- `EMAIL` está vacío a propósito. Si se rellena, aparece un botón «Send by email»
+  junto al de LinkedIn.
+- Al imprimir sale solo la hoja resumen en A4 (`<section class="sheet">`), no la
+  página. Si cambia un dato, hay que cambiarlo también ahí.
+- El código QR apunta a <https://f-j-a-m.github.io/ricecycle/>. Si cambia la
+  dirección, hay que volver a generarlo en los dos sitios donde aparece.
+- No lleva logotipos de la Fundación ni de la Comunidad SABE, solo su nombre.
 
 ## AIReviewer
 

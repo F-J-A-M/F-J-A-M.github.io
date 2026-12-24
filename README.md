@@ -149,8 +149,8 @@ naturales antibacterianos. No es una revisión sistemática: son las tablas de
 tres artículos publicados en acceso abierto con licencia CC BY, transcritas y
 normalizadas. Los firman, además de Francisco Javier Álvarez-Martínez, Enrique
 Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez;
-la página da los autores de cada artículo, los menciona junto a la cita y pide
-citar también esos artículos.
+los cinco figuran como autores de la base de datos. La página da los autores de
+cada artículo y pide citar también esos artículos.
 
 | Fuente | Qué aporta |
 |---|---|

@@ -608,8 +608,8 @@ destino: antibacterianos/en/index.html
 + 'No title'
 - '  note = {Sin DOI}'
 + '  note = {No DOI}'
-- `Álvarez-Martínez FJ. Actividad antibacteriana de productos naturales: base de datos [conjunto de datos]. Versión $
-+ `Álvarez-Martínez FJ. Antibacterial activity of natural products: a database [data set]. Version $
+- `Álvarez-Martínez FJ, Barrajón-Catalán E, Borrás-Rocher F, Micol V, Rodríguez JC. Actividad antibacteriana de productos naturales: base de datos [conjunto de datos]. Versión $
++ `Álvarez-Martínez FJ, Barrajón-Catalán E, Borrás-Rocher F, Micol V, Rodríguez JC. Antibacterial activity of natural products: a database [data set]. Version $
 - '  title = {{Actividad antibacteriana de productos naturales: base de datos}},'
 + '  title = {{Antibacterial activity of natural products: a database}},'
 - '  note = {Conjunto de datos y aplicación web},'
@@ -640,3 +640,5 @@ destino: antibacterianos/en/index.html
 # Imagen al compartir el enlace
 - img/tarjeta-antibacterianos.png
 + img/tarjeta-antibacterianos-en.png
+~ Rodríguez, Juan Carlos
+~ Rodríguez JC

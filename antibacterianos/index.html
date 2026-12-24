@@ -35,12 +35,12 @@
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "isAccessibleForFree": true,
    "keywords": ["actividad antibacteriana", "concentración mínima inhibitoria", "productos naturales", "polifenoles", "Cistus", "resistencia a antibióticos", "mecanismo de acción"],
-   "creator": {"@id": "https://f-j-a-m.github.io/#person"},
-   "contributor": [
-    {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
-    {"@type": "Person", "name": "Fernando Borrás-Rocher"},
-    {"@type": "Person", "name": "Vicente Micol"},
-    {"@type": "Person", "name": "Juan Carlos Rodríguez"}
+   "creator": [
+    {"@id": "https://f-j-a-m.github.io/#person"},
+    {"@type": "Person", "name": "Enrique Barrajón-Catalán", "sameAs": "https://orcid.org/0000-0001-8113-0795"},
+    {"@type": "Person", "name": "Fernando Borrás-Rocher", "sameAs": "https://orcid.org/0000-0002-5519-4573"},
+    {"@type": "Person", "name": "Vicente Micol", "sameAs": "https://orcid.org/0000-0001-8089-0696"},
+    {"@type": "Person", "name": "Juan Carlos Rodríguez", "sameAs": "https://orcid.org/0000-0001-8007-5739"}
    ],
    "isBasedOn": ["https://doi.org/10.3390/antibiotics12020327", "https://doi.org/10.3390/biomedicines8100405", "https://doi.org/10.1038/s41598-020-80003-y"],
    "distribution": [
@@ -403,7 +403,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const D=JSON.parse($('datos').textContent);
 const ACT=D.act,NP=D.np,REFS=D.refs,FTE=D.fuentes;
 const DOI='10.5281/zenodo.25580263'; // DOI de todas las versiones en Zenodo, sin https://doi.org/
-const WEB='https://f-j-a-m.github.io/antibacterianos/',ANIO='2026',VER='1.0';
+const WEB='https://f-j-a-m.github.io/antibacterianos/',ANIO='2026',VER='1.0.1';
 const num=v=>v==null?'—':v.toLocaleString('es-ES',{maximumFractionDigits:v<0.01?4:v<1?3:v<10?2:1});
 const PLURAL=(n,a,b)=>n===1?a:b;
 
@@ -672,13 +672,13 @@ function bajaSvg(id,nombre){
 (function(){
  const dir=DOI?'https://doi.org/'+DOI:WEB,t=$('citaT'),a=document.createElement('a');
  a.href=dir;a.textContent=dir;a.style.color='inherit';
- t.textContent=`Álvarez-Martínez FJ. Actividad antibacteriana de productos naturales: base de datos [conjunto de datos]. Versión ${VER}. ${ANIO}. `;
+ t.textContent=`Álvarez-Martínez FJ, Barrajón-Catalán E, Borrás-Rocher F, Micol V, Rodríguez JC. Actividad antibacteriana de productos naturales: base de datos [conjunto de datos]. Versión ${VER}. ${ANIO}. `;
  t.appendChild(a);
- const bib=['@misc{AlvarezMartinez'+ANIO+'Antibacterianos,','  author = {Álvarez-Martínez, Francisco Javier},',
+ const bib=['@misc{AlvarezMartinez'+ANIO+'Antibacterianos,','  author = {Álvarez-Martínez, Francisco Javier and Barrajón-Catalán, Enrique and Borrás-Rocher, Fernando and Micol, Vicente and Rodríguez, Juan Carlos},',
   '  title = {{Actividad antibacteriana de productos naturales: base de datos}},','  year = {'+ANIO+'},',
   '  version = {'+VER+'},','  note = {Conjunto de datos y aplicación web},']
   .concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n');
- const ris=['TY  - DATA','AU  - Álvarez-Martínez, Francisco Javier','TI  - Actividad antibacteriana de productos naturales: base de datos','PY  - '+ANIO]
+ const ris=['TY  - DATA','AU  - Álvarez-Martínez, Francisco Javier','AU  - Barrajón-Catalán, Enrique','AU  - Borrás-Rocher, Fernando','AU  - Micol, Vicente','AU  - Rodríguez, Juan Carlos','TI  - Actividad antibacteriana de productos naturales: base de datos','PY  - '+ANIO]
   .concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
  $('citaCopy').addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(t.textContent);e.target.textContent='Copiada';setTimeout(()=>e.target.textContent='Copiar la cita',1600)}

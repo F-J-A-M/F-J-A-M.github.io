@@ -7,7 +7,7 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Once páginas, cada una en un único archivo con todo dentro:
+Doce páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
@@ -16,6 +16,8 @@ Once páginas, cada una en un único archivo con todo dentro:
   <https://f-j-a-m.github.io/en/cv/>.
 - `ricecycle/index.html`, la página del proyecto RiceCycle, solo en inglés, servida en
   <https://f-j-a-m.github.io/ricecycle/>.
+- `navidad/index.html`, la felicitación de Navidad, servida en
+  <https://f-j-a-m.github.io/navidad/>. No está enlazada desde la portada.
 - `aireviewer/index.html`, la herramienta AIReviewer, servida en
   <https://f-j-a-m.github.io/aireviewer/>. La acompaña `cistus-ejemplo.csv`, con
   los datos del botón de ejemplo.
@@ -112,6 +114,26 @@ llevan su fuente al final de la página. Los dibujos son conceptuales y lo dicen
 - El código QR apunta a <https://f-j-a-m.github.io/ricecycle/>. Si cambia la
   dirección, hay que volver a generarlo en los dos sitios donde aparece.
 - No lleva logotipos de la Fundación ni de la Comunidad SABE, solo su nombre.
+
+## Felicitación de Navidad
+
+`navidad/index.html` es una felicitación interactiva: un copo de nieve que, al bajar
+la cámara, resulta ser un árbol. Es la misma figura en 3D: los pisos del árbol
+ramifican todos en los mismos radios y, vistos desde arriba, se superponen en un
+copo. Está escrita en WebGL 2, sin librerías.
+
+- **Dedicarla.** El nombre va en la dirección, detrás de `#`, con guiones bajos por
+  espacios: <https://f-j-a-m.github.io/navidad/#Ana_y_Luis>. De cada nombre sale
+  siempre el mismo copo. Lo que va detrás de `#` no se envía al servidor.
+- **Cambiar los textos.** Las tres frases del principio están en `<div id="voz">` y
+  el deseo final, en `<div id="deseo">`. Para otro año basta con cambiar «2027» ahí.
+- **La figura** se construye en `cultiva()`; el guion y los tiempos, en `cuadro()`.
+- **La música** es «Noche de paz» (F. X. Gruber, 1818), de dominio público, y la
+  genera el navegador. Solo suena si se pulsa «Música».
+- Con «reducir movimiento» activado aparece directamente el árbol, quieto. Sin
+  WebGL 2 se ve la imagen `img/tarjeta-navidad.jpg`, la misma que sale al compartir.
+- Para rehacer esa imagen, abrir `navidad/?foto` a 1200 × 630 y ejecutar en la
+  consola `document.body.className='foto';foto({})`.
 
 ## AIReviewer
 

@@ -98,7 +98,7 @@ texto), agrupa los artículos por temas y exporta las figuras y una tabla en Exc
 Todo se calcula en el navegador.
 
 Los autores originales del cuaderno son Fernando Borrás-Rocher, Enrique
-Barrajón-Catalán y Vicente Micol; la página los menciona junto a la cita.
+Barrajón-Catalán y Vicente Micol, que figuran también como autores del programa.
 
 El archivo tiene tres bloques de código:
 
@@ -123,7 +123,7 @@ Todo se calcula en el navegador.
 
 Nace de otro cuaderno de Python del grupo, para diseños Box-Behnken. Sus autores
 originales son también Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente
-Micol, y la página los menciona junto a la cita.
+Micol, que figuran también como autores en la cita.
 
 El archivo tiene cuatro bloques de código:
 
@@ -149,7 +149,8 @@ naturales antibacterianos. No es una revisión sistemática: son las tablas de
 tres artículos publicados en acceso abierto con licencia CC BY, transcritas y
 normalizadas. Los firman, además de Francisco Javier Álvarez-Martínez, Enrique
 Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez;
-la página da los autores de cada artículo y los menciona junto a la cita.
+la página da los autores de cada artículo, los menciona junto a la cita y pide
+citar también esos artículos.
 
 | Fuente | Qué aporta |
 |---|---|
@@ -259,6 +260,12 @@ porque la página inglesa cita la herramienta con su nombre en inglés.
 Cada DOI de la tabla apunta a todas las versiones; al publicar una nueva, Zenodo
 le da además el suyo. `CITATION.cff` recoge estos datos para el botón «Cite this
 repository» de GitHub; hay que actualizarlo al publicar una versión.
+
+## Uso de inteligencia artificial
+
+Las herramientas están programadas con ayuda de Claude, un modelo de
+inteligencia artificial de Anthropic. Los créditos de cada página lo dicen.
+Del contenido responde Francisco Javier Álvarez-Martínez.
 
 ## Líneas de investigación
 

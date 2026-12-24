@@ -29,6 +29,12 @@ references:
       - family-names: Álvarez-Martínez
         given-names: Francisco Javier
         orcid: https://orcid.org/0000-0002-5275-1282
+      - family-names: Borrás-Rocher
+        given-names: Fernando
+      - family-names: Barrajón-Catalán
+        given-names: Enrique
+      - family-names: Micol
+        given-names: Vicente
   - type: software
     title: Extraction Optimizer / Optimizador de extracciones
     doi: 10.5281/zenodo.25572535
@@ -37,6 +43,12 @@ references:
       - family-names: Álvarez-Martínez
         given-names: Francisco Javier
         orcid: https://orcid.org/0000-0002-5275-1282
+      - family-names: Borrás-Rocher
+        given-names: Fernando
+      - family-names: Barrajón-Catalán
+        given-names: Enrique
+      - family-names: Micol
+        given-names: Vicente
   - type: database
     title: >-
       Antibacterial activity of natural products: a database /

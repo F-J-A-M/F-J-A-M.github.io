@@ -513,8 +513,8 @@ destino: aireviewer/en/index.html
 + 'uncertain articles'
 
 # Créditos
-- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.<
-+ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.<
+- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.<
++ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol. Programmed by Francisco Javier Álvarez-Martínez, who is responsible for the content, with the help of Claude, an artificial intelligence model by Anthropic.<
 ~ Borrás-Rocher
 ~ Barrajón-Catalán
 - >Otras fuentes<

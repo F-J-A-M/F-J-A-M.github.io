@@ -38,13 +38,13 @@
   "price": "0",
   "priceCurrency": "EUR"
  },
- "author": {
-  "@type": "Person",
-  "@id": "https://f-j-a-m.github.io/#person",
-  "name": "Francisco Javier Álvarez-Martínez",
-  "sameAs": "https://orcid.org/0000-0002-5275-1282"
- },
- "contributor": [
+ "author": [
+  {
+   "@type": "Person",
+   "@id": "https://f-j-a-m.github.io/#person",
+   "name": "Francisco Javier Álvarez-Martínez",
+   "sameAs": "https://orcid.org/0000-0002-5275-1282"
+  },
   {"@type": "Person", "name": "Fernando Borrás-Rocher"},
   {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
   {"@type": "Person", "name": "Vicente Micol"}
@@ -368,7 +368,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
   <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
   <p class="hint" style="margin:0 0 12px">This page, as a program, is archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cite the article; the DOI of the program is only needed if you want to point to the version you used.</p>
   <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copy citation</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
-  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.</p>
+  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol. Programmed by Francisco Javier Álvarez-Martínez, who is responsible for the content, with the help of Claude, an artificial intelligence model by Anthropic.</p>
   <details style="margin-top:18px"><summary>How it works and how it differs from the article</summary>
    <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
     <p>The original idea is kept: clean titles and abstracts, reduce each word to its stem (Porter2), weight them with TF-IDF and group the articles with k-means, choosing the number of topics with the silhouette and the elbow.</p>

@@ -486,8 +486,8 @@ destino: antibacterianos/en/index.html
 + >How to cite this database<
 - >Copiar la cita<
 + >Copy citation<
-- >Cita además el estudio primario del dato concreto que uses: es quien hizo la medida.<
-+ >Also cite the primary study of the particular record you use: that is who made the measurement.<
+- >Cita también el artículo del que sale cada dato que uses, que está en la tabla de fuentes, y el estudio primario, que es quien hizo la medida.<
++ >Please also cite the article each value you use comes from, listed in the sources table, and the primary study, which is the one that made the measurement.<
 - >Qué no es<
 + >What it is not<
 - >No es una revisión sistemática: recoge las tablas de tres artículos concretos, no toda la literatura.<
@@ -630,8 +630,8 @@ destino: antibacterianos/en/index.html
 + >Both full tables are also available as fixed files, to link to or read from a program: <a href="antibacterial-activity.csv">antibacterial-activity.csv</a> and <a href="natural-products.csv">natural-products.csv</a>.<
 
 # Créditos
-- ><b>Créditos.</b> Los artículos de los que salen los datos los firman también Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez.<
-+ ><b>Credits.</b> The articles the data come from were co-authored by Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol and Juan Carlos Rodríguez.<
+- ><b>Créditos.</b> Los artículos de los que salen los datos los firman también Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol y Juan Carlos Rodríguez. La base de datos la ha preparado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.<
++ ><b>Credits.</b> The articles the data come from were co-authored by Enrique Barrajón-Catalán, Fernando Borrás-Rocher, Vicente Micol and Juan Carlos Rodríguez. The database was prepared by Francisco Javier Álvarez-Martínez, who is responsible for the content, with the help of Claude, an artificial intelligence model by Anthropic.<
 ~ Borrás-Rocher
 ~ Barrajón-Catalán
 ~ Juan Carlos Rodríguez

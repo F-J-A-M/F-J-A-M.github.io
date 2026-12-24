@@ -38,13 +38,13 @@
   "price": "0",
   "priceCurrency": "EUR"
  },
- "author": {
-  "@type": "Person",
-  "@id": "https://f-j-a-m.github.io/#person",
-  "name": "Francisco Javier Álvarez-Martínez",
-  "sameAs": "https://orcid.org/0000-0002-5275-1282"
- },
- "contributor": [
+ "author": [
+  {
+   "@type": "Person",
+   "@id": "https://f-j-a-m.github.io/#person",
+   "name": "Francisco Javier Álvarez-Martínez",
+   "sameAs": "https://orcid.org/0000-0002-5275-1282"
+  },
   {"@type": "Person", "name": "Fernando Borrás-Rocher"},
   {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
   {"@type": "Person", "name": "Vicente Micol"}
@@ -368,7 +368,7 @@ footer{font-size:14px;color:var(--mut);line-height:1.6}
   <p class="cite" style="margin:8px 0 12px"><span id="citeT">Álvarez-Martínez FJ, Borrás-Rocher F, Micol V, Barrajón-Catalán E. Artificial Intelligence Applied to Improve Scientific Reviews: The Antibacterial Activity of <i>Cistus</i> Plants as Proof of Concept. <i>Antibiotics</i>. 2023;12(2):327.</span> <a href="https://doi.org/10.3390/antibiotics12020327">doi.org/10.3390/antibiotics12020327</a></p>
   <p class="hint" style="margin:0 0 12px">Esta página, como programa, está archivada en Zenodo: <a href="https://doi.org/10.5281/zenodo.25572572">doi.org/10.5281/zenodo.25572572</a>. Cita el artículo; el DOI del programa solo hace falta si quieres señalar la versión que usaste.</p>
   <div class="row" id="citar"><button class="ghost sm" data-copy="citeT">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
-  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.</p>
+  <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.</p>
   <details style="margin-top:18px"><summary>Cómo funciona y en qué cambia respecto al artículo</summary>
    <div style="display:grid;gap:10px;margin-top:12px;max-width:78ch;font-size:15px">
     <p>Se mantiene la idea original: limpiar títulos y resúmenes, reducir cada palabra a su raíz (Porter2), ponderarlas con TF-IDF y agrupar los artículos con k-means, eligiendo el número de temas con la silueta y el codo.</p>

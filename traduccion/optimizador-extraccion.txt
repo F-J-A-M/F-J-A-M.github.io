@@ -377,8 +377,8 @@ destino: optimizador-extraccion/en/index.html
 + >How to cite<
 - >Si te resulta útil en una publicación, cítala así:<
 + >If you find it useful in a publication, please cite it as:<
-- >Álvarez-Martínez FJ. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a><
-+ >Álvarez-Martínez FJ. Extraction Optimizer [web application]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/en/">https://f-j-a-m.github.io/optimizador-extraccion/en/</a><
+- >Álvarez-Martínez FJ, Borrás-Rocher F, Barrajón-Catalán E, Micol V. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a><
++ >Álvarez-Martínez FJ, Borrás-Rocher F, Barrajón-Catalán E, Micol V. Extraction Optimizer [web application]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/en/">https://f-j-a-m.github.io/optimizador-extraccion/en/</a><
 - >Copiar la cita<
 + >Copy citation<
 - "name": "Optimizador de extracciones"
@@ -907,8 +907,8 @@ destino: optimizador-extraccion/en/index.html
 + <span>95% CI: ${E(q.p[2],d)} to $
 
 # Créditos
-- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.<
-+ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol.<
+- ><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.<
++ ><b>Credits.</b> The original authors of the Python notebook behind this tool are Fernando Borrás-Rocher, Enrique Barrajón-Catalán and Vicente Micol. Programmed by Francisco Javier Álvarez-Martínez, who is responsible for the content, with the help of Claude, an artificial intelligence model by Anthropic.<
 ~ Borrás-Rocher
 ~ Barrajón-Catalán
 ~ es:'Central compuesto centrado en las caras'

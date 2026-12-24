@@ -38,13 +38,13 @@
   "price": "0",
   "priceCurrency": "EUR"
  },
- "author": {
-  "@type": "Person",
-  "@id": "https://f-j-a-m.github.io/#person",
-  "name": "Francisco Javier Álvarez-Martínez",
-  "sameAs": "https://orcid.org/0000-0002-5275-1282"
- },
- "contributor": [
+ "author": [
+  {
+   "@type": "Person",
+   "@id": "https://f-j-a-m.github.io/#person",
+   "name": "Francisco Javier Álvarez-Martínez",
+   "sameAs": "https://orcid.org/0000-0002-5275-1282"
+  },
   {"@type": "Person", "name": "Fernando Borrás-Rocher"},
   {"@type": "Person", "name": "Enrique Barrajón-Catalán"},
   {"@type": "Person", "name": "Vicente Micol"}
@@ -374,9 +374,9 @@ footer{font-size:14.5px;color:var(--mut)}
   <div class="card" id="citar" style="margin-top:16px">
    <h3>Cómo citar</h3>
    <p class="hint" style="margin:8px 0 6px">Si te resulta útil en una publicación, cítala así:</p>
-   <p style="margin:0 0 14px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a></p>
+   <p style="margin:0 0 14px;overflow-wrap:anywhere" id="citaT">Álvarez-Martínez FJ, Borrás-Rocher F, Barrajón-Catalán E, Micol V. Optimizador de extracciones [aplicación web]. 2026. <a href="https://f-j-a-m.github.io/optimizador-extraccion/">https://f-j-a-m.github.io/optimizador-extraccion/</a></p>
    <div class="row"><button type="button" class="ghost sm" data-cita="txt">Copiar la cita</button><button type="button" class="ghost sm" data-cita="bib">BibTeX</button><button type="button" class="ghost sm" data-cita="ris">RIS</button></div>
-   <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol.</p>
+   <p class="hint" id="creditos" style="margin:14px 0 0"><b>Créditos.</b> Los autores originales del cuaderno de Python del que nace esta herramienta son Fernando Borrás-Rocher, Enrique Barrajón-Catalán y Vicente Micol. La ha programado Francisco Javier Álvarez-Martínez, que responde del contenido, con ayuda de Claude, un modelo de inteligencia artificial de Anthropic.</p>
   </div>
  <footer style="margin-top:24px"><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.</footer>
 </div></section>
@@ -1342,10 +1342,10 @@ hero();showResume();document.fonts?.ready.then(redrawAll);
 (function(){
  var DOI='10.5281/zenodo.25572535',TITULO='Optimizador de extracciones',WEB='https://f-j-a-m.github.io/optimizador-extraccion/',ANIO='2026',clave='AlvarezMartinez2026Optimizador',
   dir=DOI?'https://doi.org/'+DOI:WEB,t=document.getElementById('citaT'),e=document.createElement('a'),
-  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
-  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
+  bib=['@misc{'+clave+',','  author = {Álvarez-Martínez, Francisco Javier and Borrás-Rocher, Fernando and Barrajón-Catalán, Enrique and Micol, Vicente},','  title = {{'+TITULO+'}},','  year = {'+ANIO+'},','  note = {Aplicación web},'].concat(DOI?['  doi = {'+DOI+'},']:[],['  url = {'+dir+'}','}','']).join('\n'),
+  ris=['TY  - COMP','AU  - Álvarez-Martínez, Francisco Javier','AU  - Borrás-Rocher, Fernando','AU  - Barrajón-Catalán, Enrique','AU  - Micol, Vicente','TI  - '+TITULO,'PY  - '+ANIO].concat(DOI?['DO  - '+DOI]:[],['UR  - '+dir,'ER  - ','']).join('\r\n');
  e.href=dir;e.textContent=dir;e.style.color='inherit';
- t.textContent='Álvarez-Martínez FJ. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
+ t.textContent='Álvarez-Martínez FJ, Borrás-Rocher F, Barrajón-Catalán E, Micol V. '+TITULO+' [aplicación web]. '+ANIO+'. ';t.appendChild(e);
  document.getElementById('citar').addEventListener('click',function(ev){
   var b=ev.target.closest('[data-cita]');if(!b)return;
   if(b.dataset.cita==='txt'){

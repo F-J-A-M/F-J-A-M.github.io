@@ -7,7 +7,7 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Doce páginas, cada una en un único archivo con todo dentro:
+Trece páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
@@ -29,6 +29,9 @@ Doce páginas, cada una en un único archivo con todo dentro:
   `actividad-antibacteriana.csv` y `productos-naturales.csv`, las dos tablas
   completas como archivo fijo para enlazarlas o leerlas desde un programa. Los
   datos van también dentro del HTML, así que la página funciona sin ellos.
+- `ssbd-lca/index.html`, SSbD and LCA Workbench, la evaluación de seguridad y
+  sostenibilidad desde el diseño con análisis de ciclo de vida, solo en inglés, servida
+  en <https://f-j-a-m.github.io/ssbd-lca/>. El ejemplo de la paja de arroz va dentro.
 - `aireviewer/en/index.html`, `optimizador-extraccion/en/index.html` y
   `antibacterianos/en/index.html`, las versiones en inglés de las tres
   herramientas de este repositorio, generadas desde las españolas (ver «Versión
@@ -38,7 +41,8 @@ No hay dependencias, ni instalación, ni paso de compilación: editar el archivo
 guardarlo es todo lo que hace falta para cambiar la página.
 
 La portada presenta el proyecto en curso y las herramientas, primero las de uso más general y las que
-más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer y el Optimizador de extracciones están en este
+más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer, el Optimizador de extracciones, la base de datos
+antibacteriana y SSbD and LCA Workbench están en este
 repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
 dominio:
 
@@ -49,6 +53,7 @@ dominio:
 | Optimizador de extracciones | este, en `optimizador-extraccion/` | <https://f-j-a-m.github.io/optimizador-extraccion/> | `optimizador-extraccion/en/` |
 | AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> | `aireviewer/en/` |
 | Actividad antibacteriana de productos naturales | este, en `antibacterianos/` | <https://f-j-a-m.github.io/antibacterianos/> | `antibacterianos/en/` |
+| SSbD and LCA Workbench | este, en `ssbd-lca/` | solo en inglés | <https://f-j-a-m.github.io/ssbd-lca/> |
 
 ## Versión en inglés
 
@@ -236,6 +241,39 @@ para Gram −) comprobados con el validador de paleta de la guía de visualizaci
 pasan separación por daltonismo y contraste en claro y en oscuro. Si se cambian,
 hay que volver a comprobarlos.
 
+## SSbD and LCA Workbench
+
+`ssbd-lca/index.html` está escrita directamente en inglés, sin tabla en
+`traduccion/`. El código va en cinco bloques `<script>` separados:
+
+| Bloque | Qué contiene |
+|---|---|
+| `motor` | Factores de caracterización, fórmulas, cálculo, incertidumbre, sensibilidad y reglas de seguridad. No toca la página, así que se puede probar aparte con Node |
+| `ejemplo` | La paja de arroz de la Albufera, con la fuente de cada número |
+| `archivos` | Lectura de CSV y Excel; escritura de Excel, Word y PNG. Sale del Optimizador de extracciones |
+| `figuras` | Una función por figura; las mismas sirven para la pantalla, el Word y las descargas |
+| `interfaz` | Los siete pasos, los diálogos y las exportaciones |
+
+Reglas del ejemplo:
+
+- Solo datos publicados, leídos en su fuente. No debe llevar resultados sin publicar
+  de RiceCycle.
+- Lo que no sale de una fuente se marca como supuesto (`q:'ass'`), y la página lo
+  dice. Hoy son supuestos la distancia, el rendimiento de la caldera, la humedad
+  del residuo prensado, los sólidos del concentrado, el poder calorífico y el
+  calor recuperado en el rediseño.
+- Un dato que falta se deja vacío. Vacío es un hueco y la página lo enseña con
+  «≥» o «No data»; un cero significa que se sabe que es cero.
+
+Si cambia un número del ejemplo, cambian también la figura de su bloque en las dos
+portadas y la imagen `img/tarjeta-ssbd-lca.png`, que están dibujadas con sus
+resultados.
+
+Los factores de caracterización, normalización y ponderación son los del método
+Environmental Footprint 3.1 del Joint Research Centre. La electricidad por países
+sale de GMEF 1.3.0 (CC BY 4.0, <https://doi.org/10.5281/zenodo.25440941>). No se
+incluyen datos de ecoinvent ni de otras bases con licencia: cada persona importa los suyos.
+
 ## Cómo añadir una herramienta nueva
 
 1. Crear un repositorio público con su `index.html` y activar GitHub Pages en
@@ -283,15 +321,16 @@ los PDF.
 
 ## Licencia y cita de las herramientas
 
-El código de `aireviewer/`, `optimizador-extraccion/` y `antibacterianos/` tiene
-licencia MIT; cada carpeta incluye su `LICENSE`. No cubre los textos de la portada
+El código de `aireviewer/`, `optimizador-extraccion/`, `antibacterianos/` y
+`ssbd-lca/` tiene licencia MIT; cada carpeta incluye su `LICENSE`. No cubre los textos de la portada
 y el currículum ni los datos de ejemplo, que conservan la suya. Los datos de
 `antibacterianos/` proceden de artículos con licencia CC BY 4.0 y se ofrecen con
 esa misma licencia, no con la MIT.
 
 Cada herramienta ofrece su cita en texto, BibTeX y RIS. AIReviewer pide citar el
 artículo; las demás, la propia herramienta. En esas, el DOI de Zenodo está en
-`DOI`, en el último bloque de código de su `index.html`. El mismo DOI vale para
+`DOI`, en el último bloque de código de su `index.html`. SSbD and LCA Workbench
+todavía no está depositada en Zenodo y se cita por su dirección. El mismo DOI vale para
 las dos versiones de idioma: el depósito de Zenodo lleva el título en los dos,
 porque la página inglesa cita la herramienta con su nombre en inglés.
 

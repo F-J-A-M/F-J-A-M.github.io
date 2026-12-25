@@ -8,7 +8,7 @@ Cada tabla .txt de esta carpeta traduce una página. Así el código de cálculo
 es el mismo en los dos idiomas y solo cambian los textos. Formato:
 
     origen: aireviewer/index.html        rutas desde la raíz del repositorio
-    destino: en/aireviewer/index.html
+    destino: aireviewer/en/index.html
     - texto en español, tal como está en la página
     + texto en inglés
     ~ texto en español que debe quedarse como está
@@ -49,6 +49,11 @@ def leer(tabla):
             cab[clave] = valor.strip()
         elif linea.strip() and not linea.startswith("#"):
             sys.exit(f"{tabla.name}:{n}: no entiendo la línea")
+    if es is not None:
+        sys.exit(f"{tabla.name}: falta la traducción de la última línea: {es}")
+    for clave in ("origen", "destino"):
+        if clave not in cab:
+            sys.exit(f"{tabla.name}: falta la línea «{clave}: ruta»")
     return cab, pares, fijos
 
 
@@ -114,6 +119,8 @@ def main():
     for tabla in sorted(AQUI.glob("*.txt")):
         cab, pares, fijos = leer(tabla)
         origen, destino = RAIZ / cab["origen"], RAIZ / cab["destino"]
+        if not origen.is_file():
+            sys.exit(f"{tabla.name}: no existe la página de origen {cab['origen']}")
         salida = traducir(origen.read_text(encoding="utf-8"), pares, tabla.name)
         if revisar:
             igual = destino.exists() and destino.read_text(encoding="utf-8") == salida

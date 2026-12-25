@@ -160,6 +160,10 @@ destino: optimizador-extraccion/en/index.html
 + >Continue</button>
 - id="btnForget">Borrarlo
 + id="btnForget">Delete it
+- >Antes tenías <b id="resN"></b>. <button class="link" id="btnPrev">Recuperarlo</button>
++ >Before that you had <b id="resN"></b>. <button class="link" id="btnPrev">Restore it</button>
+- 'un proyecto sin nombre'
++ 'an unnamed project'
 - data-copyh="tRes">Copiar</button>
 + data-copyh="tRes">Copy</button>
 

@@ -61,6 +61,9 @@ destino: antibacterianos/en/index.html
 + data-med="MIC50"
 - medida==='CMI50'?'CMI<sub>50</sub>':'CMI'
 + medida==='MIC50'?'MIC<sub>50</sub>':'MIC'
+# las letras acentuadas de estas dos líneas están en expresiones regulares, no en textos
+~ [A-ZÁÉÍÓÚÑ][a-zñáéíóúü-]+|[A-Z]\.)$/,EPI=/^×?[a-zñáéíóúü-]{3,}
+~ /^[a-zñáéíóúü]/.test(nx)
 - medida==='CMI50'?'CMI₅₀':'CMI'
 + medida==='MIC50'?'MIC₅₀':'MIC'
 
@@ -259,6 +262,8 @@ destino: antibacterianos/en/index.html
 + "cepa":"MRSA, 50 clinical isolates"
 - "cepa":"SASM, 50 aislados clínicos"
 + "cepa":"MSSA, 50 clinical isolates"
+- "nota":"0,25-0,5 %"
++ "nota":"0.25-0.5%"
 - "nota":"media de 50 aislados"
 + "nota":"mean of 50 isolates"
 - "medida":"CMI50"

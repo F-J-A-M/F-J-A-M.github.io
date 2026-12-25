@@ -234,7 +234,16 @@ Para añadir filas: se amplía ese JSON y se regeneran los dos CSV con los mismo
 encabezados que usa la página. `propio` marca las medidas hechas en estudios
 propios, que la página puede filtrar. **Solo valores leídos en una fuente
 verificada: nada estimado ni redondeado a ojo.** Si una fila no tiene
-referencia resoluble, es mejor no incluirla.
+referencia resoluble, es mejor no incluirla. Si la fuente da el valor en otra
+unidad (por ejemplo un intervalo en % v/v), `val` se deja a `null`, el texto tal
+cual va en `nota` y `u` lleva esa unidad: la página enseña la nota en la columna
+del valor y la fila no entra en las figuras ni en la mediana.
+
+Los nombres científicos se componen solos: `partes()` pone en cursiva el género y
+el epíteto y deja en redonda la autoría («L.», «Pomel»), el serovar
+(*Salmonella* Typhimurium), «sp.» y la cepa. Las palabras corrientes que pueden
+seguir a una mayúscula sin ser un epíteto («family», «fungus») están en `NOTAX`;
+si se añade un organismo descrito con otra palabra así, hay que ampliar esa lista.
 
 Las figuras usan dos colores de serie (`--s1` azul para Gram +, `--s2` naranja
 para Gram −) comprobados con el validador de paleta de la guía de visualización:

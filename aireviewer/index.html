@@ -491,7 +491,7 @@ function buildMatrix(docs,o){
  const note=(k,f)=>{let m=forms.get(k);if(!m)forms.set(k,m=new Map());m.set(f,(m.get(f)||0)+1)};
  for(const t of T){const seen=new Set();for(const p of t)if(p){note(p[0],p[1]);if(!seen.has(p[0])){seen.add(p[0]);df.set(p[0],(df.get(p[0])||0)+1)}}}
  // Términos que están en casi todo el corpus (la propia búsqueda): no separan temas
- const keep=new Set((o.keep||[]).map(w=>stem(fold(w)))),auto=[];
+ const keep=new Set((o.keep||[]).map(w=>stem(fold(w).replace(/[^a-z0-9]/g,'')))),auto=[]; // igual que en el tokenizador: «in vitro» es invitro
  if(n>=20)for(const [k,c] of df)if(c>n*(o.maxDf||.6)&&!keep.has(k))auto.push(k);
  const best=k=>{let b='',c=-1;for(const [f,x] of forms.get(k))if(x>c||(x===c&&f<b)){b=f;c=x}return b};
  const autoSet=new Set(auto),autoList=auto.sort((a,b)=>df.get(b)-df.get(a)).map(k=>({term:best(k),df:df.get(k)}));
@@ -748,14 +748,15 @@ function toTable(rows){
  return{headers,rows:rows.slice(h+1),score:best};
 }
 const std=r=>[r.title,r.abstract,r.year,r.doi,r.authors,r.source,r.cited,r.keywords,r.link].map(x=>x??'');
-const yr=s=>(String(s??'').match(/(?:^|\D)(1[89]\d\d|20\d\d)(?!\d)/)||[])[1]||'';
+const yr=s=>{s=String(s??'').trim();const x=/^\d{5}(\.\d+)?$/.test(s)&&+s>18264&&+s<73050; // Excel guarda las fechas como días desde 1900
+ return x?String(new Date((Math.floor(+s)-25569)*864e5).getUTCFullYear()):(s.match(/(?:^|\D)(1[89]\d\d|20\d\d)(?!\d)/)||[])[1]||''};
 
 function parseTagged(t,re,end,cont){ // formato «etiqueta + valor» con líneas de continuación
  const R=[];let r=null,k=null;
  for(const l of t.split(/\r?\n/)){
   const m=l.match(re);
   if(m){k=m[1].trim();if(end(k)){if(r&&Object.keys(r).length)R.push(r);r=null;k=null;continue}
-   r=r||{};(r[k]=r[k]||[]).push(m[2].trim())}
+   r=r||{};(r[k]=r[k]||[]).push((m[2]||'').trim())}
   else if(r&&k&&l.trim()&&cont.test(l)){const a=r[k];if('AU AF C1 CR'.split(' ').includes(k)&&cont===WOSC)a.push(l.trim());else a[a.length-1]+=' '+l.trim()}
   else if(!l.trim()&&end('')){if(r&&Object.keys(r).length)R.push(r);r=null;k=null}
  }
@@ -766,9 +767,15 @@ const j=(r,...ks)=>{for(const k of ks)if(r[k])return r[k].join('; ');return''};
 function parseRIS(t){return parseTagged(t,/^([A-Z][A-Z0-9]) {1,2}- ?(.*)$/,k=>k==='ER',/^\s*\S/).map(r=>std({title:j(r,'TI','T1'),abstract:j(r,'AB','N2'),year:yr(j(r,'PY','Y1','DA')),doi:j(r,'DO'),authors:j(r,'AU','A1'),source:j(r,'T2','JO','JF','JA'),cited:(j(r,'N1').match(/(?:cited by|citations?)\D{0,12}(\d+)/i)||[])[1],keywords:j(r,'KW'),link:j(r,'UR')}))}
 function parsePubMed(t){return parseTagged(t,/^([A-Z]{2,4}) *- (.*)$/,k=>k==='',/^ {4,}/).filter(r=>r.PMID||r.TI).map(r=>std({title:j(r,'TI','BTI'),abstract:j(r,'AB','OAB'),year:yr(j(r,'DP','DEP')),doi:([...(r.LID||[]),...(r.AID||[])].find(x=>/\[doi\]/.test(x))||'').replace(/\s*\[doi\].*/,''),authors:j(r,'AU','FAU'),source:j(r,'TA','JT'),keywords:j(r,'OT','MH'),link:r.PMID?'https://pubmed.ncbi.nlm.nih.gov/'+r.PMID[0]+'/':''}))}
 function parseWoS(t){return parseTagged(t,/^([A-Z][A-Z0-9])(?: (.*)|)$/,k=>k==='ER'||k==='EF',WOSC).filter(r=>r.TI).map(r=>std({title:j(r,'TI'),abstract:j(r,'AB'),year:yr(j(r,'PY','EA')),doi:j(r,'DI'),authors:j(r,'AU'),source:j(r,'SO'),cited:j(r,'TC','Z9'),keywords:j(r,'DE')}))}
+/* LaTeX que traen los BibTeX: acentos, letras griegas, cursivas y subíndices */
+const TEXA={"'":'\u0301','`':'\u0300','^':'\u0302','"':'\u0308','~':'\u0303','=':'\u0304','.':'\u0307',u:'\u0306',v:'\u030C',H:'\u030B',c:'\u0327',d:'\u0323',b:'\u0331',r:'\u030A',k:'\u0328'};
+const TEXS={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',kappa:'κ',lambda:'λ',mu:'μ',textmu:'μ',sigma:'σ',tau:'τ',omega:'ω',Delta:'Δ',circ:'°',degree:'°',textdegree:'°',times:'×',pm:'±',leq:'≤',le:'≤',geq:'≥',ge:'≥',sim:'~',cdot:'·',ss:'ß',o:'ø',O:'Ø',l:'ł',L:'Ł',aa:'å',AA:'Å',ae:'æ',AE:'Æ',oe:'œ',OE:'Œ',i:'i',j:'j'};
+const deTex=s=>s.replace(/(?<!\\)\$([^$]{0,200}?)(?<!\\)\$/g,(_,x)=>`{${x.replace(/(?<!\\)[_^]/g,'')}}`)
+ .replace(/\\([`'^"~=.])\s*\{?\\?([A-Za-z])\}?|\\([uvHcdbrk])(?:\s*\{\s*\\?([A-Za-z])\s*\}|\s+([A-Za-z]))/g,(_,a,x,b,y,z)=>((x||y||z)+TEXA[a||b]).normalize('NFC'))
+ .replace(/\\([A-Za-z]+)\s*/g,(_,k)=>TEXS[k]||'').replace(/\\([&%$#_])/g,'$1');
 function parseBib(t){
  const out=[];let i=0;
- const clean=s=>s.replace(/\\[`'^"~=.uvHtcdb]\s*\{?\\?([A-Za-z])\}?/g,'$1').replace(/\\([&%$#_])/g,'$1').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
+ const clean=s=>deTex(s).replace(/[{}]/g,'').replace(/\s+/g,' ').trim();
  while((i=t.indexOf('@',i))>=0){
   const m=/^@(\w+)\s*\{/.exec(t.slice(i,i+60));if(!m){i++;continue}
   let p=i+m[0].length,dep=1;const st=p;while(p<t.length&&dep){if(t[p]==='\\')p++;else if(t[p]==='{')dep++;else if(t[p]==='}')dep--;p++}
@@ -844,10 +851,12 @@ function collectDocs(files,{needAbstract=false}={}){
   c.read++;const g=k=>{const i=f.map[k];return i>=0?String(r[i]??'').trim():''};
   const title=g('title').replace(/<[^>]{1,60}>/g,'').replace(/\s+/g,' '),abstract=cleanAbstract(g('abstract'));
   if(!title&&!abstract){c.empty++;return}
-  const y=yr(g('year')),d={title:title||'(sin título)',abstract,year:y?+y:null,doi:normDoi(g('doi')),authors:g('authors'),source:g('source'),cited:g('cited')!==''&&isFinite(+g('cited'))?+g('cited'):null,link:g('link'),f:fi,r:ri};
+  const y=yr(g('year')),d={title:title||'(sin título)',nt:!title,abstract,year:y?+y:null,doi:normDoi(g('doi')),authors:g('authors'),source:g('source'),cited:g('cited')!==''&&isFinite(+g('cited'))?+g('cited'):null,link:g('link'),f:fi,r:ri};
   const tk=title?fold(title).replace(/[^a-z0-9]+/g,''):'',o=(d.doi&&byDoi.get(d.doi))||(tk.length>12&&(byT.get(tk)||[]).find(x=>(!x.year||!d.year||Math.abs(x.year-d.year)<=1)&&(!x.doi||!d.doi||x.doi===d.doi||x.f!==d.f)));
-  if(o){c.dup++;if(d.abstract.length>o.abstract.length)o.abstract=d.abstract;for(const k of['year','doi','authors','source','cited','link'])if(o[k]==null||o[k]==='')o[k]=d[k];return}
-  docs.push(d);if(d.doi)byDoi.set(d.doi,d);if(tk)byT.set(tk,[...(byT.get(tk)||[]),d]);
+  if(o){c.dup++;if(d.abstract.length>o.abstract.length)o.abstract=d.abstract;for(const k of['year','doi','authors','source','cited','link'])if(o[k]==null||o[k]==='')o[k]=d[k];if(title&&o.nt){o.title=title;o.nt=false}}
+  else docs.push(d);
+  // el repetido puede traer el DOI o el título que faltaba: se apuntan los dos para reconocer una tercera copia
+  const e=o||d;for(const x of[d.doi,e.doi])if(x&&!byDoi.has(x))byDoi.set(x,e);if(tk){const a=byT.get(tk)||[];if(!a.includes(e))byT.set(tk,[...a,e])}
  }));
  c.noAbs=docs.filter(d=>!d.abstract).length;c.noYear=docs.filter(d=>!d.year).length;
  let out=docs;if(needAbstract){out=docs.filter(d=>d.abstract);c.dropped=docs.length-out.length}
@@ -894,7 +903,7 @@ async function addFiles(list){
 }
 function start(){
  $('data').hidden=false;
- const {docs,c}=collectDocs(S.files,{needAbstract:$('oAbs').checked});S.docs=docs;S.c=c;
+ const {docs,c}=collectDocs(S.files,{needAbstract:$('oAbs').checked});
  $('dataT').textContent=S.files.length?pl(docs.length,'artículo listo','artículos listos'):'No hay artículos cargados';
  const b=[];if(S.files.length)b.push(S.files.map(f=>f.name+' ('+f.fmt+')').join(', '));
  if(c.dup)b.push(pl(c.dup,'repetido eliminado','repetidos eliminados'));
@@ -910,29 +919,29 @@ function start(){
  if(worker){worker.terminate();worker=null}
  if(docs.length<30){$('prog').hidden=true;$('res').hidden=true;
   if(S.files.length&&docs.length)$('notes').innerHTML+=`<p class="note err">Hacen falta al menos 30 artículos para encontrar temas, y aquí hay ${es(docs.length)}. Amplía la búsqueda o añade otro archivo.</p>`;return}
- run();
+ run(docs,c);
 }
 function drawMaps(){
  const need=S.files.some(f=>f.map.title<0||f.map.abstract<0),lab={title:'Título',abstract:'Resumen',year:'Año',doi:'DOI'};
  $('maps').innerHTML=S.files.length?`<details style="margin-top:12px"${need?' open':''}><summary>Columnas del archivo</summary>${S.files.map((f,i)=>`<div style="margin-top:12px">${S.files.length>1?`<p class="hint" style="margin-bottom:6px"><b>${esc(f.name)}</b> <button class="link" data-rm="${i}">Quitar</button></p>`:''}<div class="grid">${Object.keys(lab).map(k=>`<div><label class="l" for="m${i}${k}">${lab[k]}</label><select id="m${i}${k}" data-f="${i}" data-k="${k}"><option value="-1">No está</option>${f.headers.map((h,j)=>`<option value="${j}"${f.map[k]===j?' selected':''}>${esc(h.slice(0,60))}</option>`).join('')}</select></div>`).join('')}</div></div>`).join('')}</details>`:'';
 }
 const opts=()=>({seed:42,bigrams:$('oBi').checked,keep:S.keep,exclude:$('oEx').value.split(/[,;\n]/).map(s=>s.trim()).filter(Boolean),synonyms:$('oSyn').value.split('\n').map(l=>l.split('=')).filter(p=>p.length===2&&p[0].trim()&&p[1].split(',').some(v=>v.trim())).map(p=>[p[0].trim(),p[1].split(',').map(v=>v.trim()).filter(Boolean)])});
-function run(){
- const id=++runId;if(worker)worker.terminate();
+function run(docs,c){ // los resultados que se ven no cambian de artículos hasta que llegan los nuevos
+ const id=++runId,o=opts();if(worker)worker.terminate();
  const src=$('motor').textContent+'\n;onmessage=e=>{try{analyse(e.data.docs,e.data.o,m=>postMessage(m))}catch(x){postMessage({t:"error",code:String(x&&x.stack||x)})}}';
  const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));worker=new Worker(u);URL.revokeObjectURL(u);
- $('prog').hidden=false;$('pMsg').textContent='Preparando los textos';$('pBar').style.width='2%';$('res').style.opacity=S.R?.45:1;S.o=opts();
+ $('prog').hidden=false;$('pMsg').textContent='Preparando los textos';$('pBar').style.width='2%';$('res').style.opacity=S.R?.45:1;
  worker.onmessage=e=>{if(id!==runId)return;const m=e.data;
   if(m.t==='p'){$('pMsg').textContent=m.msg+'…';$('pBar').style.width=m.p*100+'%'}
-  else if(m.t==='ready')ready(m);
+  else if(m.t==='ready'){S.docs=docs;S.c=c;S.o=o;ready(m)}
   else if(m.t==='tp'){$('mapMsg').textContent='Ordenando el mapa: '+Math.round(m.p*100)+' %'}
   else if(m.t==='tsne'){S.tsne=m.Y;S.sampled=m.sampled;$('mapMsg').textContent='';drawMap()}
   else if(m.t==='model'){S.M[m.m.k]=m.m;S.maxK=m.m.k;if(S.userK===m.m.k&&S.k!==S.userK)setK(S.userK);else{drawTool();drawK()}}
   else if(m.t==='done'){S.done=true;drawTool();drawK()}
   else if(m.t==='error'){$('prog').hidden=true;$('res').hidden=true;$('res').style.opacity=1;S.R=null;$('notes').innerHTML+=`<p class="note err">${m.code==='POCOS'?'Tras limpiar los textos quedan muy pocas palabras en común para encontrar temas. Comprueba que las columnas de título y resumen son las correctas.':'El análisis se ha interrumpido por un error inesperado. Vuelve a intentarlo o prueba con menos artículos.'}</p>`;if(m.code!=='POCOS')console.error(m.code)}
  };
- worker.onerror=e=>{if(id!==runId)return;console.error(e.message);$('prog').hidden=true;$('notes').innerHTML+='<p class="note err">El navegador no ha podido completar el análisis. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari.</p>'};
- worker.postMessage({docs:S.docs.map(d=>({title:d.title,abstract:d.abstract})),o:S.o});
+ worker.onerror=e=>{if(id!==runId)return;console.error(e.message);$('prog').hidden=true;$('res').hidden=true;$('res').style.opacity=1;S.R=null;$('notes').innerHTML+='<p class="note err">El navegador no ha podido completar el análisis. Prueba con una versión reciente de Chrome, Edge, Firefox o Safari.</p>'};
+ worker.postMessage({docs:docs.map(d=>({title:d.nt?'':d.title,abstract:d.abstract})),o});
 }
 function ready(m){
  const first=!S.R||$('res').hidden;
@@ -1153,11 +1162,11 @@ function openDoc(i){
 /* ---------- método y exportación ---------- */
 function drawMethods(){
  const m=S.M[S.k],X=S.R.X,o=S.o,c=S.c,e=(v,d=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
- $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analyzed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialization, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
+ $('methods').textContent=`Titles and abstracts of ${e(S.docs.length)} records were analyzed with AIReviewer (https://f-j-a-m.github.io/aireviewer/), a web implementation of the text-mining workflow described by Álvarez-Martínez et al. (2023, doi:10.3390/antibiotics12020327). `+(c.dup?`Duplicates (n = ${e(c.dup)}) were removed by DOI or title. `:'')+(c.dropped?`Records without an abstract (n = ${e(c.dropped)}) were excluded. `:c.noAbs?`Records without an abstract (n = ${e(c.noAbs)}) were analyzed by their title only. `:'')+(X.lost.length?`${e(X.lost.length)} records without enough text were left unassigned. `:'')+`Text was lower-cased, copyright notices and English stop words were removed, and words were stemmed with the Porter2 algorithm. `+(o.exclude.length?`The following words were also excluded: ${o.exclude.join(', ')}. `:'')+(o.synonyms.length?`Synonyms were merged as follows: ${o.synonyms.map(s=>s[1].join('/')+' → '+s[0]).join('; ')}. `:'')+(o.bigrams?'Frequent two-word expressions were treated as single terms. ':'')+`Terms occurring in fewer than ${X.minDf} records`+(X.auto.length?` or in more than 60% of them (${X.auto.map(a=>a.term).join(', ')})`:' or in more than 60% of them')+` were discarded, leaving ${e(X.m)} terms weighted by sublinear TF-IDF. `+(S.keep.length?`The following frequent words were kept: ${S.keep.join(', ')}. `:'')+`Dimensionality was reduced to ${S.R.rank} components by latent semantic analysis, and records were grouped by k-means (k-means++ initialization, ${S.R.runs} runs, fixed seed). ${S.k} topics were retained (mean cosine silhouette = ${e(m.sil,2)}; stability across four independent batches, mean adjusted Rand index = ${e(m.stab,2)}).`+(S.k===S.rec?' This number was the one recommended by the tool as a compromise between silhouette and stability.':' This number was chosen by the authors.')}
 const save=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
 const FIG={mapa:[mapSVG,1100],evolucion:[stackSVG,1000],tendencias:[smallSVG,1000],palabras:[barsSVG,640],nube:[cloudSVG,760],alza:[riseSVG,1000],'silueta-k':[FK.fSil,560],'estabilidad-k':[FK.fStab,560],'codo-k':[FK.fElb,560],silueta:[silpSVG,760]};
 async function figure(n,png){
- const f=S.focus;if(n==='mapa')S.focus=f;const s=FIG[n][0](FIG[n][1],TH(false),true);S.focus=f;const file='aireviewer-'+n;
+ const s=FIG[n][0](FIG[n][1],TH(false),true),file='aireviewer-'+n;
  if(!png)return save(new Blob([s],{type:'image/svg+xml'}),file+'.svg');
  const u=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})),i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas'),k=3;c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
  c.toBlob(b=>save(b,file+'.png'),'image/png')}

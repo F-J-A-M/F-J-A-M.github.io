@@ -45,7 +45,10 @@ def main():
     for pagina, sep, dec, cab1, cab2, n1, n2 in PAGINAS:
         ruta = RAIZ / pagina
         html = ruta.read_text(encoding="utf-8")
-        D = json.loads(re.search(r'id="datos"[^>]*>(.*?)</script>', html, re.S)[1])
+        datos = re.search(r'id="datos"[^>]*>(.*?)</script>', html, re.S)
+        if not datos:
+            sys.exit(f"{pagina}: no encuentro el bloque <script id=\"datos\">")
+        D = json.loads(datos[1])
         R = D["refs"]
         cita = lambda ids: " | ".join(ref_txt(R[i]) for i in ids)
         dois = lambda ids: " | ".join(R[i]["doi"] for i in ids if R[i].get("doi"))

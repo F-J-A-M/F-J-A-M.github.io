@@ -85,6 +85,13 @@ references:
       - family-names: Álvarez-Martínez
         given-names: Francisco Javier
         orcid: https://orcid.org/0000-0002-5275-1282
+  - type: software
+    title: Extraction Planner
+    url: https://f-j-a-m.github.io/extraction-planner/
+    authors:
+      - family-names: Álvarez-Martínez
+        given-names: Francisco Javier
+        orcid: https://orcid.org/0000-0002-5275-1282
   - type: article
     title: >-
       Artificial Intelligence Applied to Improve Scientific Reviews: The

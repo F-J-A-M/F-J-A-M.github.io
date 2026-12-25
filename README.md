@@ -7,7 +7,7 @@ Se publica con GitHub Pages en <https://f-j-a-m.github.io>.
 
 ## Qué hay aquí
 
-Trece páginas, cada una en un único archivo con todo dentro:
+Catorce páginas, cada una en un único archivo con todo dentro:
 
 - `index.html`, la portada.
 - `cv/index.html`, el currículum, servido en <https://f-j-a-m.github.io/cv/>.
@@ -32,6 +32,10 @@ Trece páginas, cada una en un único archivo con todo dentro:
 - `ssbd-lca/index.html`, SSbD and LCA Workbench, la evaluación de seguridad y
   sostenibilidad desde el diseño con análisis de ciclo de vida, solo en inglés, servida
   en <https://f-j-a-m.github.io/ssbd-lca/>. El ejemplo de la paja de arroz va dentro.
+- `extraction-planner/index.html`, Extraction Planner, el planificador de
+  extracciones vegetales de principio a fin, solo en inglés, servido en
+  <https://f-j-a-m.github.io/extraction-planner/>. El ejemplo del orujo de pera va
+  dentro.
 - `aireviewer/en/index.html`, `optimizador-extraccion/en/index.html` y
   `antibacterianos/en/index.html`, las versiones en inglés de las tres
   herramientas de este repositorio, generadas desde las españolas (ver «Versión
@@ -41,7 +45,7 @@ No hay dependencias, ni instalación, ni paso de compilación: editar el archivo
 guardarlo es todo lo que hace falta para cambiar la página.
 
 La portada presenta el proyecto en curso y las herramientas, primero las de uso más general y las que
-más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer, el Optimizador de extracciones, la base de datos
+más se prestan a citarse, y después las líneas de trabajo y el currículum. AIReviewer, el Optimizador de extracciones, el Extraction Planner, la base de datos
 antibacteriana y SSbD and LCA Workbench están en este
 repositorio; las demás viven en los suyos y se sirven como subcarpetas de este
 dominio:
@@ -54,6 +58,7 @@ dominio:
 | AIReviewer | este, en `aireviewer/` | <https://f-j-a-m.github.io/aireviewer/> | `aireviewer/en/` |
 | Actividad antibacteriana de productos naturales | este, en `antibacterianos/` | <https://f-j-a-m.github.io/antibacterianos/> | `antibacterianos/en/` |
 | SSbD and LCA Workbench | este, en `ssbd-lca/` | solo en inglés | <https://f-j-a-m.github.io/ssbd-lca/> |
+| Extraction Planner | este, en `extraction-planner/` | solo en inglés | <https://f-j-a-m.github.io/extraction-planner/> |
 
 ## Versión en inglés
 
@@ -282,6 +287,73 @@ ecoinvent ni de otras bases de pago: cada persona importa los suyos.
 La puntuación ponderada se comprobó con la que publica ADEME para 257 productos: la
 diferencia mayor es del 0,2 %.
 
+## Extraction Planner
+
+Planifica una extracción vegetal entera: el pretratamiento que pide la materia
+prima, el disolvente, la técnica, las condiciones, la cinética, el número de
+etapas, el balance de masa y la limpieza, y al final escribe el protocolo, el
+párrafo de materiales y métodos y las figuras del artículo. Está solo en inglés,
+como SSbD and LCA Workbench, y todo se calcula en el navegador.
+
+Cubre lo que queda fuera del Optimizador de extracciones: este planifica lo que
+hay que hacer antes del diseño de experimentos y lo que viene después, y le pasa
+los factores y sus rangos en un CSV; el Optimizador ajusta la superficie de
+respuesta y busca el óptimo.
+
+El archivo tiene cuatro bloques de código, más uno corto en la cabecera que
+apila las tablas estrechas cuando no caben:
+
+| Bloque | Qué contiene |
+|---|---|
+| `motor` | Disolventes, materias primas, familias de compuestos, técnicas, distancia de Hansen, ajuste de la esfera, cinéticas, etapas y balance. No toca la página, así que se puede probar aparte con Node |
+| `archivos` | Lectura de CSV y Excel; escritura de Excel, Word, PNG y TIFF. Es el mismo del Optimizador de extracciones, copiado tal cual con sus comentarios en español, para que un arreglo en uno se pueda pegar en el otro |
+| `figuras` | Una función por figura; las mismas sirven para la pantalla, el Word y las descargas |
+| `interfaz` | Las siete secciones, los diálogos, el ejemplo y las exportaciones |
+
+La página separa tres clases de contenido y lo dice en «How it works»:
+
+1. Datos con fuente. Los parámetros de Hansen, los puntos de ebullición, las
+   permitividades y los límites de disolvente residual de la ICH salen de las 26
+   referencias del final, todas comprobadas en Crossref antes de usarlas.
+2. Reglas de la propia página. Las ventanas de temperatura y de disolvente por
+   familia de compuestos, la puntuación de las técnicas y la bandera de seguridad
+   (`ok`, `care`, `avoid`) son criterios de la página, no de una norma: no se
+   presentan como clases CHEM21 ni como rendimientos previstos.
+3. Lo que mide quien la usa. Nunca se rellena solo: una casilla vacía es un hueco
+   y el balance lo marca con «≥» en vez de inventarse el número.
+
+Reglas que conviene no romper al tocarla:
+
+- La guía de microondas va por la permitividad relativa ε, con los tramos
+  declarados como regla de andar por casa. No se usan valores de tan δ: no se
+  encontró una fuente fiable para la mayoría de los disolventes.
+- El radio de la esfera de Hansen se pone a medio camino entre el disolvente
+  bueno más lejano y el malo más cercano. Cualquier radio entre los dos clasifica
+  igual de bien el cribado, y el optimizador devuelve el más pequeño, que hace
+  parecer enormes los RED de fuera.
+- Un ajuste cinético con R² por debajo de 0,5 no es un ajuste: la página no
+  dibuja la curva, no da rendimiento de equilibrio ni t95, y el párrafo de
+  métodos dice que ningún modelo sirvió.
+
+Reglas del ejemplo:
+
+- Solo datos publicados, leídos en su fuente. Los números medidos del orujo de
+  pera son de [Nour et al. (2026)](https://doi.org/10.3390/molecules31111938),
+  CC BY 4.0, el mismo artículo del ejemplo del Optimizador de extracciones; el
+  cribado de disolventes es la tabla de curcuminoides de
+  [Novaes et al. (2023)](https://doi.org/10.3390/plants12163008), CC BY 4.0, y la
+  página avisa de que es otro sistema.
+- Lo que no sale de una fuente se marca como supuesto en la tabla de la ruta. Hoy
+  lo son los rendimientos de cada operación, que son los que trae la página por
+  defecto.
+- El ejemplo deja a la vista dos incoherencias reales en vez de taparlas: la
+  cinética pasa por un máximo y cae, y el extracto publicado lleva más fenoles
+  que los que la fuente atribuye a la materia prima. La página las señala.
+
+Si cambia un número del ejemplo, cambian también la figura de su bloque en las dos
+portadas y la imagen `img/tarjeta-extraction-planner.png`, que están dibujadas con
+sus resultados.
+
 ## Cómo añadir una herramienta nueva
 
 1. Crear un repositorio público con su `index.html` y activar GitHub Pages en
@@ -329,16 +401,16 @@ los PDF.
 
 ## Licencia y cita de las herramientas
 
-El código de `aireviewer/`, `optimizador-extraccion/`, `antibacterianos/` y
-`ssbd-lca/` tiene licencia MIT; cada carpeta incluye su `LICENSE`. No cubre los textos de la portada
+El código de `aireviewer/`, `optimizador-extraccion/`, `antibacterianos/`,
+`ssbd-lca/` y `extraction-planner/` tiene licencia MIT; cada carpeta incluye su `LICENSE`. No cubre los textos de la portada
 y el currículum ni los datos de ejemplo, que conservan la suya. Los datos de
 `antibacterianos/` proceden de artículos con licencia CC BY 4.0 y se ofrecen con
 esa misma licencia, no con la MIT.
 
 Cada herramienta ofrece su cita en texto, BibTeX y RIS. AIReviewer pide citar el
 artículo; las demás, la propia herramienta. En esas, el DOI de Zenodo está en
-`DOI`, en el último bloque de código de su `index.html`. SSbD and LCA Workbench
-todavía no está depositada en Zenodo y se cita por su dirección. El mismo DOI vale para
+`DOI`, en el último bloque de código de su `index.html`. SSbD and LCA Workbench y
+Extraction Planner todavía no están depositadas en Zenodo y se citan por su dirección. El mismo DOI vale para
 las dos versiones de idioma: el depósito de Zenodo lleva el título en los dos,
 porque la página inglesa cita la herramienta con su nombre en inglés.
 

@@ -1962,7 +1962,7 @@ function bindAll(){
  $('dlFigs').onclick=async e=>{const b=e.currentTarget,o=b.textContent;b.textContent='Rendering…';b.disabled=true;
   for(const id of Object.keys(FIG))if(FIG[id].ok())await exportFig(id,'png');b.textContent=o;b.disabled=false};
  $('dlJson').onclick=()=>save(new Blob([JSON.stringify({app:'extraction-planner',v:VER,P},null,1)],{type:'application/json'}),slug(P.name)+'.json');
- $('btnStart').onclick=()=>{document.getElementById('material').scrollIntoView();$('pName').focus()};
+ $('btnStart').onclick=wizard;
  $('btnEx').onclick=()=>{loadExample();render();$('material').scrollIntoView()};
  $('btnSave').onclick=()=>$('dlJson').click();
  $('btnTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -2052,6 +2052,65 @@ async function readFile(f){
  }catch(e){note('Could not read that file: '+e.message,1)}}
 function note(t,bad){const n=$('resume');n.hidden=false;n.innerHTML=`<span>${esc(t)}</span><button class="link sm" onclick="this.closest('#resume').hidden=true">Close</button>`;
  if(bad)n.style.background='var(--bad)';else n.style.background='';}
+/* ------------------------------------------------------------- assistant
+   Five questions, no more. Each one writes straight into the project, so when
+   the assistant closes the planner is already filled in and every proposal it
+   has made is visible and editable in its own section. */
+function wizard(){
+ const d=$('dlg');let i=0;
+ const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,n])=>`<option value="${v}"${v===cur?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+ const Q=[
+  {t:'What are you extracting from?',
+   b:()=>`<label class="l" for="wSpec">Species or material</label>
+    <input id="wSpec" value="${esc(P.spec||'')}" placeholder="Rosmarinus officinalis L., leaves">
+    <label class="l" for="wPart" style="margin-top:14px">Plant part</label>
+    ${sel('wPart',PART.map(p=>[p.id,p.n]),P.part)}`,
+   get(){P.spec=$('wSpec').value.trim();P.part=$('wPart').value},
+   why:'The part decides how hard the cell wall is to open, and with it the milling, the particle size and how much solvent the material will soak up.'},
+  {t:'What do you want out of it?',
+   b:()=>`<label class="l" for="wTgt">Target compounds</label>
+    ${sel('wTgt',TGT.map(t=>[t.id,t.n]),P.target)}
+    <p class="hint" style="margin-top:10px">${esc((TG[P.target]||TGT[0]).note)}</p>`,
+   get(){P.target=$('wTgt').value},
+   why:'This sets the solvent window, the temperature you must not exceed, the clean-up that usually follows and the assay the planner will suggest.',
+   live:1},
+  {t:'How does the material reach you?',
+   b:()=>`<label class="l" for="wState">As received</label>
+    ${sel('wState',[['fresh','Fresh'],['frozen','Frozen'],['dry','Air or oven dried'],['lyo','Freeze dried']],P.state)}
+    <label class="l" for="wMoist" style="margin-top:14px">Moisture (%), if you know it</label>
+    <input type="number" step="any" min="0" max="100" id="wMoist" value="${P.moist??''}" placeholder="leave empty and measure it">`,
+   get(){P.state=$('wState').value;P.moist=num($('wMoist').value)},
+   why:'Fresh material has to be stabilised before anything else, and every yield has to be expressed on the dry basis to be comparable with anyone else’s.'},
+  {t:'How much will you extract at a time?',
+   b:()=>`<label class="l" for="wBatch">Batch of dry material (g)</label>
+    <input type="number" step="any" min="0" id="wBatch" value="${P.batch??''}">
+    <label class="l" for="wScale" style="margin-top:14px">Scale you are working at</label>
+    ${sel('wScale',[['screen','Screening, under 10 g'],['lab','Laboratory, 10–500 g'],['pilot','Pilot, 0.5–50 kg'],['ind','Industrial']],P.scale)}`,
+   get(){P.batch=num($('wBatch').value)||100;P.scale=$('wScale').value},
+   why:'The batch turns every ratio into litres and kilowatt-hours, and the scale rules out the techniques that do not exist above the bench.'},
+  {t:'What equipment can you actually use?',
+   b:()=>`<p class="hint" style="margin-bottom:10px">Tick what is in your laboratory. The planner still scores the rest, but it will not recommend what you do not have.</p>
+    <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${
+     KIT.map(([k,n])=>`<label class="check" style="font-size:14.5px"><input type="checkbox" data-wkit="${k}"${P.kit[k]?' checked':''}>${esc(n)}</label>`).join('')}</div>
+    <label class="l" for="wTmax" style="margin-top:14px">Highest temperature you are willing to use (°C), if there is one</label>
+    <input type="number" step="any" min="0" id="wTmax" value="${P.tmax??''}" placeholder="leave empty for the planner’s own ceiling">`,
+   get(){P.kit={};for(const el of $$('[data-wkit]'))if(el.checked)P.kit[el.dataset.wkit]=1;P.tmax=num($('wTmax').value)},
+   why:'Nothing here is a yield: the score says how well each technique fits this material, this target and this laboratory.'}];
+ function draw(){
+  const q=Q[i];
+  d.innerHTML=`<form id="wzF"><div class="dh"><h3>${esc(q.t)}</h3><button type="button" class="ghost sm" id="wzX">Close</button></div>
+   <div class="db"><p class="hint" style="margin-bottom:12px">Question ${i+1} of ${Q.length} · everything stays editable afterwards</p>
+    ${q.b()}<p class="hint" style="margin-top:14px">${q.why}</p></div>
+   <div class="df">${i?'<button type="button" class="ghost" id="wzB">Back</button>':''}
+    <button type="button" id="wzN">${i<Q.length-1?'Next':'Open the planner'}</button></div></form>`;
+  $('wzX').onclick=()=>{try{q.get()}catch{}d.close();render()};
+  if($('wzB'))$('wzB').onclick=()=>{q.get();i--;draw()};
+  $('wzN').onclick=()=>{q.get();if(i<Q.length-1){i++;draw()}else{d.close();store();render();
+   $('material').scrollIntoView();note('The planner is filled in from your five answers. Everything it proposes is a starting point: change any of it.')}};
+  if(q.live)$('wTgt').onchange=()=>{q.get();draw()};
+ }
+ draw();d.showModal();
+}
 function dlg(title,html,ok,after){
  const d=$('dlg');d.innerHTML=`<form method="dialog"><div class="dh"><h3>${esc(title)}</h3><button class="ghost sm" value="x">Close</button></div><div class="db">${html}</div><div class="df">${ok?'<button class="ghost" value="x">Cancel</button><button value="ok">Use it</button>':'<button value="x">Done</button>'}</div></form>`;
  d.showModal();if(after)after();d.onclose=()=>{if(d.returnValue==='ok'&&ok)ok()}}

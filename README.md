@@ -308,7 +308,7 @@ apila las tablas estrechas cuando no caben:
 | `motor` | Disolventes, materias primas, familias de compuestos, técnicas, distancia de Hansen, ajuste de la esfera, cinéticas, etapas y balance. No toca la página, así que se puede probar aparte con Node |
 | `archivos` | Lectura de CSV y Excel; escritura de Excel, Word, PNG y TIFF. Es el mismo del Optimizador de extracciones, copiado tal cual con sus comentarios en español, para que un arreglo en uno se pueda pegar en el otro |
 | `figuras` | Una función por figura; las mismas sirven para la pantalla, el Word y las descargas |
-| `interfaz` | Las siete secciones, los diálogos, el ejemplo y las exportaciones |
+| `interfaz` | Las siete secciones, el asistente de cinco preguntas, los diálogos, el ejemplo y las exportaciones |
 
 La página separa tres clases de contenido y lo dice en «How it works»:
 

@@ -249,7 +249,7 @@ hay que volver a comprobarlos.
 | Bloque | Qué contiene |
 |---|---|
 | `motor` | Factores de caracterización, fórmulas, cálculo, incertidumbre, sensibilidad y reglas de seguridad. No toca la página, así que se puede probar aparte con Node |
-| `ejemplo` | La paja de arroz de la Albufera, con la fuente de cada número |
+| `ejemplo` | Los datos abiertos de ÖKOBAUDAT y AGRIBALYSE y la paja de arroz de la Albufera, con la fuente de cada número |
 | `archivos` | Lectura de CSV y Excel; escritura de Excel, Word y PNG. Sale del Optimizador de extracciones |
 | `figuras` | Una función por figura; las mismas sirven para la pantalla, el Word y las descargas |
 | `interfaz` | Los siete pasos, los diálogos y las exportaciones |
@@ -262,8 +262,9 @@ Reglas del ejemplo:
   dice. Hoy son supuestos la distancia, el rendimiento de la caldera, la humedad
   del residuo prensado, los sólidos del concentrado, el poder calorífico y el
   calor recuperado en el rediseño.
-- Un dato que falta se deja vacío. Vacío es un hueco y la página lo enseña con
-  «≥» o «No data»; un cero significa que se sabe que es cero.
+- Un dato que falta se deja vacío. Vacío es un hueco y la página lo enseña: «≥» si
+  falta una carga, «≤» si falta un crédito, «~» si faltan de los dos, «No data» si no
+  hay nada. Un cero significa que se sabe que es cero.
 
 Si cambia un número del ejemplo, cambian también la figura de su bloque en las dos
 portadas y la imagen `img/tarjeta-ssbd-lca.png`, que están dibujadas con sus
@@ -271,8 +272,15 @@ resultados.
 
 Los factores de caracterización, normalización y ponderación son los del método
 Environmental Footprint 3.1 del Joint Research Centre. La electricidad por países
-sale de GMEF 1.3.0 (CC BY 4.0, <https://doi.org/10.5281/zenodo.25440941>). No se
-incluyen datos de ecoinvent ni de otras bases con licencia: cada persona importa los suyos.
+sale de GMEF 1.3.0 (CC BY 4.0, <https://doi.org/10.5281/zenodo.25440941>) y solo cubre
+el clima. `OPEN_BG` reúne 64 procesos genéricos de ÖKOBAUDAT 2024-III (BBSR, Alemania;
+uso libre citando la fuente), con 10 de las 16 categorías, y 60 productos agrarios de
+AGRIBALYSE 3.1.1 (ADEME, Licence Ouverte), con las 16. Van redondeados a cinco cifras
+significativas; no hay que editarlos a mano. No se incluyen conjuntos de datos de
+ecoinvent ni de otras bases de pago: cada persona importa los suyos.
+
+La puntuación ponderada se comprobó con la que publica ADEME para 257 productos: la
+diferencia mayor es del 0,2 %.
 
 ## Cómo añadir una herramienta nueva
 

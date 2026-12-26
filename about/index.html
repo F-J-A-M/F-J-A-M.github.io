@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Francisco Javier Álvarez-Martínez · Handlens</title>
 <meta name="description" content="Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain), and author of Handlens. Current project, research lines and curriculum vitae.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23ffd21f'/%3E%3Cg transform='translate(5.500 5.500)'%3E%3Ccircle cx='17' cy='17' r='13' fill='none' stroke='%23161208' stroke-width='5'/%3E%3Ccircle cx='17' cy='17' r='4.800' fill='%23d6001c'/%3E%3Cpath d='M27.200 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.200 27.200Z' fill='%23161208'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23111114'/%3E%3Cg transform='translate(5.500 5.500)'%3E%3Ccircle cx='17' cy='17' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='17' cy='17' r='4.800' fill='%23ff4a5c'/%3E%3Cpath d='M27.200 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.200 27.200Z' fill='%23ff4a5c'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://f-j-a-m.github.io/about/">
 <link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/about/">
 <link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/about/">
@@ -71,13 +71,14 @@
 <style>
 :root{
  color-scheme:light dark;
- --paper:light-dark(#fff,#0e0e0e);
- --ink:light-dark(#101010,#f2f0ec);
- --grey:light-dark(#5f5f5f,#a0a0a0);
- --rule:light-dark(#dcdcdc,#2b2b2b);
- --red:light-dark(#e4002b,#ff4d63);
- --hair:light-dark(#efefef,#1c1c1c);
- --field:light-dark(#f7f6f4,#161616);
+ --paper:light-dark(#fff,#111113);
+ --ink:light-dark(#111114,#f3f3f5);
+ --grey:light-dark(#595a61,#a6a7ae);
+ --rule:light-dark(#dcdde1,#2d2e33);
+ --red:light-dark(#d8102f,#ff5868);
+ --brand:light-dark(#e3122f,#ff5868);
+ --hair:light-dark(#eeeef0,#1e1f23);
+ --field:light-dark(#f5f5f7,#18191c);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -93,7 +94,7 @@ body{
 .pad{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:inherit}
-#top{height:9px;background:#ffd21f}
+#top{height:9px;background:var(--ink)}
 .u{font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
 .u:hover{color:var(--red)}
 
@@ -101,7 +102,7 @@ a{color:inherit}
 #nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(16px,2.4vw,32px);padding-top:16px;font-size:16px;font-weight:600}
 .logo{display:inline-flex;align-items:center;gap:.36em;font-size:26px;font-weight:800;font-variation-settings:'wdth' 112;letter-spacing:-.035em;line-height:1;margin-right:auto}
 .logo svg{height:1.24em;width:1.24em;flex:none}
-.logo .dot{fill:var(--red)}
+.logo .cs,.logo .dot{fill:var(--brand)}
 #nav a{text-decoration:none;padding-block:4px}
 #nav a:not(.logo):hover{color:var(--red)}
 @media(max-width:620px){.logo{width:100%;font-size:25px}#nav{gap:2px 15px;font-size:14.5px}}
@@ -189,7 +190,7 @@ h3{margin:0;font-size:clamp(20px,2vw,25px);font-weight:700;letter-spacing:-.018e
 <div class="pad"><div class="wrap">
 
  <nav id="nav" aria-label="Sections">
-  <a class="logo" href="../"><svg viewBox="0 0 49 49" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle class="dot" cx="17" cy="17" r="4.800"/><path d="M27.200 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.200 27.200Z" fill="currentColor"/></svg>Handlens</a>
+  <a class="logo" href="../"><svg viewBox="0 0 49 49" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle class="dot" cx="17" cy="17" r="4.800"/><path class="cs" d="M27.200 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.200 27.200Z"/></svg>Handlens</a>
   <a href="../#tools">Tools</a>
   <a href="#research">Research</a>
   <a href="../en/cv/">CV</a>

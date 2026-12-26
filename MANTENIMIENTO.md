@@ -67,9 +67,12 @@ dominio:
   lupa de mano que se lleva en el bolsillo.
 - **Símbolo.** Una lupa de bolsillo abierta: el aro con un punto rojo y la funda, que es
   una gota. Va dentro del HTML, en `<a class="logo">`, y en el icono de la pestaña.
-- **Color.** Amarillo `#ffd21f`, negro `#161208` y rojo `#d6001c`. El rojo marca solo lo
-  importante. En la portada, cada herramienta conserva sus colores en su tarjeta: clases
-  `f1` a `f5`, con el fondo en `--field` y el resaltado en `--hot`.
+- **Color.** Blanco, negro `#111114` y rojo `#e3122f`, con grises neutros. El rojo marca
+  solo lo importante: la funda y el punto de la lupa, y lo que hay que mirar en una
+  figura. En los textos se usa `#d8102f`, y en oscuro `#ff5868`, para que se lean bien.
+  Las variables están al principio del `<style>` de la portada y de la página del autor.
+  En la portada, cada herramienta conserva sus colores en su tarjeta: clases `f1` a `f5`,
+  con el fondo en `--field` y el resaltado en `--hot`.
 - **Letra.** Archivo, ancha y muy negra en los títulos.
 - **La lupa de la portada** dibuja las mismas figuras de las tarjetas y las amplía. No hay
   que tocarla al cambiar una figura. Al añadir una herramienta sí: hace falta una

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Handlens · Herramientas libres para investigar</title>
 <meta name="description" content="Colección gratuita de herramientas web para investigar: revisar bibliografía, diseñar experimentos, leer placas, comparar datos publicados y evaluar la sostenibilidad de un proceso. Sin instalar nada, sin registro y sin enviar los datos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23ffd21f'/%3E%3Cg transform='translate(5.5 5.5)'%3E%3Ccircle cx='17' cy='17' r='13' fill='none' stroke='%23161208' stroke-width='5'/%3E%3Ccircle cx='17' cy='17' r='4.8' fill='%23d6001c'/%3E%3Cpath d='M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z' fill='%23161208'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23111114'/%3E%3Cg transform='translate(5.5 5.5)'%3E%3Ccircle cx='17' cy='17' r='13' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='17' cy='17' r='4.8' fill='%23ff4a5c'/%3E%3Cpath d='M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z' fill='%23ff4a5c'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://f-j-a-m.github.io/es/">
 <link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/">
 <link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/">
@@ -64,16 +64,20 @@
 <style>
 :root{
  color-scheme:light dark;
- --paper:light-dark(#fff,#0f0e0b);
- --ink:light-dark(#161208,#f4efe2);
- --grey:light-dark(#5c574b,#aaa391);
- --rule:light-dark(#dedace,#2f2c24);
- --red:light-dark(#d6001c,#ff5a63);
- --sun:light-dark(#ffd21f,#1d190c);
- --onsun:light-dark(#161208,#ffe07a);
- --onsun2:light-dark(#3d3410,#d9cb98);
+ --paper:light-dark(#fff,#111113);
+ --ink:light-dark(#111114,#f3f3f5);
+ --grey:light-dark(#595a61,#a6a7ae);
+ --rule:light-dark(#dcdde1,#2d2e33);
+ --red:light-dark(#d8102f,#ff5868);
+ /* bandas: cabecera blanca y cierre negro. La funda de la lupa, en rojo de marca */
+ --band:var(--paper);
+ --onband:var(--ink);
+ --onband2:light-dark(#4a4b52,#b9bac1);
+ --onbtn:var(--paper);
+ --brand:light-dark(#e3122f,#ff5868);
  --field:var(--paper);
 }
+.end{--band:light-dark(#111114,#1d1e22);--onband:light-dark(#fff,#f3f3f5);--onbtn:#111114}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -86,8 +90,8 @@ body{
 }
 .pad{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.sun{background:var(--sun);color:var(--onsun)}
-header.sun{overflow:clip}
+.band{background:var(--band);color:var(--onband)}
+header.band{overflow:clip}
 a{color:inherit}
 h1,h2{margin:0;font-weight:800;font-variation-settings:'wdth' 110;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(35px,4.7vw,66px);line-height:1}
@@ -97,8 +101,8 @@ h3{font-size:clamp(20px,2vw,25px)}
 p{margin:0;text-wrap:pretty}
 .u{font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
 .u:hover{color:var(--red)}
-.sun .u{border-color:currentColor}
-.sun .u:hover{color:inherit;border-bottom-width:3px;padding-bottom:0}
+.band .u{border-color:currentColor}
+.band .u:hover{color:inherit;border-bottom-width:3px;padding-bottom:0}
 
 /* cabecera */
 #nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(16px,2.4vw,32px);padding-block:18px;font-size:16px;font-weight:600}
@@ -106,7 +110,7 @@ p{margin:0;text-wrap:pretty}
 #nav a:not(.logo):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .logo{display:inline-flex;align-items:center;gap:.36em;font-size:26px;font-weight:800;font-variation-settings:'wdth' 112;letter-spacing:-.035em;line-height:1;margin-right:auto}
 .logo svg{height:1.24em;width:1.24em;flex:none}
-.logo .dot,.mark .dot{fill:light-dark(#d6001c,#ff5a63)}
+.logo .cs,.logo .dot{fill:var(--brand)}
 @media(max-width:620px){.logo{width:100%;font-size:25px}#nav{gap:2px 18px;font-size:15px}#nav .x{display:none}}
 
 /* portada con la lupa */
@@ -114,9 +118,9 @@ p{margin:0;text-wrap:pretty}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
 .hero .lead{margin-top:clamp(18px,2vw,26px);font-size:clamp(18px,1.55vw,21px);line-height:1.45;max-width:34em}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(22px,2.4vw,32px)}
-.btn{display:inline-block;background:var(--onsun);color:light-dark(#ffd21f,#1d190c);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:99px}
-.btn:hover{background:light-dark(#000,#ffedae)}
-.facts{list-style:none;margin:clamp(24px,2.6vw,36px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px;font-weight:600;color:var(--onsun2)}
+.btn{display:inline-block;background:var(--onband);color:var(--onbtn);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:99px}
+.btn:hover{background:color-mix(in srgb,var(--onband) 86%,var(--onbtn))}
+.facts{list-style:none;margin:clamp(24px,2.6vw,36px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px;font-weight:600;color:var(--onband2)}
 #lens{display:block;width:100%;height:auto;aspect-ratio:720/560;overflow:visible;touch-action:pan-y;cursor:none}
 @media(min-width:900px){#lens{width:calc(100% + max(0px,min(5vw,(100vw - 1240px)/2)))}}
 #lens .lb{font:600 15px Archivo,Arial,sans-serif;fill:var(--ink)}
@@ -187,22 +191,22 @@ p{margin:0;text-wrap:pretty}
 @media(min-width:860px){.join{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .join p{margin-top:16px;max-width:34em;font-size:18px}
 .join .go{margin-top:24px}
-.sec.sun{position:relative;overflow:clip}
+.sec.band{position:relative;overflow:clip}
 
 footer{padding-block:30px 50px;font-size:15px;color:var(--grey);line-height:1.6}
 footer p{max-width:78ch}
 footer p+p{margin-top:8px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
-.sun :focus-visible{outline-color:var(--onsun)}
+.band :focus-visible{outline-color:var(--onband)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{#nav a:not(.logo),.arw,#lens{display:none}.tool{break-inside:avoid}}
 </style>
 </head>
 <body>
 
-<header class="pad sun"><div class="wrap">
+<header class="pad band"><div class="wrap">
  <nav id="nav" aria-label="Secciones">
-  <a class="logo" href="./"><svg viewBox="0 0 49 49" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle class="dot" cx="17" cy="17" r="4.8"/><path d="M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z" fill="currentColor"/></svg>Handlens</a>
+  <a class="logo" href="./"><svg viewBox="0 0 49 49" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle class="dot" cx="17" cy="17" r="4.8"/><path class="cs" d="M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z"/></svg>Handlens</a>
   <a href="#tools">Herramientas</a>
   <a class="x" href="#checks">Comprobaciones</a>
   <a href="#join">Participar</a>
@@ -372,7 +376,7 @@ footer p+p{margin-top:8px}
  </div>
 </div></section>
 
-<section class="pad sec sun" id="join"><div class="wrap join">
+<section class="pad sec band end" id="join"><div class="wrap join">
  <div>
   <h2>Participar</h2>
   <p>¿Has visto un error, falta un cálculo que necesitas o tienes una herramienta propia que compartir? Las de otros grupos son bienvenidas y conservan su autoría: basta con una licencia abierta, un método que se pueda citar y datos de ejemplo.</p>
@@ -401,11 +405,11 @@ footer p+p{margin-top:8px}
   T=[...document.querySelectorAll('.tool')].map((t,i)=>{
    const a=t.querySelector('h4 a'),n=t.querySelector('h4 a').firstChild.data,w=n.split(' ').reduce((l,p)=>((l.at(-1)+' '+p).length>24?l.push(p):l[l.length-1]+=' '+p,l),['']);
    return `<a href="${a.getAttribute('href')}" tabindex="-1" transform="translate(${P[i]})"><rect width="212" height="190" fill="transparent"/><svg class="fg" width="212" height="132.5" viewBox="0 0 320 200">${t.querySelector('.fig svg').innerHTML}</svg>${w.map((l,k)=>`<text class="lb" y="${153+k*17}">${l.trim()}</text>`).join('')}</a>`}).join('');
- s.innerHTML=`<defs><clipPath id="cl"><circle r="${R}"/></clipPath></defs><g id="mesa" style="--ink:light-dark(#161208,#ffe07a);--hot:var(--ink);--field:var(--sun)">${T}</g>
-  <g class="glass"><g clip-path="url(#cl)" id="vista"><circle r="${R}" fill="light-dark(#fff,#ffd21f)"/><use href="#copia" id="u"/></g></g>
-  <g class="case" id="caja"><path d="M96 96C150 58 246 92 246 168A78 78 0 0 1 168 246C92 246 58 150 96 96Z" transform="scale(.86) translate(8 8)" fill="light-dark(#161208,#ffe07a)"/><circle cx="102" cy="102" r="7" fill="var(--sun)"/><circle r="${R+7}" fill="none" stroke="light-dark(#161208,#ffe07a)" stroke-width="16"/></g>`;
+ s.innerHTML=`<defs><clipPath id="cl"><circle r="${R}"/></clipPath></defs><g id="mesa" style="--ink:var(--onband);--hot:var(--ink);--field:var(--band)">${T}</g>
+  <g class="glass"><g clip-path="url(#cl)" id="vista"><circle r="${R}" fill="#fff"/><use href="#copia" id="u"/></g></g>
+  <g class="case" id="caja"><path d="M96 96C150 58 246 92 246 168A78 78 0 0 1 168 246C92 246 58 150 96 96Z" transform="scale(.86) translate(8 8)" fill="var(--brand)"/><circle cx="102" cy="102" r="7" fill="var(--band)"/><circle r="${R+7}" fill="none" stroke="var(--onband)" stroke-width="16"/></g>`;
  /* La copia lleva sus propios colores: papel blanco y, en rojo, lo importante. */
- const c=document.createElementNS('http://www.w3.org/2000/svg','g');c.id='copia';c.setAttribute('style','--ink:#161208;--hot:#d6001c;--field:light-dark(#fff,#ffd21f)');c.innerHTML=T;s.querySelector('defs').append(c);
+ const c=document.createElementNS('http://www.w3.org/2000/svg','g');c.id='copia';c.setAttribute('style','--ink:#111114;--hot:#d8102f;--field:#fff');c.innerHTML=T;s.querySelector('defs').append(c);
  const u=s.querySelector('#u'),v=s.querySelector('.glass'),k=s.querySelector('#caja');
  const pon=(x,y)=>{v.setAttribute('transform',`translate(${x} ${y})`);k.setAttribute('transform',`translate(${x} ${y})`);u.setAttribute('transform',`scale(${Z}) translate(${-x} ${-y})`)};
  const A=[470,120],B=[336,376];

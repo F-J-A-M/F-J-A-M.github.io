@@ -2,15 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
  <url>
   <loc>https://f-j-a-m.github.io/</loc>
-  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/"/>
-  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/en/"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/en/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/"/>
  </url>
  <url>
-  <loc>https://f-j-a-m.github.io/en/</loc>
-  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/"/>
-  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/en/"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/en/"/>
+  <loc>https://f-j-a-m.github.io/es/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/about/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/about/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/about/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/about/"/>
+ </url>
+ <url>
+  <loc>https://f-j-a-m.github.io/es/about/</loc>
+  <xhtml:link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/about/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/about/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/about/"/>
  </url>
  <url>
   <loc>https://f-j-a-m.github.io/cv/</loc>

@@ -22,12 +22,12 @@ destino: antibacterianos/en/index.html
 +     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://f-j-a-m.github.io/antibacterianos/en/natural-products.csv"}
 -    "about": {"@id": "https://f-j-a-m.github.io/antibacterianos/#dataset"},
 +    "about": {"@id": "https://f-j-a-m.github.io/antibacterianos/en/#dataset"},
--    "url": "https://f-j-a-m.github.io/",
-+    "url": "https://f-j-a-m.github.io/en/",
+-    "url": "https://f-j-a-m.github.io/es/about/",
++    "url": "https://f-j-a-m.github.io/about/",
 - const WEB='https://f-j-a-m.github.io/antibacterianos/'
 + const WEB='https://f-j-a-m.github.io/antibacterianos/en/'
-- <a href="https://f-j-a-m.github.io/">← Inicio</a>
-+ <a href="https://f-j-a-m.github.io/en/">← Home</a>
+- <a href="https://f-j-a-m.github.io/es/">← Handlens</a>
++ <a href="https://f-j-a-m.github.io/">← Handlens</a>
 ~ hreflang="es" lang="es">Español
 ~ Álvarez-Martínez
 ~ Hernández
@@ -498,8 +498,8 @@ destino: antibacterianos/en/index.html
 + >Extracts are not pure compounds: the activity depends on the composition, which changes with harvesting, drying and extraction.<
 - >Las medidas marcadas como CMI<sub>50</sub> son la concentración que inhibe al 50 % de los aislados ensayados, no la de un solo aislado.<
 + >Measurements marked as MIC<sub>50</sub> are the concentration that inhibits 50% of the isolates tested, not that of a single isolate.<
-- ><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>; datos con <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license">CC BY 4.0</a>. Esta página es un único archivo que puedes guardar, revisar y modificar.<
-+ ><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>; data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. This page is a single file you can save, inspect and modify.<
+- ><a href="https://f-j-a-m.github.io/es/">Handlens</a> · <a href="https://f-j-a-m.github.io/es/about/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>; datos con <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license">CC BY 4.0</a>. Esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/">Handlens</a> · <a href="https://f-j-a-m.github.io/about/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>; data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. This page is a single file you can save, inspect and modify.<
 - "name": "Actividad antibacteriana de productos naturales"
 + "name": "Antibacterial activity of natural products"
 - "description": "Concentraciones mínimas inhibitorias de extractos vegetales frente a bacterias patógenas, y productos naturales antibacterianos con su organismo productor, espectro y mecanismo de acción. Recopilado de revisiones publicadas con revisión por pares; cada registro conserva el enlace a su estudio primario."

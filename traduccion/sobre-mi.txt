@@ -1,0 +1,154 @@
+origen: es/about/index.html
+destino: about/index.html
+
+# Cabecera, direcciones y enlaces
+- <html lang="es">
++ <html lang="en">
+- <link rel="canonical" href="https://f-j-a-m.github.io/es/about/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/about/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/es/about/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/about/">
+- "url": "https://f-j-a-m.github.io/es/about/",
++ "url": "https://f-j-a-m.github.io/about/",
+- "inLanguage": "es",
++ "inLanguage": "en",
+- content="es_ES"
++ content="en_US"
+- img/tarjeta-es.png
++ img/tarjeta-en.png
+- <a href="../../about/" hreflang="en" lang="en">English</a>
++ <a href="../es/about/" hreflang="es" lang="es">Español</a>
+- href="../../ricecycle/"
++ href="../ricecycle/"
+- href="../../ricecycle/#collaborate"
++ href="../ricecycle/#collaborate"
+- href="../../cv/"
++ href="../en/cv/"
+- href="../../cv/#publicaciones"
++ href="../en/cv/#publications"
+- href="../../cv/#proyectos"
++ href="../en/cv/#projects"
+- href="../../cv/#premios"
++ href="../en/cv/#awards"
+- href="../../cv/#estancias"
++ href="../en/cv/#stays"
+- href="../../cv/#docencia"
++ href="../en/cv/#teaching"
+- https://scholar.google.es/citations?user=MjYBDNQAAAAJ&amp;hl=es
++ https://scholar.google.com/citations?user=MjYBDNQAAAAJ&amp;hl=en
+~ hreflang="es" lang="es">Español
+~ Francisco Javier Álvarez-Martínez
+~ Francisco Javier<br>Álvarez-Martínez
+~ Francisco Javier Álvarez Martínez
+~ "familyName": "Álvarez-Martínez"
+~ Álvarez-Martínez FJ
+~ Miguel Hernández
+~ Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche
+
+# Descripción y datos estructurados
+- Francisco Javier Álvarez-Martínez, Investigador Principal en el IDiBE de la Universidad Miguel Hernández y autor de Handlens. Proyecto actual, líneas de investigación y currículum.
++ Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche (Spain), and author of Handlens. Current project, research lines and curriculum vitae.
+- Francisco Javier Álvarez-Martínez. Compuestos bioactivos de origen natural
++ Francisco Javier Álvarez-Martínez. Bioactive compounds of natural origin
+- "jobTitle": "Investigador Principal"
++ "jobTitle": "Principal Investigator"
+- "name": "Universidad Miguel Hernández de Elche"
++ "name": "Miguel Hernández University of Elche"
+- "Compuestos bioactivos de origen natural"
++ "Natural bioactive compounds"
+- "Polifenoles vegetales"
++ "Plant polyphenols"
+- "Antimicrobianos de origen natural"
++ "Natural antimicrobials"
+- "Resistencia a los antibióticos"
++ "Antibiotic resistance"
+- "Valorización de subproductos agrícolas"
++ "Agricultural byproduct valorization"
+- "Inteligencia artificial aplicada a la investigación"
++ "Artificial intelligence applied to research"
+- Página de autor de un investigador de la Universidad Miguel Hernández que trabaja en compuestos bioactivos de origen natural, antimicrobianos frente a bacterias resistentes y valorización de subproductos agrícolas. Reúne su proyecto actual, sus líneas de investigación, sus perfiles públicos y su currículum. Composición tipográfica sobria en blanco y negro con un filete amarillo. También llamada web académica personal o página de investigador.
++ Author page of a researcher at Miguel Hernández University of Elche (Spain) working on bioactive compounds of natural origin, antimicrobials against resistant bacteria and valorization of agricultural byproducts. Gathers the current project, research lines, public profiles and curriculum vitae. Plain black and white typography with a yellow rule. Also known as an academic personal website or researcher page.
+
+# Textos
+- aria-label="Secciones"
++ aria-label="Sections"
+- >Herramientas</a>
++ >Tools</a>
+- <a href="#research">Investigación</a>
++ <a href="#research">Research</a>
+- <a href="../../cv/">Currículum</a>
++ <a href="../en/cv/">CV</a>
+- Compuestos bioactivos de origen natural: de los subproductos agrícolas a su validación biológica.
++ Bioactive compounds of natural origin: from agricultural byproducts to biological validation.
+- <b>Investigador Principal</b>
++ <b>Principal Investigator</b>
+- <p class="g">Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche (IDiBE), Universidad Miguel Hernández</p>
++ <p class="g"><span lang="es">Instituto de Investigación, Desarrollo e Innovación en Biotecnología Sanitaria de Elche</span> (IDiBE), Miguel Hernández University of Elche, Spain</p>
+- artículos científicos<span>16 en revistas del primer cuartil, 5 de ellas del primer decil</span>
++ research articles<span>16 in first-quartile journals, 5 of them in the first decile</span>
+- índice h<span>Google Scholar, noviembre de 2026</span>
++ h-index<span>Google Scholar, November 2026</span>
+- proyectos competitivos<span>3 como investigador principal</span>
++ competitive projects<span>3 as principal investigator</span>
+- científicos más citados<span>Ranking de Stanford, 2025 y 2026</span>
++ most-cited scientists<span>Stanford ranking, 2025 and 2026</span>
+- Top 2&nbsp;%
++ Top 2%
+- <h2>Proyecto actual</h2>
++ <h2>Current project</h2>
+- Financiado por la Fundación Daniel y Nina Carasso con una Daniel Carasso Fellowship.
++ Funded by the Daniel and Nina Carasso Foundation through a Daniel Carasso Fellowship.
+- Tras la siega del arroz, la paja se queda en el campo. RiceCycle estudia cómo convertirla en extractos bioactivos y en envases inteligentes que ayuden a conservar los alimentos.
++ After the rice harvest, the straw stays on the field. RiceCycle studies how to turn it into bioactive extracts and intelligent packaging that helps food keep for longer.
+- <li>El recorrido de la paja, paso a paso</li>
++ <li>The path of the straw, step by step</li>
+- <li>Un envase que reacciona</li>
++ <li>A package that reacts</li>
+- <li>Calculadora de paja por hectárea</li>
++ <li>Straw per hectare calculator</li>
+- <li>Cómo colaborar</li>
++ <li>Ways to collaborate</li>
+- <span>Página en inglés</span>
++
+- >Colaborar en el proyecto</a>
++ >Work with us on the project</a>
+- El ciclo de la paja: sale del campo y vuelve a él. En rojo, el camino de los compuestos bioactivos hasta el alimento.
++ The cycle of the straw: it leaves the field and returns to it. In red, the path of the bioactive compounds to the food.
+- El ciclo de la paja, del campo al campo. En rojo, el camino de los compuestos bioactivos hasta el alimento.
++ The cycle of the straw, from field to field. In red, the path of the bioactive compounds to the food.
+- <h2>Investigación</h2>
++ <h2>Research</h2>
+- Tres líneas que convergen en el mismo material de partida.
++ Three lines that converge on the same starting material.
+- <h3>Valorización de subproductos agrícolas</h3>
++ <h3>Valorization of agricultural byproducts</h3>
+- Aprovechar lo que hoy se descarta como fuente de compuestos de valor, con el desarrollo sostenible como objetivo.
++ Turning what is discarded today into a source of valuable compounds, with sustainable development as the goal.
+- <h3>Antimicrobianos de origen natural</h3>
++ <h3>Antimicrobials of natural origin</h3>
+- Frente a bacterias resistentes a los antibióticos, uno de los problemas sanitarios más serios de las próximas décadas.
++ Against antibiotic-resistant bacteria, one of the most serious health problems of the coming decades.
+- <h3>Compuestos bioactivos de origen natural</h3>
++ <h3>Bioactive compounds of natural origin</h3>
+- Capacidad antioxidante y aplicaciones cosméticas, nutracéuticas y de otros tipos.
++ Antioxidant capacity, with applications in cosmetics, nutraceuticals and other fields.
+- Colección de herramientas web para investigar, abierta a cualquier grupo: mapa de bibliografía, diseño de experimentos, análisis de placas, datos antibacterianos, síntesis de nanopartículas y análisis de ciclo de vida.
++ A collection of web tools for research, open to any group: literature maps, design of experiments, plate analysis, antibacterial data, nanoparticle synthesis and life cycle assessment.
+- >Ver las herramientas</a>
++ >See the tools</a>
+- <h2>Currículum</h2>
++ <h2>Curriculum vitae</h2>
+- Trayectoria académica y profesional completa. Se puede guardar en PDF.
++ Full academic and professional record. Can be saved as a PDF.
+- >Ver el currículum</a>
++ >View the CV</a>
+- >Publicaciones</a>
++ >Publications</a>
+- >Proyectos</a>
++ >Projects</a>
+- >Premios</a>
++ >Awards</a>
+- >Estancias</a>
++ >Research stays</a>
+- >Docencia</a>
++ >Teaching</a>

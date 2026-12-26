@@ -10,10 +10,12 @@ destino: optimizador-extraccion/en/index.html
 + <meta property="og:url" content="https://f-j-a-m.github.io/optimizador-extraccion/en/">
 -  "url": "https://f-j-a-m.github.io/optimizador-extraccion/",
 +  "url": "https://f-j-a-m.github.io/optimizador-extraccion/en/",
+- <a href="https://f-j-a-m.github.io/es/">← Handlens</a>
++ <a href="https://f-j-a-m.github.io/">← Handlens</a>
 - <a href="en/" hreflang="en" lang="en">English</a>
 + <a href="../" hreflang="es" lang="es">Español</a>
-- <a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.
-+ <a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.
+- <a href="https://f-j-a-m.github.io/es/">Handlens</a> · <a href="https://f-j-a-m.github.io/es/about/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.
++ <a href="https://f-j-a-m.github.io/">Handlens</a> · <a href="https://f-j-a-m.github.io/about/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.
 - fetch('pera-ejemplo.csv')
 + fetch('../pera-ejemplo.csv')
 - KEY='optimizador-extraccion'

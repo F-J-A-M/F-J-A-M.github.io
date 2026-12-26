@@ -1,0 +1,257 @@
+origen: es/index.html
+destino: index.html
+
+# Cabecera, direcciones y enlaces: la inglesa va en la raíz y la española en es/
+- <html lang="es">
++ <html lang="en">
+- <link rel="canonical" href="https://f-j-a-m.github.io/es/">
++ <link rel="canonical" href="https://f-j-a-m.github.io/">
+- <meta property="og:url" content="https://f-j-a-m.github.io/es/">
++ <meta property="og:url" content="https://f-j-a-m.github.io/">
+- "url": "https://f-j-a-m.github.io/es/",
++ "url": "https://f-j-a-m.github.io/",
+- "inLanguage": "es",
++ "inLanguage": "en",
+- "url": "https://f-j-a-m.github.io/es/about/",
++ "url": "https://f-j-a-m.github.io/about/",
+- "url": "https://f-j-a-m.github.io/aireviewer/"
++ "url": "https://f-j-a-m.github.io/aireviewer/en/"
+- "url": "https://f-j-a-m.github.io/antibacterianos/"
++ "url": "https://f-j-a-m.github.io/antibacterianos/en/"
+- "url": "https://f-j-a-m.github.io/optimizador-extraccion/"
++ "url": "https://f-j-a-m.github.io/optimizador-extraccion/en/"
+- "url": "https://f-j-a-m.github.io/calculadora-cuonps/"
++ "url": "https://f-j-a-m.github.io/calculadora-cuonps/en/"
+- "url": "https://f-j-a-m.github.io/analizador-mic/"
++ "url": "https://f-j-a-m.github.io/analizador-mic/en/"
+- content="es_ES"
++ content="en_US"
+- img/tarjeta-handlens.png
++ img/tarjeta-handlens-en.png
+- <a href="../" hreflang="en" lang="en">English</a>
++ <a href="es/" hreflang="es" lang="es">Español</a>
+- href="../aireviewer/
++ href="aireviewer/en/
+- href="../antibacterianos/
++ href="antibacterianos/en/
+- href="../optimizador-extraccion/
++ href="optimizador-extraccion/en/
+- href="https://f-j-a-m.github.io/calculadora-cuonps/
++ href="https://f-j-a-m.github.io/calculadora-cuonps/en/
+- href="https://f-j-a-m.github.io/analizador-mic/
++ href="https://f-j-a-m.github.io/analizador-mic/en/
+- href="../ssbd-lca/
++ href="ssbd-lca/
+- href="../cv/"
++ href="en/cv/"
+~ hreflang="es" lang="es">Español
+~ Álvarez-Martínez
+~ Borrás-Rocher
+~ Barrajón-Catalán
+~ Rodríguez
+~ Rocío Díaz-Puertas
+~ Miguel Hernández
+
+# Descripción para buscadores y para compartir
+- Handlens · Herramientas libres para investigar
++ Handlens · Free tools for research
+- Colección gratuita de herramientas web para investigar: revisar bibliografía, diseñar experimentos, leer placas, comparar datos publicados y evaluar la sostenibilidad de un proceso. Sin instalar nada, sin registro y sin enviar los datos.
++ A free collection of web tools for researchers: review literature, design experiments, read plates, compare published data and assess the sustainability of a process. Nothing to install, no account, and your data are not sent anywhere.
+- Revisar bibliografía, diseñar experimentos, leer placas y evaluar la sostenibilidad de un proceso. Gratis, sin instalar nada y sin enviar los datos.
++ Review literature, design experiments, read plates and assess the sustainability of a process. Free, nothing to install, and your data are not sent anywhere.
+- Handlens: herramientas pequeñas para mirar los datos de cerca
++ Handlens: small tools for a closer look at your data
+- "name": "Actividad antibacteriana de productos naturales"
++ "name": "Antibacterial activity of natural products"
+- Concentraciones mínimas inhibitorias de extractos vegetales y antibacterianos naturales con su mecanismo, recogidas de artículos publicados.
++ Minimum inhibitory concentrations of plant extracts and natural antibacterials with their mechanism, collected from published articles.
+- "name": "Optimizador de extracciones"
++ "name": "Extraction Optimizer"
+- "name": "Calculadora de síntesis de CuONPs"
++ "name": "CuONP Synthesis Calculator"
+- "name": "Analizador de placas MIC"
++ "name": "MIC Plate Analyzer"
+- Colección de herramientas web gratuitas para la investigación experimental: mapa temático de bibliografía, diseño de experimentos, análisis de placas de microdilución, base de datos antibacteriana, síntesis de nanopartículas y análisis de ciclo de vida. Portada amarilla con una lupa que amplía las figuras de cada herramienta. También llamada caja de herramientas de laboratorio o repositorio de herramientas científicas.
++ A collection of free web tools for experimental research: topic maps of the literature, design of experiments, microdilution plate analysis, an antibacterial database, nanoparticle synthesis and life cycle assessment. Yellow front page with a hand lens that magnifies the figures of each tool. Also known as a lab toolbox or a repository of scientific tools.
+
+# Portada
+- aria-label="Secciones"
++ aria-label="Sections"
+- >Herramientas</a>
++ >Tools</a>
+- >Comprobaciones</a>
++ >Checks</a>
+- >Participar</a>
++ >Take part</a>
+- <a href="about/">Sobre el autor</a>
++ <a href="about/">About</a>
+- <h1>Herramientas pequeñas para mirar los datos de cerca</h1>
++ <h1>Small tools for a closer look at your data</h1>
+- Handlens es una colección gratuita de herramientas web para investigar. Ayudan a revisar la bibliografía, diseñar experimentos, leer placas, comparar datos publicados y evaluar la sostenibilidad de un proceso.
++ Handlens is a free collection of web tools for researchers. They help you review the literature, design experiments, read plates, compare published data and assess the sustainability of a process.
+- >Ver las herramientas</a>
++ >See the tools</a>
+- >Cómo usarlas y citarlas</a>
++ >How to use and cite them</a>
+- <li>Nada que instalar</li><li>Sin registro</li><li>Los datos no salen del ordenador</li>
++ <li>Nothing to install</li><li>No account</li><li>Your data stay on your computer</li>
+- Las figuras de ejemplo de las seis herramientas sobre una mesa y una lupa que amplía una de ellas y resalta en rojo lo importante.
++ The example figures of the six tools on a table, and a hand lens that magnifies one of them and marks in red what matters.
+
+# Las herramientas
+- <h2>Las herramientas</h2>
++ <h2>The tools</h2>
+- De momento son seis, en el orden en que suele necesitarlas un estudio. Todas traen datos de ejemplo para ver qué hacen antes de usar los propios.
++ Six so far, in the order a study usually needs them. They all come with example data, so you can see what they do before using your own.
+- Saber qué hay publicado
++ Find out what is known
+- Planificar el experimento
++ Plan the experiment
+- Leer los resultados
++ Read the results
+- Valorar el proceso completo
++ Weigh up the whole process
+- 116 artículos sobre <i>Cistus</i>, colocados por parecido. Resaltado, el tema con más artículos.
++ 116 articles on <i>Cistus</i>, placed by similarity. Highlighted, the topic with the most articles.
+- Convierte una búsqueda en Scopus, Web of Science o PubMed en un mapa de temas: qué se investiga, cómo ha cambiado y qué artículos conviene leer primero.
++ Turns a Scopus, Web of Science or PubMed search into a map of topics: what is being studied, how it has changed and which articles to read first.
+- <li>Temas y palabras clave</li>
++ <li>Topics and keywords</li>
+- <li>Mapa de artículos</li>
++ <li>Article map</li>
+- <li>Evolución por años</li>
++ <li>Trends over time</li>
+- <li>Figuras y tabla en Excel</li>
++ <li>Figures and Excel table</li>
+- >Cómo citar</a>
++ >How to cite</a>
+- CMI de extractos de <i>Cistus</i> frente a seis bacterias, en escala logarítmica. Resaltada, la mediana.
++ MIC of <i>Cistus</i> extracts against six bacteria, on a log scale. Highlighted, the median.
+- >Actividad antibacteriana de productos naturales<
++ >Antibacterial activity of natural products<
+- Base de datos de concentraciones mínimas inhibitorias y de antibacterianos naturales con su mecanismo. Cada dato enlaza con el estudio que lo midió.
++ A database of minimum inhibitory concentrations and of natural antibacterials with their mechanism. Every record links to the study that measured it.
+- <li>174 medidas en 24 bacterias</li>
++ <li>174 measurements in 24 bacteria</li>
+- <li>68 productos y su diana</li>
++ <li>68 products and their target</li>
+- <li>Filtros, figuras y CSV</li>
++ <li>Filters, figures and CSV</li>
+- <li>Referencia en cada fila</li>
++ <li>Reference on every row</li>
+- Fenoles extraídos según el tiempo y la potencia de ultrasonidos. La estrella marca el óptimo.
++ Phenolics extracted by time and ultrasonic power. The star marks the optimum.
+- >Optimizador de extracciones<
++ >Extraction Optimizer<
+- Planifica los ensayos, ajusta superficies de respuesta y busca las condiciones que mejor equilibran fenoles, capacidad antioxidante, rendimiento o lo que se mida.
++ Plans the experiments, fits response surfaces and finds the conditions that best balance phenolics, antioxidant capacity, yield or whatever you measure.
+- <li>Box-Behnken y otros diseños</li>
++ <li>Box-Behnken and other designs</li>
+- <li>ANOVA y fiabilidad del modelo</li>
++ <li>ANOVA and model reliability</li>
+- <li>Óptimo de varias respuestas</li>
++ <li>Multi-response optimization</li>
+- <li>Figuras, tablas y texto del artículo</li>
++ <li>Figures, tables and text for the paper</li>
+- Volumen de NaOH añadido durante un minuto, en cuatro fracciones de 100&nbsp;µL.
++ Volume of NaOH added over one minute, in four 100&nbsp;µL portions.
+- >Calculadora de síntesis de CuONPs<
++ >CuONP Synthesis Calculator<
+- Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar.
++ Plans the synthesis of copper oxide nanoparticles by precipitation: what to weigh, what to measure and what to record.
+- <li>Disoluciones madre</li>
++ <li>Stock solutions</li>
+- <li>Reparto de la base en fracciones</li>
++ <li>Base added in portions</li>
+- <li>Rendimiento y pérdida en mufla</li>
++ <li>Yield and furnace weight loss</li>
+- <li>Hoja de lote</li>
++ <li>Batch sheet</li>
+- Una placa de ejemplo: a más inhibición, tono más intenso. Resaltada, la CMI de cada fila.
++ An example plate: the stronger the tone, the higher the inhibition. Highlighted, the MIC of each row.
+- >Analizador de placas MIC<
++ >MIC Plate Analyzer<
+- Se pegan las absorbancias de una placa de 96 pocillos y devuelve el porcentaje de inhibición, la concentración mínima inhibitoria y la CI50.
++ Paste the absorbance readings of a 96-well plate to get the percentage of inhibition, the minimum inhibitory concentration and the IC50.
+- <li>Réplicas agrupadas por muestra</li>
++ <li>Replicates grouped by sample</li>
+- <li>Ajuste logístico de 4 parámetros</li>
++ <li>4-parameter logistic fit</li>
+- <li>Contrastes entre muestras</li>
++ <li>Statistical tests between samples</li>
+- <li>Control de calidad de la placa</li>
++ <li>Plate quality control</li>
+- Emisiones de una tonelada de paja de arroz si se quema, se entierra, se extrae o se extrae con el proceso rediseñado. Resaltado, el calor para evaporar el agua.
++ Emissions of one tonne of rice straw when it is burned, ploughed in, extracted, or extracted with a redesigned process. Highlighted, the heat to evaporate the water.
+- Ayuda a decidir si un proceso, un material o un producto es seguro y sostenible cuando todavía se puede cambiar. Une el análisis de ciclo de vida, los peligros, la exposición y el coste en un mismo proyecto.
++ Helps you decide whether a process, a material or a product is safe and sustainable while it can still be changed. It joins life cycle assessment, hazards, exposure and cost in a single project.
+- <li>16 categorías de impacto</li>
++ <li>16 impact categories</li>
+- <li>Seguridad en cada etapa</li>
++ <li>Safety at every stage</li>
+- <li>Incertidumbre y sensibilidad</li>
++ <li>Uncertainty and sensitivity</li>
+- <li>Informe en Word y Excel</li>
++ <li>Report in Word and Excel</li>
+- <span>Solo en inglés</span>
++ <span>In English only</span>
+
+# Comprobaciones y uso
+- <h2>Con qué se han comprobado</h2>
++ <h2>What they have been checked against</h2>
+- Antes de usar un número en un artículo conviene saber de dónde sale.
++ Before a number goes into a paper, you should know where it comes from.
+- Versión web de un método publicado en
++ Web version of a method published in
+- Cálculos contrastados con R 4.3.3. Exporta el código en R y Python que repite el análisis.
++ Calculations compared with R 4.3.3. It exports the R and Python code that repeats the analysis.
+- Puntuaciones contrastadas con las que publica ADEME para 257 productos. La mayor diferencia es del 0,2&nbsp;%.
++ Scores compared with those ADEME publishes for 257 products. The largest difference is 0.2%.
+- Valores transcritos de artículos en acceso abierto. Cada fila enlaza con el estudio que hizo la medida.
++ Values transcribed from open-access articles. Each row links to the study that made the measurement.
+- Analizador de placas MIC y Calculadora de síntesis de CuONPs
++ MIC Plate Analyzer and CuONP Synthesis Calculator
+- Todas las fórmulas están escritas en la propia página, para poder repetirlas a mano.
++ Every formula is written out on the page, so you can repeat it by hand.
+- <h2>En el laboratorio, en clase o en un artículo</h2>
++ <h2>In the lab, in class or in a paper</h2>
+- Los datos se quedan contigo
++ Your data stay with you
+- Los cálculos se hacen en el navegador. Los archivos y los resultados no se envían a ningún servidor.
++ The calculations run in your browser. Files and results are not sent to any server.
+- Guarda una copia
++ Keep a copy
+- Cada herramienta es un único archivo. Se puede guardar, leer y adaptar: la licencia es MIT.
++ Each tool is a single file. You can save it, read it and adapt it: the license is MIT.
+- Cita la que uses
++ Cite the one you use
+- Cada página da su cita en texto, BibTeX y RIS. Cinco de las seis tienen un DOI en Zenodo.
++ Each page gives its citation as text, BibTeX and RIS. Five of the six have a DOI at Zenodo.
+- <h3>En español y en inglés</h3>
++ <h3>In English and Spanish</h3>
+- Todas están en los dos idiomas menos SSbD and LCA Workbench, que de momento solo está en inglés.
++ All of them are in both languages except SSbD and LCA Workbench, which is in English only for now.
+
+# Participar y autoría
+- <h2>Participar</h2>
++ <h2>Take part</h2>
+- ¿Has visto un error, falta un cálculo que necesitas o tienes una herramienta propia que compartir? Las de otros grupos son bienvenidas y conservan su autoría: basta con una licencia abierta, un método que se pueda citar y datos de ejemplo.
++ Have you found a mistake, do you need a calculation that is missing, or do you have a tool of your own to share? Tools from other groups are welcome and keep their authors: all they need is an open license, a method that can be cited and example data.
+- >Escribir en GitHub</a>
++ >Write on GitHub</a>
+- >Ver el código</a>
++ >See the code</a>
+- <h2>Quién la hace</h2>
++ <h2>Who makes it</h2>
+- Handlens la desarrolla Francisco Javier Álvarez-Martínez, investigador principal en el IDiBE de la Universidad Miguel Hernández de Elche. Fernando Borrás-Rocher, Enrique Barrajón-Catalán, Vicente Micol, Juan Carlos Rodríguez y Rocío Díaz-Puertas son coautores de algunas herramientas, como indica la cita de cada una.
++ Handlens is developed by Francisco Javier Álvarez-Martínez, Principal Investigator at IDiBE, Miguel Hernández University of Elche, Spain. Fernando Borrás-Rocher, Enrique Barrajón-Catalán, Vicente Micol, Juan Carlos Rodríguez and Rocío Díaz-Puertas are co-authors of some of the tools, as the citation of each one shows.
+- El nombre viene de la lupa de mano (<i lang="en">hand lens</i>), la que llevan en el bolsillo quienes estudian plantas y rocas.
++ The name comes from the hand lens, the small magnifier that people who study plants and rocks carry in a pocket.
+- <a class="u" href="about/">Sobre el autor</a>
++ <a class="u" href="about/">About the author</a>
+- >Currículum</a>
++ >Curriculum vitae</a>
+- El código de las herramientas tiene licencia MIT. Los datos de la base de actividad antibacteriana tienen licencia CC BY 4.0.
++ The code of the tools is under the MIT license. The data in the antibacterial activity database are under CC BY 4.0.
+- No sustituyen al criterio de quien hace el experimento ni a los procedimientos de seguridad de cada laboratorio.
++ They do not replace the judgment of the person running the experiment or the safety procedures of each laboratory.

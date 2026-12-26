@@ -10,6 +10,8 @@ destino: aireviewer/en/index.html
 + <meta property="og:url" content="https://f-j-a-m.github.io/aireviewer/en/">
 -  "url": "https://f-j-a-m.github.io/aireviewer/",
 +  "url": "https://f-j-a-m.github.io/aireviewer/en/",
+- <a href="https://f-j-a-m.github.io/es/">← Handlens</a>
++ <a href="https://f-j-a-m.github.io/">← Handlens</a>
 - <a href="en/" hreflang="en" lang="en">English</a>
 + <a href="../" hreflang="es" lang="es">Español</a>
 - fetch('cistus-ejemplo.csv')
@@ -229,8 +231,8 @@ destino: aireviewer/en/index.html
 + >About the example data<
 - >116 artículos que mencionan <i>Cistus</i>, obtenidos de PubMed en diciembre de 2026, de un grupo de revistas de acceso abierto y todos con licencia Creative Commons Atribución (CC BY). Es una muestra para probar la herramienta, no una búsqueda exhaustiva ni el corpus del artículo. Autores, revista, DOI y licencia de cada uno figuran en el propio archivo; las citas son las de Crossref en esa fecha.<
 + >116 articles mentioning <i>Cistus</i>, obtained from PubMed in December 2026, from a set of open access journals and all under a Creative Commons Attribution license (CC BY). It is a sample for trying the tool, not an exhaustive search nor the corpus of the article. The authors, journal, DOI and license of each one are in the file itself; the citation counts are those of Crossref on that date.<
-- ><a href="https://f-j-a-m.github.io/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
-+ ><a href="https://f-j-a-m.github.io/en/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
+- ><a href="https://f-j-a-m.github.io/es/">Handlens</a> · <a href="https://f-j-a-m.github.io/es/about/">Francisco Javier Álvarez-Martínez</a> · Código abierto con <a href="LICENSE">licencia MIT</a>: esta página es un único archivo que puedes guardar, revisar y modificar.<
++ ><a href="https://f-j-a-m.github.io/">Handlens</a> · <a href="https://f-j-a-m.github.io/about/">Francisco Javier Álvarez-Martínez</a> · Open source under the <a href="../LICENSE">MIT license</a>: this page is a single file you can save, inspect and modify.<
 - "description": "Convierte una exportación de Scopus, Web of Science o PubMed en un mapa de temas: qué se investiga, cómo ha evolucionado y qué artículos leer primero. Gratis, sin registro y sin que los datos salgan del navegador."
 + "description": "Turn a Scopus, Web of Science or PubMed export into a map of topics: what is being researched, how it has changed and which articles to read first. Free, no sign-up, and your data never leave the browser."
 - "inLanguage": "es"

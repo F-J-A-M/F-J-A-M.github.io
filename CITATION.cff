@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: >-
-  Este repositorio contiene la página personal y cuatro herramientas
-  científicas. Cita la que hayas usado, con su DOI de Zenodo si lo tiene.
-title: 'Francisco Javier Álvarez-Martínez: página y herramientas científicas'
+  Handlens is a collection of tools. Please cite the one you used, with its
+  Zenodo DOI if it has one.
+title: 'Handlens: free web tools for research'
 abstract: >-
-  Página personal y herramientas web de un solo archivo para el laboratorio, en
-  español y en inglés: AIReviewer (mapa temático de la literatura científica),
-  Optimizador de extracciones (diseño de experimentos y superficie de
-  respuesta), la base de datos de actividad antibacteriana de productos
-  naturales y SSbD and LCA Workbench (seguridad y sostenibilidad desde el
-  diseño con análisis de ciclo de vida, solo en inglés). Funcionan en el navegador, sin instalación ni registro.
+  Free web tools for experimental research, each in a single file. This
+  repository holds AIReviewer (topic maps of the scientific literature),
+  Extraction Optimizer (design of experiments and response surfaces), a
+  database of the antibacterial activity of natural products, and SSbD and LCA
+  Workbench (safe and sustainable by design with life cycle assessment). They
+  run in the browser, with no installation and no account.
 type: software
 authors:
   - family-names: Álvarez-Martínez
@@ -20,7 +20,7 @@ authors:
       Sanitaria de Elche (IDiBE), Universidad Miguel Hernández (UMH)
 repository-code: https://github.com/F-J-A-M/F-J-A-M.github.io
 url: https://f-j-a-m.github.io/
-date-released: '2026-12-24'
+date-released: '2026-12-26'
 references:
   - type: software
     title: AIReviewer

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handlens · Herramientas libres para investigar</title>
+<meta name="description" content="Colección gratuita de herramientas web para investigar: revisar bibliografía, diseñar experimentos, leer placas, comparar datos publicados y evaluar la sostenibilidad de un proceso. Sin instalar nada, sin registro y sin enviar los datos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23ffd21f'/%3E%3Cg transform='translate(5.5 5.5)'%3E%3Ccircle cx='17' cy='17' r='13' fill='none' stroke='%23161208' stroke-width='5'/%3E%3Ccircle cx='17' cy='17' r='4.8' fill='%23d6001c'/%3E%3Cpath d='M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z' fill='%23161208'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://f-j-a-m.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://f-j-a-m.github.io/">
+<link rel="alternate" hreflang="es" href="https://f-j-a-m.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://f-j-a-m.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Handlens">
+<meta property="og:url" content="https://f-j-a-m.github.io/es/">
+<meta property="og:title" content="Handlens · Herramientas libres para investigar">
+<meta property="og:description" content="Revisar bibliografía, diseñar experimentos, leer placas y evaluar la sostenibilidad de un proceso. Gratis, sin instalar nada y sin enviar los datos.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://f-j-a-m.github.io/img/tarjeta-handlens.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Handlens: herramientas pequeñas para mirar los datos de cerca">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://f-j-a-m.github.io/#website",
+   "name": "Handlens",
+   "url": "https://f-j-a-m.github.io/",
+   "inLanguage": ["en", "es"],
+   "publisher": {"@id": "https://f-j-a-m.github.io/#person"}
+  },
+  {
+   "@type": "CollectionPage",
+   "url": "https://f-j-a-m.github.io/es/",
+   "name": "Handlens · Herramientas libres para investigar",
+   "inLanguage": "es",
+   "isPartOf": {"@id": "https://f-j-a-m.github.io/#website"},
+   "creator": {
+    "@type": "Person",
+    "@id": "https://f-j-a-m.github.io/#person",
+    "name": "Francisco Javier Álvarez-Martínez",
+    "url": "https://f-j-a-m.github.io/es/about/",
+    "identifier": "https://orcid.org/0000-0002-5275-1282"
+   },
+   "hasPart": [
+    {"@type": "WebApplication", "name": "AIReviewer", "url": "https://f-j-a-m.github.io/aireviewer/", "identifier": "https://doi.org/10.5281/zenodo.25572572"},
+    {"@type": "Dataset", "name": "Actividad antibacteriana de productos naturales", "description": "Concentraciones mínimas inhibitorias de extractos vegetales y antibacterianos naturales con su mecanismo, recogidas de artículos publicados.", "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://f-j-a-m.github.io/antibacterianos/", "identifier": "https://doi.org/10.5281/zenodo.25580263"},
+    {"@type": "WebApplication", "name": "Optimizador de extracciones", "url": "https://f-j-a-m.github.io/optimizador-extraccion/", "identifier": "https://doi.org/10.5281/zenodo.25572535"},
+    {"@type": "WebApplication", "name": "Calculadora de síntesis de CuONPs", "url": "https://f-j-a-m.github.io/calculadora-cuonps/", "identifier": "https://doi.org/10.5281/zenodo.25572530"},
+    {"@type": "WebApplication", "name": "Analizador de placas MIC", "url": "https://f-j-a-m.github.io/analizador-mic/", "identifier": "https://doi.org/10.5281/zenodo.25572525"},
+    {"@type": "WebApplication", "name": "SSbD and LCA Workbench", "url": "https://f-j-a-m.github.io/ssbd-lca/"}
+   ]
+  }
+ ]
+}
+</script>
+<meta name="claude:search" content="Colección de herramientas web gratuitas para la investigación experimental: mapa temático de bibliografía, diseño de experimentos, análisis de placas de microdilución, base de datos antibacteriana, síntesis de nanopartículas y análisis de ciclo de vida. Portada amarilla con una lupa que amplía las figuras de cada herramienta. También llamada caja de herramientas de laboratorio o repositorio de herramientas científicas.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#fff,#0f0e0b);
+ --ink:light-dark(#161208,#f4efe2);
+ --grey:light-dark(#5c574b,#aaa391);
+ --rule:light-dark(#dedace,#2f2c24);
+ --red:light-dark(#d6001c,#ff5a63);
+ --sun:light-dark(#ffd21f,#1d190c);
+ --onsun:light-dark(#161208,#ffe07a);
+ --onsun2:light-dark(#3d3410,#d9cb98);
+ --field:var(--paper);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+ background:var(--paper);color:var(--ink);
+ font:400 17px/1.55 Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;
+ overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+.pad{padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sun{background:var(--sun);color:var(--onsun)}
+header.sun{overflow:clip}
+a{color:inherit}
+h1,h2{margin:0;font-weight:800;font-variation-settings:'wdth' 110;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(35px,4.7vw,66px);line-height:1}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05}
+h3,h4{margin:0;font-weight:700;letter-spacing:-.018em;line-height:1.18;text-wrap:balance}
+h3{font-size:clamp(20px,2vw,25px)}
+p{margin:0;text-wrap:pretty}
+.u{font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}
+.u:hover{color:var(--red)}
+.sun .u{border-color:currentColor}
+.sun .u:hover{color:inherit;border-bottom-width:3px;padding-bottom:0}
+
+/* cabecera */
+#nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(16px,2.4vw,32px);padding-block:18px;font-size:16px;font-weight:600}
+#nav a{text-decoration:none;padding-block:6px}
+#nav a:not(.logo):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.logo{display:inline-flex;align-items:center;gap:.36em;font-size:26px;font-weight:800;font-variation-settings:'wdth' 112;letter-spacing:-.035em;line-height:1;margin-right:auto}
+.logo svg{height:1.24em;width:1.24em;flex:none}
+.logo .dot,.mark .dot{fill:light-dark(#d6001c,#ff5a63)}
+@media(max-width:620px){.logo{width:100%;font-size:25px}#nav{gap:2px 18px;font-size:15px}#nav .x{display:none}}
+
+/* portada con la lupa */
+.hero{display:grid;gap:28px clamp(24px,3vw,48px);grid-template-columns:minmax(0,1fr);padding-block:clamp(18px,2.6vw,40px) clamp(30px,4vw,56px)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
+.hero .lead{margin-top:clamp(18px,2vw,26px);font-size:clamp(18px,1.55vw,21px);line-height:1.45;max-width:34em}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(22px,2.4vw,32px)}
+.btn{display:inline-block;background:var(--onsun);color:light-dark(#ffd21f,#1d190c);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:99px}
+.btn:hover{background:light-dark(#000,#ffedae)}
+.facts{list-style:none;margin:clamp(24px,2.6vw,36px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:16px;font-weight:600;color:var(--onsun2)}
+#lens{display:block;width:100%;height:auto;aspect-ratio:720/560;overflow:visible;touch-action:pan-y;cursor:none}
+@media(min-width:900px){#lens{width:calc(100% + max(0px,min(5vw,(100vw - 1240px)/2)))}}
+#lens .lb{font:600 15px Archivo,Arial,sans-serif;fill:var(--ink)}
+#lens a{cursor:none}
+#lens .glass,#lens .case{pointer-events:none}
+
+/* figuras: todo en gris menos lo que cuenta el pie */
+.fg .g,.fg .k{fill:var(--ink)}
+.fg .g{fill-opacity:.36}
+.fg .r{fill:var(--hot)}
+.fg .d{fill-opacity:.66}
+.fg .e{fill:none;stroke:var(--ink);stroke-opacity:.42}
+.fg .cn path{fill:var(--ink);fill-opacity:.085;stroke:var(--field);stroke-width:1}
+.fg .hl{stroke:var(--field);stroke-width:2;paint-order:stroke}
+.fg .ax{fill:none;stroke:var(--ink);stroke-opacity:.3}
+.fg .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fg .ar{fill:var(--ink);fill-opacity:.12}
+.fg .rl{stroke:var(--hot);stroke-width:3}
+.fg .t{fill:var(--ink);font:italic 11.5px Archivo,Arial,sans-serif;text-anchor:end}
+
+/* secciones */
+.sec{padding-block:clamp(44px,6vw,88px)}
+.sechead{display:grid;gap:12px clamp(24px,4vw,56px)}
+@media(min-width:800px){.sechead{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.sechead p{font-size:18px;color:var(--grey);max-width:36em}
+.stage{margin-top:clamp(34px,4.4vw,60px);border-top:3px solid var(--ink);padding-top:14px}
+.stage>h3{margin-bottom:clamp(16px,1.8vw,24px)}
+.pair{display:grid;gap:40px clamp(20px,2.6vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* herramienta */
+.tool{position:relative;display:flex;flex-direction:column;gap:18px}
+@media(min-width:760px){.one .tool{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,2.6vw,36px);align-items:center}}
+.fig{margin:0;background:var(--field);color:var(--ink);border-radius:6px;padding:clamp(18px,2.4vw,34px) clamp(18px,2.6vw,38px) 16px;overflow:clip}
+.fig svg{display:block;width:100%;height:auto;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tool:hover .fig svg{transform:scale(1.035)}
+.fig figcaption{margin-top:14px;font-size:14.5px;line-height:1.42;color:var(--grey)}
+.f1{--ink:#fbf4f6;--grey:#d9c1d6;--field:#2b1030;--hot:#f7b500}
+.f2{--ink:#eef6f1;--grey:#b5cfc3;--field:#123a32;--hot:#ffa04d}
+.f3{--ink:#f6efe7;--grey:#c5b09d;--field:#1f1611;--hot:#e58b52}
+.f4{--ink:#dff1f7;--grey:#9cc0ce;--field:#06222e;--hot:#ff4a8f}
+.f5{--ink:#e7eff4;--grey:#a9c0ce;--field:#0f2a3d;--hot:#f2c230}
+.tool h4{font-size:clamp(22px,2.3vw,30px);font-weight:800;font-variation-settings:'wdth' 106;letter-spacing:-.026em;line-height:1.08}
+.tool h4 a{text-decoration:none}
+.tool h4 a::after{content:"";position:absolute;inset:0}
+.arw{color:var(--red);display:inline-block;margin-left:.3em;transition:transform .16s}
+.tool:hover .arw{transform:translateX(4px)}
+.tool .d{margin-top:10px;max-width:34em}
+.tool ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:3px 26px;font-size:15.5px;color:var(--grey)}
+@media(min-width:460px){.tool ul{grid-template-columns:repeat(2,minmax(0,auto));justify-content:start}}
+.tool li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:.12em}
+.ref{margin-top:14px;font-size:15px;color:var(--grey);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.ref a{position:relative;z-index:1;color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--red);text-decoration-thickness:1.5px;padding-block:4px;overflow-wrap:anywhere}
+.ref a:hover{color:var(--red)}
+
+/* comprobaciones, uso y participación */
+.sub{margin-top:clamp(26px,3vw,40px);display:grid;gap:28px clamp(24px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.sub{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sub h3{font-size:20px}
+.sub p{margin-top:8px;font-size:16.5px;color:var(--grey)}
+.chk{margin:clamp(24px,3vw,40px) 0 0;border-top:3px solid var(--ink)}
+.chk div{display:grid;gap:4px clamp(24px,4vw,56px);padding-block:16px;border-bottom:1px solid var(--rule)}
+@media(min-width:800px){.chk div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline}}
+.chk dt{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.chk dd{margin:0;max-width:36em}
+.join{display:grid;gap:36px clamp(28px,5vw,80px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.join{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.join p{margin-top:16px;max-width:34em;font-size:18px}
+.join .go{margin-top:24px}
+.sec.sun{position:relative;overflow:clip}
+
+footer{padding-block:30px 50px;font-size:15px;color:var(--grey);line-height:1.6}
+footer p{max-width:78ch}
+footer p+p{margin-top:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.sun :focus-visible{outline-color:var(--onsun)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{#nav a:not(.logo),.arw,#lens{display:none}.tool{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="pad sun"><div class="wrap">
+ <nav id="nav" aria-label="Secciones">
+  <a class="logo" href="./"><svg viewBox="0 0 49 49" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle class="dot" cx="17" cy="17" r="4.8"/><path d="M27.2 27.200C35 22 48 27 48 37A11 11 0 0 1 37 48C27 48 22 35 27.2 27.200Z" fill="currentColor"/></svg>Handlens</a>
+  <a href="#tools">Herramientas</a>
+  <a class="x" href="#checks">Comprobaciones</a>
+  <a href="#join">Participar</a>
+  <a href="about/">Sobre el autor</a>
+  <a href="../" hreflang="en" lang="en">English</a>
+ </nav>
+ <div class="hero">
+  <div>
+   <h1>Herramientas pequeñas para mirar los datos de cerca</h1>
+   <p class="lead">Handlens es una colección gratuita de herramientas web para investigar. Ayudan a revisar la bibliografía, diseñar experimentos, leer placas, comparar datos publicados y evaluar la sostenibilidad de un proceso.</p>
+   <p class="go"><a class="btn" href="#tools">Ver las herramientas</a><a class="u" href="#use">Cómo usarlas y citarlas</a></p>
+   <ul class="facts"><li>Nada que instalar</li><li>Sin registro</li><li>Los datos no salen del ordenador</li></ul>
+  </div>
+  <svg id="lens" viewBox="0 0 720 560" role="img" aria-label="Las figuras de ejemplo de las seis herramientas sobre una mesa y una lupa que amplía una de ellas y resalta en rojo lo importante."></svg>
+ </div>
+</div></header>
+
+<main>
+<section class="pad sec" id="tools"><div class="wrap">
+ <div class="sechead">
+  <h2>Las herramientas</h2>
+  <p>De momento son seis, en el orden en que suele necesitarlas un estudio. Todas traen datos de ejemplo para ver qué hacen antes de usar los propios.</p>
+ </div>
+
+ <div class="stage">
+  <h3>Saber qué hay publicado</h3>
+  <div class="pair">
+   <article class="tool">
+    <figure class="fig f1"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><g class="g"><circle cx="242.7" cy="133.9" r="4"/><circle cx="263.6" cy="59" r="4"/><circle cx="277.1" cy="102.1" r="4"/><circle cx="187.4" cy="48.5" r="4"/><circle cx="179.2" cy="50.5" r="4"/><circle cx="235.1" cy="82.9" r="4"/><circle cx="71.1" cy="115.8" r="4"/><circle cx="243" cy="73.1" r="4"/><circle cx="213.9" cy="177.1" r="4"/><circle cx="269.1" cy="106.4" r="4"/><circle cx="227" cy="98" r="4"/><circle cx="307.5" cy="143.2" r="4"/><circle cx="273.1" cy="171.9" r="4"/><circle cx="210.1" cy="75.4" r="4"/><circle cx="275.1" cy="100.2" r="4"/><circle cx="303.4" cy="125.6" r="4"/><circle cx="230.5" cy="100.3" r="4"/><circle cx="188.5" cy="157.6" r="4"/><circle cx="159" cy="170.7" r="4"/><circle cx="215.6" cy="157.7" r="4"/><circle cx="266.4" cy="135.5" r="4"/><circle cx="181" cy="170.5" r="4"/><circle cx="67.1" cy="138.8" r="4"/><circle cx="232.9" cy="57.7" r="4"/><circle cx="196.4" cy="68.6" r="4"/><circle cx="60.8" cy="139.3" r="4"/><circle cx="183.2" cy="170.7" r="4"/><circle cx="288" cy="56.2" r="4"/><circle cx="77.1" cy="127.1" r="4"/><circle cx="192" cy="54.5" r="4"/><circle cx="233.6" cy="76.2" r="4"/><circle cx="175.4" cy="155.1" r="4"/><circle cx="222.8" cy="67.8" r="4"/><circle cx="222.4" cy="62.7" r="4"/><circle cx="276" cy="151.4" r="4"/><circle cx="130.5" cy="160.9" r="4"/><circle cx="225.1" cy="102.4" r="4"/><circle cx="256.3" cy="169.4" r="4"/><circle cx="253.3" cy="110.8" r="4"/><circle cx="187.4" cy="107.5" r="4"/><circle cx="235.3" cy="131.5" r="4"/><circle cx="248.6" cy="66.4" r="4"/><circle cx="300.3" cy="59" r="4"/><circle cx="206.3" cy="115.2" r="4"/><circle cx="184.2" cy="147" r="4"/><circle cx="135.2" cy="162.4" r="4"/><circle cx="156.3" cy="136.8" r="4"/><circle cx="218.2" cy="179.6" r="4"/><circle cx="241.7" cy="159.6" r="4"/><circle cx="208.9" cy="148.3" r="4"/><circle cx="310" cy="126.4" r="4"/><circle cx="171.2" cy="134.3" r="4"/><circle cx="90.2" cy="143.4" r="4"/><circle cx="193.3" cy="121.2" r="4"/><circle cx="183.2" cy="120.2" r="4"/><circle cx="279" cy="126" r="4"/><circle cx="296.7" cy="136.5" r="4"/><circle cx="237.4" cy="143.5" r="4"/><circle cx="220.7" cy="159.2" r="4"/><circle cx="79.8" cy="140.3" r="4"/><circle cx="186" cy="123.4" r="4"/><circle cx="271.4" cy="152.1" r="4"/><circle cx="284.7" cy="143.6" r="4"/></g><g class="r"><circle cx="109.1" cy="117.6" r="4"/><circle cx="109.7" cy="67.4" r="4"/><circle cx="112.6" cy="73.5" r="4"/><circle cx="121.1" cy="105.6" r="4"/><circle cx="101.6" cy="21.2" r="4"/><circle cx="162" cy="48.6" r="4"/><circle cx="138.9" cy="69.7" r="4"/><circle cx="115.5" cy="58.8" r="4"/><circle cx="277.9" cy="74.5" r="4"/><circle cx="57.6" cy="96.8" r="4"/><circle cx="31" cy="66.1" r="4"/><circle cx="50.6" cy="43.6" r="4"/><circle cx="136.8" cy="81.2" r="4"/><circle cx="218.1" cy="32.4" r="4"/><circle cx="144.8" cy="81" r="4"/><circle cx="10" cy="85.9" r="4"/><circle cx="168.9" cy="29.9" r="4"/><circle cx="134.2" cy="33.9" r="4"/><circle cx="59.5" cy="79.3" r="4"/><circle cx="152.1" cy="63.8" r="4"/><circle cx="92.6" cy="56.9" r="4"/><circle cx="58.9" cy="44" r="4"/><circle cx="102.5" cy="81.1" r="4"/><circle cx="26.2" cy="65" r="4"/><circle cx="147.3" cy="20.4" r="4"/><circle cx="101.8" cy="99.5" r="4"/><circle cx="161.7" cy="84" r="4"/><circle cx="124.3" cy="22.6" r="4"/><circle cx="102.8" cy="104.4" r="4"/><circle cx="94.4" cy="31.9" r="4"/><circle cx="215.8" cy="33.2" r="4"/><circle cx="93" cy="91.7" r="4"/><circle cx="93.1" cy="112.8" r="4"/><circle cx="140.8" cy="26.4" r="4"/><circle cx="12.4" cy="85.3" r="4"/><circle cx="192.9" cy="138.1" r="4"/><circle cx="49" cy="48.9" r="4"/><circle cx="101" cy="92" r="4"/><circle cx="56.6" cy="92.1" r="4"/><circle cx="152.5" cy="46.2" r="4"/><circle cx="94.3" cy="65.7" r="4"/><circle cx="44.3" cy="100.1" r="4"/><circle cx="67.7" cy="107.5" r="4"/><circle cx="149.1" cy="106.8" r="4"/><circle cx="71.2" cy="64.4" r="4"/><circle cx="79.3" cy="77.3" r="4"/><circle cx="107.9" cy="46.1" r="4"/><circle cx="145" cy="129.3" r="4"/><circle cx="147.9" cy="102.2" r="4"/><circle cx="142" cy="50.6" r="4"/><circle cx="138.7" cy="101.8" r="4"/><circle cx="100.3" cy="22.9" r="4"/><circle cx="157.5" cy="63" r="4"/></g></svg>
+     <figcaption>116 artículos sobre <i>Cistus</i>, colocados por parecido. Resaltado, el tema con más artículos.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="../aireviewer/">AIReviewer<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Convierte una búsqueda en Scopus, Web of Science o PubMed en un mapa de temas: qué se investiga, cómo ha cambiado y qué artículos conviene leer primero.</p>
+     <ul>
+      <li>Temas y palabras clave</li>
+      <li>Mapa de artículos</li>
+      <li>Evolución por años</li>
+      <li>Figuras y tabla en Excel</li>
+     </ul>
+     <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572572">10.5281/zenodo.25572572</a></span><a href="../aireviewer/#citar">Cómo citar</a></p>
+    </div>
+   </article>
+   <article class="tool">
+    <figure class="fig f2"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><path class="ax" d="M88 18H316M88 47H316M88 76H316M88 105H316M88 134H316M88 163H316"/><g class="g d"><circle cx="210.2" cy="18" r="4" opacity=".54"/><circle cx="184.7" cy="18" r="4" opacity=".66"/><circle cx="219.3" cy="18" r="4" opacity=".42"/><circle cx="244.7" cy="18" r="4" opacity=".42"/><circle cx="227.5" cy="18" r="4" opacity=".66"/><circle cx="125.6" cy="18" r="4" opacity=".66"/><circle cx="202" cy="18" r="4" opacity="1.00"/><circle cx="176.5" cy="18" r="4" opacity=".54"/><circle cx="151.1" cy="18" r="4" opacity=".54"/><circle cx="149.6" cy="18" r="4" opacity=".42"/><circle cx="235.4" cy="18" r="4" opacity=".42"/><circle cx="117.5" cy="18" r="4" opacity=".54"/><circle cx="92" cy="18" r="4" opacity=".42"/><circle cx="159.2" cy="18" r="4" opacity=".54"/><circle cx="184.7" cy="18" r="4" opacity=".78"/><circle cx="100.1" cy="18" r="4" opacity=".42"/><circle cx="286.5" cy="18" r="4" opacity=".42"/><circle cx="109.3" cy="18" r="4" opacity=".42"/><circle cx="261.1" cy="47" r="4" opacity=".66"/><circle cx="235.6" cy="47" r="4" opacity=".42"/><circle cx="202" cy="47" r="4" opacity=".54"/><circle cx="176.5" cy="47" r="4" opacity=".42"/><circle cx="227.5" cy="47" r="4" opacity=".42"/><circle cx="117.5" cy="47" r="4" opacity=".42"/><circle cx="142.9" cy="47" r="4" opacity=".42"/><circle cx="92" cy="47" r="4" opacity=".42"/><circle cx="202" cy="76" r="4" opacity=".66"/><circle cx="151.1" cy="76" r="4" opacity=".42"/><circle cx="227.5" cy="76" r="4" opacity=".54"/><circle cx="176.5" cy="76" r="4" opacity=".54"/><circle cx="185.6" cy="76" r="4" opacity=".42"/><circle cx="202" cy="105" r="4" opacity=".66"/><circle cx="151.1" cy="105" r="4" opacity=".42"/><circle cx="227.5" cy="105" r="4" opacity=".66"/><circle cx="211.1" cy="105" r="4" opacity=".42"/><circle cx="261.1" cy="134" r="4" opacity=".78"/><circle cx="202" cy="134" r="4" opacity=".66"/><circle cx="176.5" cy="134" r="4" opacity=".54"/><circle cx="227.5" cy="134" r="4" opacity=".42"/><circle cx="286.3" cy="134" r="4" opacity=".42"/><circle cx="142.9" cy="134" r="4" opacity=".42"/><circle cx="168.4" cy="134" r="4" opacity=".42"/><circle cx="184.7" cy="134" r="4" opacity=".54"/><circle cx="210.2" cy="134" r="4" opacity=".78"/><circle cx="286.5" cy="134" r="4" opacity=".42"/><circle cx="235.6" cy="134" r="4" opacity=".42"/><circle cx="185.6" cy="134" r="4" opacity=".42"/><circle cx="261.1" cy="163" r="4" opacity=".78"/><circle cx="202" cy="163" r="4" opacity=".42"/><circle cx="227.5" cy="163" r="4" opacity=".66"/><circle cx="210.2" cy="163" r="4" opacity=".78"/><circle cx="176.5" cy="163" r="4" opacity=".42"/><circle cx="184.7" cy="163" r="4" opacity=".42"/><circle cx="235.6" cy="163" r="4" opacity=".54"/><circle cx="151.1" cy="163" r="4" opacity=".42"/><circle cx="312" cy="163" r="4" opacity=".42"/><circle cx="185.6" cy="163" r="4" opacity=".42"/></g><g class="rl"><path d="M184.7 8v20"/><path d="M202 37v20"/><path d="M202 66v20"/><path d="M206.8 95v20"/><path d="M210.2 124v20"/><path d="M227.5 153v20"/></g><g class="t"><text x="80" y="22">S. aureus</text><text x="80" y="51">B. subtilis</text><text x="80" y="80">E. faecalis</text><text x="80" y="109">K. pneumoniae</text><text x="80" y="138">E. coli</text><text x="80" y="167">P. aeruginosa</text></g></svg>
+     <figcaption>CMI de extractos de <i>Cistus</i> frente a seis bacterias, en escala logarítmica. Resaltada, la mediana.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="../antibacterianos/">Actividad antibacteriana de productos naturales<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Base de datos de concentraciones mínimas inhibitorias y de antibacterianos naturales con su mecanismo. Cada dato enlaza con el estudio que lo midió.</p>
+     <ul>
+      <li>174 medidas en 24 bacterias</li>
+      <li>68 productos y su diana</li>
+      <li>Filtros, figuras y CSV</li>
+      <li>Referencia en cada fila</li>
+     </ul>
+     <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25580263">10.5281/zenodo.25580263</a></span><a href="../antibacterianos/#citar">Cómo citar</a></p>
+    </div>
+   </article>
+  </div>
+ </div>
+
+ <div class="stage">
+  <h3>Planificar el experimento</h3>
+  <div class="pair">
+   <article class="tool">
+    <figure class="fig f2"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><clipPath id="cz"><rect x="24" y="8" width="286" height="168"/></clipPath><g clip-path="url(#cz)" class="cn"><path d="M462.6 115.2L466 101.1L464 86.3L456.7 71.2L444.1 56.1L426.4 41.2L404.1 26.7L377.4 12.9L346.9 0.1L312.9 -11.6L276.2 -22L237.3 -30.8L197 -37.9L155.8 -43.2L114.6 -46.6L73.9 -48.1L34.6 -47.6L-2.7 -45.1L-37.5 -40.7L-69 -34.4L-96.7 -26.4L-120.3 -16.7L-139.2 -5.7L-153.1 6.6L-161.9 20L-165.3 34.2L-163.3 48.9L-156 64L-143.4 79.1L-125.7 94.1L-103.4 108.6L-76.7 122.3L-46.1 135.2L-12.2 146.9L24.5 157.2L63.4 166L103.7 173.1L144.9 178.4L186.1 181.9L226.8 183.3L266.1 182.8L303.4 180.3L338.2 175.9L369.7 169.6L397.4 161.6L421 152L439.9 140.9L453.8 128.6Z"/><path d="M431 110.4L434.1 97.7L432.3 84.4L425.7 70.9L414.4 57.3L398.5 43.8L378.4 30.8L354.4 18.4L327 6.9L296.5 -3.6L263.5 -12.9L228.5 -20.8L192.3 -27.2L155.3 -32L118.2 -35.1L81.7 -36.4L46.3 -35.9L12.8 -33.7L-18.5 -29.7L-46.8 -24.1L-71.7 -16.9L-92.9 -8.2L-109.9 1.7L-122.4 12.8L-130.3 24.8L-133.4 37.6L-131.6 50.8L-125 64.4L-113.6 78L-97.8 91.4L-77.7 104.4L-53.7 116.8L-26.3 128.3L4.2 138.9L37.2 148.1L72.2 156.1L108.4 162.5L145.4 167.2L182.5 170.3L219 171.6L254.4 171.1L287.9 168.9L319.2 164.9L347.5 159.3L372.4 152.1L393.6 143.4L410.6 133.5L423.1 122.4Z"/><path d="M395.4 105L398 93.9L396.5 82.3L390.7 70.5L380.8 58.6L367 46.9L349.5 35.5L328.5 24.7L304.5 14.6L277.9 5.4L249.1 -2.7L218.6 -9.6L186.9 -15.2L154.7 -19.3L122.3 -22L90.4 -23.2L59.5 -22.8L30.2 -20.8L3 -17.3L-21.8 -12.4L-43.5 -6.1L-62 1.4L-76.8 10.1L-87.8 19.8L-94.7 30.3L-97.3 41.4L-95.8 53L-90 64.8L-80.1 76.7L-66.3 88.4L-48.8 99.7L-27.8 110.6L-3.8 120.6L22.8 129.8L51.6 137.9L82.1 144.8L113.8 150.4L146.1 154.6L178.4 157.3L210.3 158.4L241.2 158L270.5 156L297.7 152.6L322.5 147.7L344.2 141.4L362.7 133.8L377.5 125.1L388.5 115.5Z"/><path d="M353.6 98.6L355.8 89.4L354.5 79.8L349.7 70L341.5 60.1L330.1 50.4L315.5 41L298.2 32L278.3 23.6L256.2 16L232.3 9.3L207 3.6L180.7 -1.1L153.9 -4.5L127.1 -6.7L100.6 -7.7L75 -7.4L50.7 -5.7L28.1 -2.9L7.6 1.2L-10.5 6.4L-25.8 12.7L-38.1 19.9L-47.2 27.9L-52.9 36.6L-55.1 45.9L-53.8 55.5L-49 65.3L-40.8 75.1L-29.4 84.8L-14.8 94.3L2.6 103.2L22.5 111.6L44.5 119.2L68.4 125.9L93.7 131.7L120 136.3L146.8 139.8L173.6 142L200.1 142.9L225.7 142.6L250 141L272.6 138.1L293.1 134L311.2 128.8L326.5 122.5L338.8 115.3L347.9 107.3Z"/><path d="M300.6 90.5L302.2 83.7L301.3 76.6L297.7 69.4L291.7 62.1L283.2 54.9L272.5 47.9L259.6 41.3L244.9 35.1L228.6 29.5L210.9 24.5L192.2 20.3L172.8 16.8L153 14.3L133.1 12.6L113.6 11.9L94.7 12.2L76.7 13.4L60 15.5L44.8 18.5L31.5 22.4L20.1 27L11 32.3L4.3 38.3L0.1 44.7L-1.5 51.5L-0.6 58.6L3 65.9L9 73.2L17.5 80.3L28.2 87.3L41.1 93.9L55.8 100.1L72.1 105.8L89.8 110.7L108.5 115L127.9 118.4L147.7 120.9L167.6 122.6L187.1 123.3L206 123L224 121.8L240.7 119.7L255.9 116.7L269.3 112.8L280.6 108.2L289.7 102.9L296.4 97Z"/><path d="M212.4 77.1L213 74.3L212.6 71.3L211.2 68.3L208.7 65.3L205.2 62.4L200.7 59.5L195.4 56.8L189.4 54.2L182.6 51.9L175.3 49.8L167.6 48.1L159.6 46.7L151.4 45.6L143.2 44.9L135.2 44.6L127.4 44.7L120 45.2L113.1 46.1L106.8 47.4L101.3 49L96.6 50.9L92.9 53.1L90.1 55.5L88.3 58.2L87.7 61L88.1 63.9L89.5 66.9L92 69.9L95.5 72.9L100 75.7L105.3 78.5L111.3 81L118.1 83.4L125.4 85.4L133.1 87.2L141.1 88.6L149.3 89.6L157.5 90.3L165.5 90.6L173.3 90.5L180.8 90L187.7 89.1L193.9 87.9L199.4 86.3L204.1 84.4L207.9 82.2L210.6 79.7Z"/></g><path class="ax" d="M24 8V176H310"/><path class="r hl" d="M150.4 58.6L152.6 64.5L158.9 64.8L154 68.8L155.6 74.9L150.4 71.4L145.1 74.9L146.7 68.8L141.8 64.8L148.1 64.5Z"/></svg>
+     <figcaption>Fenoles extraídos según el tiempo y la potencia de ultrasonidos. La estrella marca el óptimo.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="../optimizador-extraccion/">Optimizador de extracciones<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Planifica los ensayos, ajusta superficies de respuesta y busca las condiciones que mejor equilibran fenoles, capacidad antioxidante, rendimiento o lo que se mida.</p>
+     <ul>
+      <li>Box-Behnken y otros diseños</li>
+      <li>ANOVA y fiabilidad del modelo</li>
+      <li>Óptimo de varias respuestas</li>
+      <li>Figuras, tablas y texto del artículo</li>
+     </ul>
+     <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572535">10.5281/zenodo.25572535</a></span><a href="../optimizador-extraccion/#citar">Cómo citar</a></p>
+    </div>
+   </article>
+   <article class="tool">
+    <figure class="fig f3"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><path class="ar" d="M30.0 176V138H99V100H168V62H237V24H306V176Z"/><path class="ax" d="M30 10V176H310"/><path class="ln" d="M30.0 176V138H99V100H168V62H237V24H306"/><g class="r hl"><circle cx="30" cy="138" r="5"/><circle cx="99" cy="100" r="5"/><circle cx="168" cy="62" r="5"/><circle cx="237" cy="24" r="5"/></g></svg>
+     <figcaption>Volumen de NaOH añadido durante un minuto, en cuatro fracciones de 100&nbsp;µL.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="https://f-j-a-m.github.io/calculadora-cuonps/">Calculadora de síntesis de CuONPs<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Planifica síntesis de nanopartículas de óxido de cobre por precipitación: qué pesar, qué medir y qué anotar.</p>
+     <ul>
+      <li>Disoluciones madre</li>
+      <li>Reparto de la base en fracciones</li>
+      <li>Rendimiento y pérdida en mufla</li>
+      <li>Hoja de lote</li>
+     </ul>
+     <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572530">10.5281/zenodo.25572530</a></span><a href="https://f-j-a-m.github.io/calculadora-cuonps/#citar">Cómo citar</a></p>
+    </div>
+   </article>
+  </div>
+ </div>
+
+ <div class="stage">
+  <h3>Leer los resultados</h3>
+  <div class="pair one">
+   <article class="tool">
+    <figure class="fig f4"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><g class="k"><circle cx="28" cy="16" r="9" opacity=".80"/><circle cx="52" cy="16" r="9" opacity=".79"/><circle cx="76" cy="16" r="9" opacity=".78"/><circle cx="100" cy="16" r="9" opacity=".77"/><circle cx="148" cy="16" r="9" opacity=".46"/><circle cx="172" cy="16" r="9" opacity=".18"/><circle cx="196" cy="16" r="9" opacity=".13"/><circle cx="220" cy="16" r="9" opacity=".10"/><circle cx="244" cy="16" r="9" opacity=".09"/><circle cx="268" cy="16" r="9" opacity=".08"/><circle cx="292" cy="16" r="9" class="e"/><circle cx="28" cy="40" r="9" opacity=".79"/><circle cx="52" cy="40" r="9" opacity=".80"/><circle cx="76" cy="40" r="9" opacity=".79"/><circle cx="124" cy="40" r="9" opacity=".72"/><circle cx="148" cy="40" r="9" opacity=".48"/><circle cx="172" cy="40" r="9" opacity=".17"/><circle cx="196" cy="40" r="9" opacity=".12"/><circle cx="220" cy="40" r="9" opacity=".10"/><circle cx="244" cy="40" r="9" opacity=".08"/><circle cx="268" cy="40" r="9" opacity=".08"/><circle cx="292" cy="40" r="9" class="e"/><circle cx="28" cy="64" r="9" opacity=".80"/><circle cx="52" cy="64" r="9" opacity=".80"/><circle cx="76" cy="64" r="9" opacity=".79"/><circle cx="100" cy="64" r="9" opacity=".78"/><circle cx="148" cy="64" r="9" opacity=".49"/><circle cx="172" cy="64" r="9" opacity=".20"/><circle cx="196" cy="64" r="9" opacity=".13"/><circle cx="220" cy="64" r="9" opacity=".11"/><circle cx="244" cy="64" r="9" opacity=".10"/><circle cx="268" cy="64" r="9" opacity=".08"/><circle cx="292" cy="64" r="9" class="e"/><circle cx="28" cy="88" r="9" opacity=".79"/><circle cx="52" cy="88" r="9" opacity=".79"/><circle cx="76" cy="88" r="9" opacity=".78"/><circle cx="124" cy="88" r="9" opacity=".60"/><circle cx="148" cy="88" r="9" opacity=".28"/><circle cx="172" cy="88" r="9" opacity=".15"/><circle cx="196" cy="88" r="9" opacity=".11"/><circle cx="220" cy="88" r="9" opacity=".10"/><circle cx="244" cy="88" r="9" opacity=".09"/><circle cx="268" cy="88" r="9" opacity=".08"/><circle cx="292" cy="88" r="9" class="e"/><circle cx="28" cy="112" r="9" opacity=".80"/><circle cx="52" cy="112" r="9" opacity=".79"/><circle cx="76" cy="112" r="9" opacity=".78"/><circle cx="124" cy="112" r="9" opacity=".59"/><circle cx="148" cy="112" r="9" opacity=".26"/><circle cx="172" cy="112" r="9" opacity=".14"/><circle cx="196" cy="112" r="9" opacity=".11"/><circle cx="220" cy="112" r="9" opacity=".09"/><circle cx="244" cy="112" r="9" opacity=".08"/><circle cx="268" cy="112" r="9" opacity=".08"/><circle cx="292" cy="112" r="9" class="e"/><circle cx="28" cy="136" r="9" opacity=".80"/><circle cx="52" cy="136" r="9" opacity=".79"/><circle cx="76" cy="136" r="9" opacity=".79"/><circle cx="124" cy="136" r="9" opacity=".62"/><circle cx="148" cy="136" r="9" opacity=".29"/><circle cx="172" cy="136" r="9" opacity=".16"/><circle cx="196" cy="136" r="9" opacity=".12"/><circle cx="220" cy="136" r="9" opacity=".11"/><circle cx="244" cy="136" r="9" opacity=".09"/><circle cx="268" cy="136" r="9" opacity=".08"/><circle cx="292" cy="136" r="9" class="e"/><circle cx="52" cy="160" r="9" opacity=".46"/><circle cx="76" cy="160" r="9" opacity=".21"/><circle cx="100" cy="160" r="9" opacity=".15"/><circle cx="124" cy="160" r="9" opacity=".11"/><circle cx="148" cy="160" r="9" opacity=".10"/><circle cx="172" cy="160" r="9" opacity=".09"/><circle cx="196" cy="160" r="9" opacity=".09"/><circle cx="220" cy="160" r="9" opacity=".08"/><circle cx="244" cy="160" r="9" opacity=".08"/><circle cx="268" cy="160" r="9" opacity=".08"/><circle cx="292" cy="160" r="9" class="e"/><circle cx="52" cy="184" r="9" opacity=".45"/><circle cx="76" cy="184" r="9" opacity=".20"/><circle cx="100" cy="184" r="9" opacity=".14"/><circle cx="124" cy="184" r="9" opacity=".11"/><circle cx="148" cy="184" r="9" opacity=".09"/><circle cx="172" cy="184" r="9" opacity=".08"/><circle cx="196" cy="184" r="9" opacity=".08"/><circle cx="220" cy="184" r="9" opacity=".08"/><circle cx="244" cy="184" r="9" opacity=".08"/><circle cx="268" cy="184" r="9" opacity=".08"/><circle cx="292" cy="184" r="9" class="e"/></g><g class="r"><circle cx="124" cy="16" r="9"/><circle cx="100" cy="40" r="9"/><circle cx="124" cy="64" r="9"/><circle cx="100" cy="88" r="9"/><circle cx="100" cy="112" r="9"/><circle cx="100" cy="136" r="9"/><circle cx="28" cy="160" r="9"/><circle cx="28" cy="184" r="9"/></g></svg>
+     <figcaption>Una placa de ejemplo: a más inhibición, tono más intenso. Resaltada, la CMI de cada fila.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="https://f-j-a-m.github.io/analizador-mic/">Analizador de placas MIC<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Se pegan las absorbancias de una placa de 96 pocillos y devuelve el porcentaje de inhibición, la concentración mínima inhibitoria y la CI50.</p>
+     <ul>
+      <li>Réplicas agrupadas por muestra</li>
+      <li>Ajuste logístico de 4 parámetros</li>
+      <li>Contrastes entre muestras</li>
+      <li>Control de calidad de la placa</li>
+     </ul>
+     <p class="ref"><span>DOI <a href="https://doi.org/10.5281/zenodo.25572525">10.5281/zenodo.25572525</a></span><a href="https://f-j-a-m.github.io/analizador-mic/#citar">Cómo citar</a></p>
+    </div>
+   </article>
+  </div>
+ </div>
+
+ <div class="stage">
+  <h3>Valorar el proceso completo</h3>
+  <div class="pair one">
+   <article class="tool">
+    <figure class="fig f5"><svg class="fg" aria-hidden="true" viewBox="0 0 320 200"><g class="ar"><rect x="33.8" y="20" width="1.2" height="22"/><rect x="31.3" y="64" width="3.7" height="22"/><rect x="8" y="108" width="27.0" height="22"/><rect x="8" y="152" width="27.0" height="22"/></g><g class="k d"><rect x="35" y="20" width="13.8" height="22"/><rect x="35" y="64" width="73.4" height="22"/><rect x="35" y="108" width="46.9" height="22"/><rect x="35" y="152" width="24.0" height="22"/></g><g class="r"><rect x="83.4" y="108" width="228.6" height="22"/><rect x="60.5" y="152" width="1.5" height="22"/></g><path class="ax" d="M35 10V184"/></svg>
+     <figcaption>Emisiones de una tonelada de paja de arroz si se quema, se entierra, se extrae o se extrae con el proceso rediseñado. Resaltado, el calor para evaporar el agua.</figcaption>
+    </figure>
+    <div>
+     <h4><a href="../ssbd-lca/" hreflang="en">SSbD and LCA Workbench<span class="arw" aria-hidden="true">→</span></a></h4>
+     <p class="d">Ayuda a decidir si un proceso, un material o un producto es seguro y sostenible cuando todavía se puede cambiar. Une el análisis de ciclo de vida, los peligros, la exposición y el coste en un mismo proyecto.</p>
+     <ul>
+      <li>16 categorías de impacto</li>
+      <li>Seguridad en cada etapa</li>
+      <li>Incertidumbre y sensibilidad</li>
+      <li>Informe en Word y Excel</li>
+     </ul>
+     <p class="ref"><span>Solo en inglés</span><a href="../ssbd-lca/#cite">Cómo citar</a></p>
+    </div>
+   </article>
+  </div>
+ </div>
+</div></section>
+
+<section class="pad"><div class="wrap sec" id="checks" style="border-top:1px solid var(--rule)">
+ <div class="sechead">
+  <h2>Con qué se han comprobado</h2>
+  <p>Antes de usar un número en un artículo conviene saber de dónde sale.</p>
+ </div>
+ <dl class="chk">
+  <div><dt>AIReviewer</dt><dd>Versión web de un método publicado en <a class="u" href="https://doi.org/10.3390/antibiotics12020327"><i>Antibiotics</i> (2023)</a>.</dd></div>
+  <div><dt>Optimizador de extracciones</dt><dd>Cálculos contrastados con R 4.3.3. Exporta el código en R y Python que repite el análisis.</dd></div>
+  <div><dt>SSbD and LCA Workbench</dt><dd>Puntuaciones contrastadas con las que publica ADEME para 257 productos. La mayor diferencia es del 0,2&nbsp;%.</dd></div>
+  <div><dt>Actividad antibacteriana de productos naturales</dt><dd>Valores transcritos de artículos en acceso abierto. Cada fila enlaza con el estudio que hizo la medida.</dd></div>
+  <div><dt>Analizador de placas MIC y Calculadora de síntesis de CuONPs</dt><dd>Todas las fórmulas están escritas en la propia página, para poder repetirlas a mano.</dd></div>
+ </dl>
+</div></section>
+
+<section class="pad"><div class="wrap sec" id="use" style="padding-top:0">
+ <h2>En el laboratorio, en clase o en un artículo</h2>
+ <div class="sub">
+  <div><h3>Los datos se quedan contigo</h3><p>Los cálculos se hacen en el navegador. Los archivos y los resultados no se envían a ningún servidor.</p></div>
+  <div><h3>Guarda una copia</h3><p>Cada herramienta es un único archivo. Se puede guardar, leer y adaptar: la licencia es MIT.</p></div>
+  <div><h3>Cita la que uses</h3><p>Cada página da su cita en texto, BibTeX y RIS. Cinco de las seis tienen un DOI en Zenodo.</p></div>
+  <div><h3>En español y en inglés</h3><p>Todas están en los dos idiomas menos SSbD and LCA Workbench, que de momento solo está en inglés.</p></div>
+ </div>
+</div></section>
+
+<section class="pad sec sun" id="join"><div class="wrap join">
+ <div>
+  <h2>Participar</h2>
+  <p>¿Has visto un error, falta un cálculo que necesitas o tienes una herramienta propia que compartir? Las de otros grupos son bienvenidas y conservan su autoría: basta con una licencia abierta, un método que se pueda citar y datos de ejemplo.</p>
+  <p class="go"><a class="btn" href="https://github.com/F-J-A-M/F-J-A-M.github.io/issues/new">Escribir en GitHub</a><a class="u" href="https://github.com/F-J-A-M">Ver el código</a></p>
+ </div>
+ <div>
+  <h2>Quién la hace</h2>
+  <p>Handlens la desarrolla Francisco Javier Álvarez-Martínez, investigador principal en el IDiBE de la Universidad Miguel Hernández de Elche. Fernando Borrás-Rocher, Enrique Barrajón-Catalán, Vicente Micol, Juan Carlos Rodríguez y Rocío Díaz-Puertas son coautores de algunas herramientas, como indica la cita de cada una.</p>
+  <p>El nombre viene de la lupa de mano (<i lang="en">hand lens</i>), la que llevan en el bolsillo quienes estudian plantas y rocas.</p>
+  <p class="go"><a class="u" href="about/">Sobre el autor</a><a class="u" href="../cv/">Currículum</a></p>
+ </div>
+</div></section>
+</main>
+
+<footer class="pad"><div class="wrap">
+ <p>El código de las herramientas tiene licencia MIT. Los datos de la base de actividad antibacteriana tienen licencia CC BY 4.0.</p>
+ <p>No sustituyen al criterio de quien hace el experimento ni a los procedimientos de seguridad de cada laboratorio.</p>
+</div></footer>
+
+<script>
+{
+ /* La mesa de la portada se dibuja con las mismas figuras de las herramientas.
+    La lupa es una segunda copia, ampliada y recortada en un círculo. */
+ const s=document.getElementById('lens'),Z=2.15,R=118,
+  P=[[0,6],[250,30],[500,0],[12,292],[262,312],[508,252]],
+  T=[...document.querySelectorAll('.tool')].map((t,i)=>{
+   const a=t.querySelector('h4 a'),n=t.querySelector('h4 a').firstChild.data,w=n.split(' ').reduce((l,p)=>((l.at(-1)+' '+p).length>24?l.push(p):l[l.length-1]+=' '+p,l),['']);
+   return `<a href="${a.getAttribute('href')}" tabindex="-1" transform="translate(${P[i]})"><rect width="212" height="190" fill="transparent"/><svg class="fg" width="212" height="132.5" viewBox="0 0 320 200">${t.querySelector('.fig svg').innerHTML}</svg>${w.map((l,k)=>`<text class="lb" y="${153+k*17}">${l.trim()}</text>`).join('')}</a>`}).join('');
+ s.innerHTML=`<defs><clipPath id="cl"><circle r="${R}"/></clipPath></defs><g id="mesa" style="--ink:light-dark(#161208,#ffe07a);--hot:var(--ink);--field:var(--sun)">${T}</g>
+  <g class="glass"><g clip-path="url(#cl)" id="vista"><circle r="${R}" fill="light-dark(#fff,#ffd21f)"/><use href="#copia" id="u"/></g></g>
+  <g class="case" id="caja"><path d="M96 96C150 58 246 92 246 168A78 78 0 0 1 168 246C92 246 58 150 96 96Z" transform="scale(.86) translate(8 8)" fill="light-dark(#161208,#ffe07a)"/><circle cx="102" cy="102" r="7" fill="var(--sun)"/><circle r="${R+7}" fill="none" stroke="light-dark(#161208,#ffe07a)" stroke-width="16"/></g>`;
+ /* La copia lleva sus propios colores: papel blanco y, en rojo, lo importante. */
+ const c=document.createElementNS('http://www.w3.org/2000/svg','g');c.id='copia';c.setAttribute('style','--ink:#161208;--hot:#d6001c;--field:light-dark(#fff,#ffd21f)');c.innerHTML=T;s.querySelector('defs').append(c);
+ const u=s.querySelector('#u'),v=s.querySelector('.glass'),k=s.querySelector('#caja');
+ const pon=(x,y)=>{v.setAttribute('transform',`translate(${x} ${y})`);k.setAttribute('transform',`translate(${x} ${y})`);u.setAttribute('transform',`scale(${Z}) translate(${-x} ${-y})`)};
+ const A=[470,120],B=[336,376];
+ let x=B[0],y=B[1],q=0,mio=false;pon(x,y);
+ const mueve=(X,Y)=>{x=Math.max(30,Math.min(690,X));y=Math.max(30,Math.min(530,Y));q||=requestAnimationFrame(()=>{q=0;pon(x,y)})};
+ s.addEventListener('pointermove',e=>{mio=true;const m=s.getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);mueve(p.x,p.y)});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.search.includes('foto')){
+  const t0=performance.now()+350,paso=t=>{if(mio)return;const f=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-(1-f)**3;pon(A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e);if(f<1)requestAnimationFrame(paso)};
+  pon(...A);requestAnimationFrame(paso)}
+}
+</script>
+</body>
+</html>
